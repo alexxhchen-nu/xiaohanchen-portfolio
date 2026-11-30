@@ -3,76 +3,83 @@
   "no": "CS-08",
   "group": "systems",
   "tag": {
-    "en": "Chrome MV3 · Hybrid On-Device AI · PDF Entity Graphs",
-    "zh": "Chrome MV3 插件 · 端云混合推理 · PDF 实体图谱"
+    "en": "Chrome MV3 · On-Device + Cloud Hybrid AI · Data Visualization",
+    "zh": "Chrome MV3 扩展 · 端云混合 AI · 数据可视化"
   },
   "status": {
-    "en": "Open-Source · Apache-2.0",
-    "zh": "已开源 · Apache-2.0"
+    "en": "Open-Source · Apache-2.0 · v0.1.0 · #BuildHybridAI Hackathon",
+    "zh": "已开源 · Apache-2.0 · v0.1.0 · #BuildHybridAI 黑客松"
   },
   "title": {
-    "en": "Archive Séance — Chrome Extension for PDF Entity Graphs",
-    "zh": "Archive Séance — 端云混合推理的 PDF 档案实体图谱插件"
+    "en": "Archive Séance",
+    "zh": "Archive Séance"
   },
   "subtitle": {
-    "en": "Chrome Manifest V3 extension that extracts solid and inferred ghost entity networks directly over archival PDFs using Firebase AI Logic hybrid inference (Gemini Nano + cloud fallback).",
-    "zh": "Chrome Manifest V3 扩展：基于 Firebase AI Logic 端云混合推理（本地 Gemini Nano + 云端回退），在历史档案 PDF 上直接构建实证节点与推断幽灵节点网络。"
+    "en": "Chrome MV3 extension turning public-archive PDFs into source-linked entity networks with Firebase AI Logic hybrid inference.",
+    "zh": "基于 Firebase AI Logic 端云混合推理的 Chrome MV3 扩展，将公开档案 PDF 转化为可溯源的实体关系网络。"
   },
   "problem": {
-    "en": "Investigative journalists and archival researchers read dense multi-page PDFs in the browser without an interactive way to map recurring people, organizations, and implied connections—or to keep sensitive drafts on-device when possible.",
-    "zh": "调查记者与档案研究者在浏览器翻阅长篇 PDF 时，缺乏可视化梳理人物/机构关系的工具，同时又希望尽可能优先在本地端侧完成推理。"
+    "en": "Investigators and archival researchers read dense public-archive PDFs with no way to map recurring people and organizations, verify each link against the source text, or keep sensitive documents off the cloud.",
+    "zh": "调查记者与档案研究者阅读冗长的公开档案 PDF 时，难以梳理反复出现的人物与机构，难以逐条对照原文核实关系，也无法确保敏感文档不上云。"
   },
   "approach": {
-    "en": "Built a TypeScript Chrome MV3 extension powered by Firebase AI Logic hybrid inference: runs Gemini Nano locally in Chrome when available and falls back seamlessly to cloud inference, visually separating verified solid nodes from inferred ghost nodes.",
-    "zh": "使用 TypeScript 构建 Chrome MV3 插件并接入 Firebase AI Logic 端云混合推理：优先调用浏览器端侧 Gemini Nano，必要时自动平滑回退云端模型，并在图谱中明确区分实证节点与推断节点。"
+    "en": "Archive Séance turns public-archive PDFs into interactive, source-linked entity-and-relation networks using Firebase AI Logic hybrid inference (Gemini Nano on-device + Gemini cloud). Every extracted person, organization, and link maps back to a highlighted verbatim quote in the PDF, with uncertain entity merges surfaced as transparent ghost nodes.",
+    "zh": "Archive Séance 结合 Firebase AI Logic 端云混合推理（端侧 Gemini Nano + 云端 Gemini），将公开档案 PDF 转化为可交互、可溯源的实体关系图谱。每个人物、机构与关系都锚定到 PDF 原文引句高亮，不确定的实体合并以透明"
   },
   "outcome": {
-    "en": "Ships with 36+ automated tests, Apache-2.0 license, and bilingual English/Chinese documentation for immediate browser-side archival exploration.",
-    "zh": "配套 36+ 项自动化测试、Apache-2.0 协议与中英双语文档，开箱即用于浏览器端档案阅读与关系图谱探索。"
+    "en": "Milestones M1–M3 shipped as v0.1.0, verified in CI by 805+ Vitest unit and fast-check property tests and 71/71 Playwright real-Chrome extension E2E checks. On-device Gemini Nano evaluation metrics (docs/EVAL.md) will be added after real-device measurement.",
+    "zh": "里程碑 M1–M3 已作为 v0.1.0 交付，CI 通过 805+ 项 Vitest 单元与 fast-check 属性测试，以及 71/71 项 Playwright 真实 Chrome 扩展 E2E 检查。真机 Gemini Nano 评测指标（docs/EVAL.md）待实测后补充。"
   },
   "bullets": [
     {
-      "en": "Hybrid inference via Firebase AI Logic: on-device Gemini Nano first with automatic cloud fallback.",
-      "zh": "基于 Firebase AI Logic 的端云混合推理：端侧 Gemini Nano 优先，自动回退云端推理。"
+      "en": "Hybrid privacy architecture: explicit \firebase/ai inference modes. Sensitive documents are forced to ONLY_ON_DEVICE with a runtime PrivacyInvariantError assertion against silent cloud fallback; oversized chunks and cross-page relations of public documents route to ONLY_IN_CLOUD, gated by deterministic PII redaction, in-memory pseudonymization, a verbatim consent dialog, and an outbound-metadata log.",
+      "zh": "端云混合隐私架构：使用 firebase/ai 显式推理模式。敏感文档强制 ONLY_ON_DEVICE 并配运行时 PrivacyInvariantError 断言，杜绝静默回退云端；公开文档的超额分块与跨页关系路由至 ONLY_IN_CLOUD，云端调用前经确定性 PII 脱敏、内存假名化、逐字同意弹窗及出站元数据日志把关。"
     },
     {
-      "en": "Distinct visual encoding for solid source-attested entities versus ghost inferred links directly over archive pages.",
-      "zh": "在档案页面上以不同视觉层次清晰区分原文实证节点与模型推断节点。"
+      "en": "Source grounding without hallucinated offsets: the model outputs only verbatim quotes, and a binary-search spanMapper maps them to pdf.js text-layer rectangles for two-way D3 graph ↔ PDF highlighting. Gray-zone hierarchical-clustering merges render as dashed ghost nodes with a weak-link score breakdown, and confirm/split decisions persist per PDF SHA-256.",
+      "zh": "零幻觉 PDF 原文溯源：模型只输出原文逐字引句而不猜字符偏移，代码通过二分查找（spanMapper）映射至 pdf.js 文本层矩形，实现 D3 图谱 ↔ PDF 原文双向联动高亮；灰区层次聚类合并渲染为虚线幽灵节点，展示弱链打分拆解，并按 PDF SHA-256 持久化确认/拆分决策。"
     },
     {
-      "en": "Backed by 36+ automated tests and Manifest V3 security architecture.",
-      "zh": "采用 Chrome Manifest V3 安全架构，并通过 36+ 项自动化测试验证。"
+      "en": "Spec-first engineering with Kiro: 805+ Vitest and fast-check tests caught and fixed a clustering monotonicity bug and an adjacent SSN/Luhn card-number redaction idempotence bug; 71/71 Playwright E2E checks run in real Chrome.",
+      "zh": "基于 Kiro 的规范驱动开发：805+ 项 Vitest 与 fast-check 测试实际捕获并修复了聚类单调性缺陷与相邻 SSN/Luhn 银行卡脱敏幂等性缺陷；71/71 项 Playwright 检查在真实 Chrome 中运行。"
     }
   ],
   "metrics": [
     {
-      "value": "Hybrid AI",
+      "value": "805+",
       "label": {
-        "en": "Gemini Nano + Cloud",
-        "zh": "端侧 Nano + 云端回退"
+        "en": "Vitest + fast-check Tests (CI)",
+        "zh": "Vitest + 属性测试（CI）"
       }
     },
     {
-      "value": "36+ Tests",
+      "value": "71/71",
       "label": {
-        "en": "Automated Test Suite",
-        "zh": "自动化测试通过"
+        "en": "Playwright Chrome E2E Checks",
+        "zh": "Playwright 真实 Chrome E2E"
       }
     },
     {
-      "value": "Chrome MV3",
+      "value": "v0.1.0",
       "label": {
-        "en": "Browser-Native Graph",
-        "zh": "浏览器原生图谱"
+        "en": "Milestones M1–M3 Complete",
+        "zh": "里程碑 M1–M3 完成"
       }
     }
   ],
   "stack": [
     "TypeScript",
-    "Chrome Manifest V3",
+    "Chrome MV3",
     "Firebase AI Logic",
     "Gemini Nano",
-    "PDF Graph"
+    "Gemini",
+    "D3.js",
+    "pdf.js",
+    "Vite",
+    "Vitest",
+    "fast-check",
+    "Playwright",
+    "Kiro"
   ],
   "links": [
     {
@@ -81,7 +88,14 @@
         "zh": "GitHub 仓库 (archive-seance)"
       },
       "url": "https://github.com/alexxhchen-nu/archive-seance"
+    },
+    {
+      "label": {
+        "en": "Devpost (56s demo video)",
+        "zh": "Devpost（含 56 秒 Demo 视频）"
+      },
+      "url": "https://devpost.com/software/archive-seance"
     }
   ],
-  "coverImage": ""
+  "coverImage": "/assets/archive-seance/screenshot-seance-workspace.png"
 }
