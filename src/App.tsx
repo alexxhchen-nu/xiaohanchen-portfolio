@@ -4,11 +4,6 @@ import Header from './Header';
 import Home from './Home';
 import CasePage from './CasePage';
 import Publications from './Publications';
-import Shop from './Shop';
-import Code from './Code';
-import Reading from './Reading';
-import Interests from './Interests';
-import Design from './Design';
 import Footer from './Footer';
 import { SECTIONS, SectionKey, View } from './data';
 import { WORK } from './work';
@@ -26,26 +21,6 @@ const SECTION_COPY: Record<SectionKey, { title: BiText; blurb: BiText }> = {
       en: 'Preprints, research notes, and reproducible artifacts across computational social science and clinical NLP.',
       zh: '计算社会科学、网络科学与临床 NLP 方向的预印本、研究手稿与可复现数据产物。',
     },
-  },
-  shop: {
-    title: { en: 'Tools & Packs', zh: '工具与资料包' },
-    blurb: { en: 'Selected datasets and reproducible workflow packs.', zh: '精选数据集与可复现工作流资料包。' },
-  },
-  code: {
-    title: { en: 'Code', zh: '开源代码' },
-    blurb: { en: 'Open-source repositories and research tooling.', zh: '开源代码仓库与研究工具。' },
-  },
-  reading: {
-    title: { en: 'Reading', zh: '阅读' },
-    blurb: { en: 'Notes on methodology, design, and journalism.', zh: '方法论、设计与新闻写作笔记。' },
-  },
-  interests: {
-    title: { en: 'Interests', zh: '兴趣' },
-    blurb: { en: 'Fencing, archival research, and computational humanities.', zh: '击剑、档案研究与计算人文。' },
-  },
-  design: {
-    title: { en: 'Design', zh: '设计' },
-    blurb: { en: 'Editorial systems and information design studies.', zh: '编辑部视觉系统与信息设计习作。' },
   },
 };
 
@@ -117,12 +92,7 @@ function Page({ k, onHome }: { k: SectionKey; onHome: () => void }) {
       <h1 className="page-title">{t(copy.title, lang)}</h1>
       <p className="page-blurb">{t(copy.blurb, lang)}</p>
       <div className="page-body">
-        {k === 'publications' && <Publications full />}
-        {k === 'shop' && <Shop full />}
-        {k === 'code' && <Code full />}
-        {k === 'reading' && <Reading full />}
-        {k === 'interests' && <Interests full />}
-        {k === 'design' && <Design full />}
+        {k === 'publications' && <Publications />}
       </div>
     </main>
   );

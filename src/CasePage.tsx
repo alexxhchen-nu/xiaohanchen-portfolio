@@ -1,4 +1,5 @@
 import './CasePage.css';
+import CaseCover from './CaseCover';
 import { t, useLang } from './i18n';
 import { WORK } from './work';
 
@@ -20,6 +21,8 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
       </p>
       <h1 className="cp-title">{t(w.title, lang)}</h1>
       <p className="cp-sub">{t(w.subtitle, lang)}</p>
+
+      <CaseCover id={w.id} />
 
       <dl className="cp-facts">
         <div>
