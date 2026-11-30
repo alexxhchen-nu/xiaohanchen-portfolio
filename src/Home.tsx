@@ -1,30 +1,7 @@
 import './Home.css';
-import { PUBLICATIONS, View } from './data';
-import { WORK } from './work';
-import {
-  EXPERIENCE_ONE_LINERS,
-  PERSONAL_LINKS,
-  SKILL_CATEGORIES,
-  t,
-  useLang,
-} from './i18n';
-
-const EMAIL = 'alexchen2027@u.northwestern.edu';
-
-const COPY = {
-  role: {
-    en: 'Data journalist & computational builder',
-    zh: '数据记者 / 计算型开发者',
-  },
-  lead: {
-    en: 'I build provenance-first AI tools, archival data pipelines and leakage-audited research systems, so every claim traces back to evidence.',
-    zh: '我构建溯源优先的 AI 工具、档案数据管线与经过泄露审计的研究系统，让每一条结论都能追溯到证据。',
-  },
-  meta: {
-    en: 'Northwestern University · Medill ’27 · HCI Certificate · Ex-NCAA D1 & Canadian national sabre fencer',
-    zh: '西北大学 · Medill ’27 · HCI 证书 · 前 NCAA D1 与加拿大国家队佩剑运动员',
-  },
-};
+import { View } from './data';
+import { useContent } from './contentStore';
+import { PERSONAL_LINKS, t, useLang } from './i18n';
 
 const LINK_ZH: Record<string, string> = {
   Email: '邮箱',
@@ -40,19 +17,21 @@ export default function Home({
   openWork: (id: string) => void;
 }) {
   const { lang } = useLang();
+  const { content } = useContent();
   const en = lang === 'en';
+  const { hero, work, experience, publications, skills } = content;
 
   return (
     <main id="main-content" className="hm" tabIndex={-1}>
       <section className="hm-hero">
-        <p className="hm-kicker">{t(COPY.role, lang)}</p>
+        <p className="hm-kicker">{t(hero.role, lang)}</p>
         <h1 className="hm-name">
-          Xiaohan <span>(Alex)</span> Chen
+          {hero.namePrefix} <span>{hero.nameNick}</span> {hero.nameSuffix}
         </h1>
         <div className="hm-hero-row">
-          <p className="hm-lead">{t(COPY.lead, lang)}</p>
+          <p className="hm-lead">{t(hero.lead, lang)}</p>
           <div className="hm-hero-side">
-            <p className="hm-meta">{t(COPY.meta, lang)}</p>
+            <p className="hm-meta">{t(hero.meta, lang)}</p>
             <div className="hm-links">
               {PERSONAL_LINKS.map((l) => {
                 const isMail = l.url.startsWith('mailto:');
@@ -60,7 +39,7 @@ export default function Home({
                 return (
                   <a
                     key={l.label}
-                    href={l.url}
+                    href={isMail ? `mailto:${hero.email}` : l.url}
                     target={isMail ? undefined : '_blank'}
                     rel={isMail ? undefined : 'noopener noreferrer'}
                   >
@@ -86,7 +65,7 @@ export default function Home({
                 : en ? 'Data journalism & research' : '数据新闻与研究'}
             </h3>
             <ol className="hm-work">
-              {WORK.filter((w) => w.group === g).map((cs) => (
+              {work.filter((w) => w.group === g).map((cs) => (
                 <li key={cs.id}>
                   <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
                     <span className="hm-row-no">{cs.no}</span>
@@ -114,7 +93,7 @@ export default function Home({
           <h2>{en ? 'Experience' : '经历'}</h2>
         </header>
         <div className="hm-table">
-          {EXPERIENCE_ONE_LINERS.map((x) => (
+          {experience.map((x) => (
             <div key={x.id} className="hm-tr">
               <span className="hm-td-period">{t(x.period, lang)}</span>
               <span className="hm-td-main">
@@ -136,7 +115,7 @@ export default function Home({
           </button>
         </header>
         <div className="hm-table">
-          {PUBLICATIONS.slice(0, 3).map((p) => (
+          {publications.slice(0, 3).map((p) => (
             <div key={p.id} className="hm-tr hm-tr--pub">
               <span className="hm-td-period">{p.year}</span>
               <span className="hm-td-main">
@@ -161,7 +140,7 @@ export default function Home({
           <h2>{en ? 'Skills' : '技能'}</h2>
         </header>
         <div className="hm-skills">
-          {SKILL_CATEGORIES.map((c) => (
+          {skills.map((c) => (
             <div key={c.id}>
               <h3>{t(c.title, lang)}</h3>
               <p>{c.items.join(' · ')}</p>
@@ -175,10 +154,10 @@ export default function Home({
           <span aria-hidden="true">05</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
-        <a className="hm-mail" href={`mailto:${EMAIL}`}>
-          {EMAIL}
+        <a className="hm-mail" href={`mailto:${hero.email}`}>
+          {hero.email}
         </a>
-        <p>{en ? 'Open to internships and research collaborations. CV on request.' : '欢迎实习与科研合作，简历可邮件索取。'}</p>
+        <p>{t(hero.contactNote, lang)}</p>
       </section>
     </main>
   );
