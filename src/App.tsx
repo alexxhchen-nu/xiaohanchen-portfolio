@@ -84,7 +84,8 @@ function scrollToAnchor(anchor: string) {
   const el = document.getElementById(anchor);
   if (!el) return;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+  window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
 }
 
 function Page({ k, onHome }: { k: SectionKey; onHome: () => void }) {
@@ -129,11 +130,13 @@ function NotFoundWork({ id, onHome }: { id: string; onHome: () => void }) {
 
 export default function App() {
   const [route, setRoute] = useState<Route>(parseRouteFromHash);
-  const [pendingAnchor, setPendingAnchor] = useState<string | null>(readInitialAnchor);
   const [lang, setLangState] = useState<Lang>(readInitialLang);
   const [lens, setLens] = useState<RoleLens>('default');
   const [content, setContent] = useState<PortfolioContent>(DEFAULT_CONTENT);
   const isFirstRender = useRef(true);
+  const pendingAnchorRef = useRef<string | null>(readInitialAnchor());
+  const routeRef = useRef<Route>(route);
+  routeRef.current = route;
 
   const resetContent = useCallback(() => setContent(DEFAULT_CONTENT), []);
 
@@ -189,12 +192,16 @@ export default function App() {
     if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
-    setRoute((prev) => (sameRoute(prev, { kind: 'home' }) ? prev : { kind: 'home' }));
-    if (anchor) {
-      setPendingAnchor(anchor);
-    } else {
-      window.scrollTo(0, 0);
+    if (routeRef.current.kind === 'home') {
+      if (anchor) {
+        scrollToAnchor(anchor);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
     }
+    pendingAnchorRef.current = anchor ?? null;
+    setRoute({ kind: 'home' });
   }, []);
 
   const openWork = useCallback(
@@ -224,26 +231,29 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (route.kind === 'home' && pendingAnchor) {
-      const target = pendingAnchor;
-      setPendingAnchor(null);
-      const rafId = requestAnimationFrame(() => scrollToAnchor(target));
-      return () => cancelAnimationFrame(rafId);
+    const targetAnchor = pendingAnchorRef.current;
+    if (route.kind === 'home' && targetAnchor) {
+      pendingAnchorRef.current = null;
+      isFirstRender.current = false;
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => scrollToAnchor(targetAnchor));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        if (raf2) cancelAnimationFrame(raf2);
+      };
     }
-  }, [route, pendingAnchor]);
-
-  useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    if (pendingAnchor) return;
     window.scrollTo(0, 0);
     const rafId = requestAnimationFrame(() => {
       document.getElementById('main-content')?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(rafId);
-  }, [route, pendingAnchor]);
+  }, [route]);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
