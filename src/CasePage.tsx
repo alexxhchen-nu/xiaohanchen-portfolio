@@ -1,5 +1,5 @@
 import './CasePage.css';
-import CaseDiagram from './CaseDiagram';
+import CaseCover from './CaseCover';
 import { t, useLang } from './i18n';
 import { WORK } from './work';
 
@@ -22,6 +22,8 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
       <h1 className="cp-title">{t(w.title, lang)}</h1>
       <p className="cp-sub">{t(w.subtitle, lang)}</p>
 
+      <CaseCover id={w.id} />
+
       <dl className="cp-facts">
         <div>
           <dt>{en ? 'Status' : '状态'}</dt>
@@ -40,8 +42,6 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
           </div>
         )}
       </dl>
-
-      <CaseDiagram id={w.id} />
 
       <div className="cp-body">
         <section>
