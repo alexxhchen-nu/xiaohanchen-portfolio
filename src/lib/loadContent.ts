@@ -65,6 +65,7 @@ export function loadPortfolioContent(): PortfolioContent {
       order: mod.default.order ?? 999,
       item: {
         id: slugFromPath(filePath),
+        kind: mod.default.kind,
         period: mod.default.period,
         org: mod.default.org,
         role: mod.default.role,

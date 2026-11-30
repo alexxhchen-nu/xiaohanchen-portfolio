@@ -59,6 +59,7 @@ export type SmallerCard = {
 
 export type ExperienceOneLiner = {
   id: string;
+  kind?: 'research' | 'internship';
   org: BiText;
   role: BiText;
   period: BiText;

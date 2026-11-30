@@ -96,16 +96,26 @@ export default function Home({
           <h2>{en ? 'Experience' : '经历'}</h2>
         </header>
         <div className="hm-table">
-          {experience.map((x) => (
-            <div key={x.id} className="hm-tr">
-              <span className="hm-td-period">{t(x.period, lang)}</span>
-              <span className="hm-td-main">
-                <strong>{t(x.org, lang)}</strong>
-                <em>{t(x.role, lang)}</em>
-              </span>
-              <p>{t(x.line, lang)}</p>
-            </div>
-          ))}
+          {experience.map((x) => {
+            const isIntern =
+              x.kind === 'internship' ||
+              (!x.kind && (/\bintern\b/i.test(x.role.en) || x.role.zh.includes('实习')));
+            return (
+              <div key={x.id} className={isIntern ? 'hm-tr hm-tr--intern' : 'hm-tr'}>
+                <span className="hm-td-period">{t(x.period, lang)}</span>
+                <span className="hm-td-main">
+                  <strong>{t(x.org, lang)}</strong>
+                  <em>
+                    {t(x.role, lang)}
+                    {isIntern && (
+                      <span className="hm-td-badge">{en ? 'Internship' : '实习'}</span>
+                    )}
+                  </em>
+                </span>
+                <p>{t(x.line, lang)}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
