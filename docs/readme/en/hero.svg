@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" role="img" aria-label="Xiaohan (Alex) Chen Portfolio — Liquid Editorial portfolio powered by Astro, Keystatic CMS, Cloudflare Workers, and Weekly Audit automation">
+  <rect width="1200" height="420" rx="28" fill="#ECEEF2"/>
+
+  <!-- Main Liquid Glass Card -->
+  <rect x="32" y="32" width="1136" height="356" rx="24" fill="#FFFFFF" stroke="#D6DCE6" stroke-width="1.5"/>
+
+  <!-- Top Pill Kicker -->
+  <rect x="76" y="72" width="420" height="38" rx="19" fill="#F6F8FB" stroke="#DCE2EC" stroke-width="1.2"/>
+  <circle cx="100" cy="91" r="5" fill="#DC2626"/>
+  <text x="118" y="97" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#1D4ED8" letter-spacing="1.2">LIQUID EDITORIAL · PORTFOLIO</text>
+
+  <!-- Right Top Domain Pill -->
+  <rect x="862" y="72" width="262" height="38" rx="19" fill="#111318"/>
+  <text x="993" y="97" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#FFFFFF">dev.xiaohanchen.cc</text>
+
+  <!-- Display Name Lockup -->
+  <text x="76" y="184" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="600" fill="#111318" letter-spacing="-1.5">
+    Xiaohan <tspan font-style="italic" font-weight="400" fill="#1D4ED8">(Alex)</tspan> Chen
+  </text>
+
+  <!-- Hairline Divider -->
+  <line x1="76" y1="214" x2="1124" y2="214" stroke="#E5E9F0" stroke-width="1.5"/>
+
+  <!-- Value Proposition -->
+  <text x="76" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1F2937">
+    Bilingual editorial portfolio with Git-backed Keystatic CMS,
+  </text>
+  <text x="76" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#1F2937">
+    Cloudflare Workers edge delivery, and weekly ntfy.sh audits.
+  </text>
+
+  <!-- Bottom Capability Pills -->
+  <rect x="76" y="324" width="212" height="38" rx="19" fill="#F3F6FA" stroke="#D6DCE6" stroke-width="1.2"/>
+  <text x="182" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#111318">Astro 7 + React 19</text>
+
+  <rect x="304" y="324" width="208" height="38" rx="19" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="408" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#1D4ED8">Keystatic CMS</text>
+
+  <rect x="528" y="324" width="224" height="38" rx="19" fill="#F3F6FA" stroke="#D6DCE6" stroke-width="1.2"/>
+  <text x="640" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#111318">Cloudflare Workers</text>
+
+  <rect x="768" y="324" width="228" height="38" rx="19" fill="#F3F6FA" stroke="#D6DCE6" stroke-width="1.2"/>
+  <text x="882" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#111318">Weekly Audit · ntfy</text>
+
+  <rect x="1012" y="324" width="112" height="38" rx="19" fill="#F3F6FA" stroke="#D6DCE6" stroke-width="1.2"/>
+  <text x="1068" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#111318">EN / 中文</text>
+</svg>
