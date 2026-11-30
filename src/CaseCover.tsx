@@ -1,8 +1,34 @@
+import { useState } from 'react';
+
 const INK = '#141413';
 const BLUE = '#1f4fe0';
 const RED = '#e11d48';
 
-export default function CaseCover({ id }: { id: string }) {
+export default function CaseCover({
+  id,
+  imageUrl,
+  alt,
+}: {
+  id: string;
+  imageUrl?: string;
+  alt?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (imageUrl && !failed) {
+    return (
+      <div className="cp-cover">
+        <img
+          src={imageUrl}
+          alt={alt ?? ''}
+          loading="eager"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    );
+  }
+
   const renderArt = () => {
     switch (id) {
       /* CS-01 SpeakEasy: 同心声波与三态节奏条 */

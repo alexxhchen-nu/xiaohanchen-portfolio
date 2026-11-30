@@ -15,6 +15,7 @@ export type WorkItem = {
   metrics: CaseMetric[];
   stack: string[];
   links: CaseLink[];
+  coverImage?: string;
 };
 
 export const WORK: WorkItem[] = [
@@ -34,6 +35,7 @@ export const WORK: WorkItem[] = [
       metrics: c.metrics,
       stack: c.stack,
       links: c.links.filter((l) => !l.url.startsWith('#')),
+      coverImage: (c as { coverImage?: string }).coverImage,
     }),
   ),
   ...SMALLER_CARDS.map(
@@ -52,6 +54,7 @@ export const WORK: WorkItem[] = [
       metrics: c.metrics,
       stack: [],
       links: c.links.filter((l) => !l.url.startsWith('#')),
+      coverImage: (c as { coverImage?: string }).coverImage,
     }),
   ),
 ];

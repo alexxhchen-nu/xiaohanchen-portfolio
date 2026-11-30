@@ -22,7 +22,7 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
       <h1 className="cp-title">{t(w.title, lang)}</h1>
       <p className="cp-sub">{t(w.subtitle, lang)}</p>
 
-      <CaseCover id={w.id} />
+      <CaseCover key={w.id} id={w.id} imageUrl={w.coverImage} alt={t(w.title, lang)} />
 
       <dl className="cp-facts">
         <div>
