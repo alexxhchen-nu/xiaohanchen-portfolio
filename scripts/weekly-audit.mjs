@@ -163,11 +163,11 @@ async function auditGitHubActivity(works, publications) {
         }
       } else if (age <= 90) {
         const hasDesc = Boolean(r.description && r.description.trim().length >= 12);
-        const priority = hasDesc && (age <= 30 || r.stargazers_count > 0) ? '强烈建议收录' : '可选收录';
+        const priority = hasDesc && (age <= 30 || r.stargazers_count > 0) ? 'Recommend / 强烈建议' : 'Optional / 可选';
         unlisted.push({
           name: r.name,
           url: r.html_url,
-          description: r.description?.trim() || '（暂无 GitHub 简介）',
+          description: r.description?.trim() || '(No GitHub description / 暂无简介)',
           language: r.language || '—',
           pushedDays: age,
           stars: r.stargazers_count,
@@ -177,7 +177,7 @@ async function auditGitHubActivity(works, publications) {
     }
 
     unlisted.sort((a, b) => {
-      if (a.priority !== b.priority) return a.priority === '强烈建议收录' ? -1 : 1;
+      if (a.priority !== b.priority) return a.priority.startsWith('Recommend') ? -1 : 1;
       return a.pushedDays - b.pushedDays;
     });
 
@@ -199,7 +199,9 @@ function auditContentAndParity(allGroups) {
     for (const item of items) {
       if (groupName !== 'site' && typeof item.data.order === 'number') {
         if (orders.has(item.data.order)) {
-          schemaIssues.push(`\`${item.file}\` 与 \`${orders.get(item.data.order)}\` 的 \`order\` 重复（均为 ${item.data.order}）`);
+          schemaIssues.push(
+            `Duplicate \`order\` (${item.data.order}) in \`${item.file}\` and \`${orders.get(item.data.order)}\` / 排序值重复`,
+          );
         } else {
           orders.set(item.data.order, item.file);
         }
@@ -213,7 +215,7 @@ function auditContentAndParity(allGroups) {
             parityIssues.push({
               file: item.file,
               field: keyPath,
-              reason: !en ? '英文为空' : '中文为空',
+              reason: !en ? 'Missing EN text / 英文为空' : 'Missing ZH text / 中文为空',
             });
             return;
           }
@@ -223,7 +225,7 @@ function auditContentAndParity(allGroups) {
             parityIssues.push({
               file: item.file,
               field: keyPath,
-              reason: `分段数不一致（EN ${enSegs} 段 vs ZH ${zhSegs} 段，可能只改了一侧）`,
+              reason: `Segment mismatch (EN ${enSegs} vs ZH ${zhSegs}) / 分段数不一致，可能只更新了一侧`,
             });
             return;
           }
@@ -234,7 +236,7 @@ function auditContentAndParity(allGroups) {
               parityIssues.push({
                 file: item.file,
                 field: keyPath,
-                reason: `中英长度比例异常（EN ${en.length} 字符 vs ZH ${zh.length} 字符）`,
+                reason: `Length drift (EN ${en.length} chars vs ZH ${zh.length} chars) / 中英长度比例异常`,
               });
             }
           }
@@ -282,12 +284,23 @@ async function checkExternalLinks(urls) {
       if (res.status >= 200 && res.status < 400) {
         results.push({ ...entry, ok: true, status: res.status, note: 'OK' });
       } else if (res.status === 403 || res.status === 429 || res.status === 999) {
-        results.push({ ...entry, ok: true, warn: true, status: res.status, note: '防爬虫/限流，建议人工抽查' });
+        results.push({
+          ...entry,
+          ok: true,
+          warn: true,
+          status: res.status,
+          note: 'Bot-blocked / rate-limited — verify manually / 防爬虫拦截，建议人工抽查',
+        });
       } else {
         results.push({ ...entry, ok: false, status: res.status, note: `HTTP ${res.status}` });
       }
     } catch (err) {
-      results.push({ ...entry, ok: false, status: 'ERR', note: err.name === 'AbortError' ? '超时' : err.message });
+      results.push({
+        ...entry,
+        ok: false,
+        status: 'ERR',
+        note: err.name === 'AbortError' ? 'Timeout / 超时' : err.message,
+      });
     }
   }
   return results;
@@ -303,26 +316,26 @@ async function auditLiveEndpoints() {
     const hasFonts = html.includes('Fraunces') && html.includes('Instrument+Sans');
     const hasOg = html.includes('og:image');
     checks.push({
-      name: '前台首页 (`/`)',
+      name: 'Homepage / 前台首页 (`/`)',
       url: `${LIVE_ORIGIN}/`,
       ok: res.status === 200 && hasFonts && hasOg,
-      detail: `HTTP ${res.status} · 字体 ${hasFonts ? '✅' : '❌'} · OG ${hasOg ? '✅' : '❌'}`,
+      detail: `HTTP ${res.status} · Fonts/字体 ${hasFonts ? '✅' : '❌'} · OG ${hasOg ? '✅' : '❌'}`,
     });
   } catch (err) {
-    checks.push({ name: '前台首页 (`/`)', url: `${LIVE_ORIGIN}/`, ok: false, detail: err.message });
+    checks.push({ name: 'Homepage / 前台首页 (`/`)', url: `${LIVE_ORIGIN}/`, ok: false, detail: err.message });
   }
 
   // 2. OG Card
   try {
     const res = await fetchWithTimeout(`${LIVE_ORIGIN}/assets/og-card.png`, { method: 'HEAD' }, 9000);
     checks.push({
-      name: 'OG 分享卡片',
+      name: 'OG Card / 分享卡片',
       url: `${LIVE_ORIGIN}/assets/og-card.png`,
       ok: res.status === 200,
       detail: `HTTP ${res.status}`,
     });
   } catch (err) {
-    checks.push({ name: 'OG 分享卡片', url: `${LIVE_ORIGIN}/assets/og-card.png`, ok: false, detail: err.message });
+    checks.push({ name: 'OG Card / 分享卡片', url: `${LIVE_ORIGIN}/assets/og-card.png`, ok: false, detail: err.message });
   }
 
   // 3. Keystatic UI
@@ -347,7 +360,7 @@ async function auditLiveEndpoints() {
       name: 'Keystatic GitHub OAuth',
       url: `${LIVE_ORIGIN}/api/keystatic/github/login`,
       ok,
-      detail: ok ? 'HTTP 307 → GitHub OAuth ✅' : `HTTP ${res.status}（请检查 Cloudflare Secrets）`,
+      detail: ok ? 'HTTP 307 → GitHub OAuth ✅' : `HTTP ${res.status} (Check Cloudflare Secrets / 请检查密钥)`,
     });
   } catch (err) {
     checks.push({ name: 'Keystatic GitHub OAuth', url: `${LIVE_ORIGIN}/api/keystatic/github/login`, ok: false, detail: err.message });
@@ -359,13 +372,13 @@ async function auditLiveEndpoints() {
     const loc = res.headers.get('location') || '';
     const ok = (res.status === 301 || res.status === 308) && loc.startsWith(LIVE_ORIGIN);
     checks.push({
-      name: '旧域名 301 跳转',
+      name: 'Legacy 301 Redirect / 旧域名跳转',
       url: `${LEGACY_ORIGIN}/`,
       ok,
-      detail: ok ? `HTTP ${res.status} → ${loc}` : `HTTP ${res.status} (${loc || '无跳转'})`,
+      detail: ok ? `HTTP ${res.status} → ${loc}` : `HTTP ${res.status} (${loc || 'no redirect'})`,
     });
   } catch (err) {
-    checks.push({ name: '旧域名 301 跳转', url: `${LEGACY_ORIGIN}/`, ok: false, detail: err.message });
+    checks.push({ name: 'Legacy 301 Redirect / 旧域名跳转', url: `${LEGACY_ORIGIN}/`, ok: false, detail: err.message });
   }
 
   return checks;
@@ -430,20 +443,20 @@ function auditEditorialAndSeo(works, liveChecks, parityIssues, deadLinks) {
   for (const c of liveChecks) {
     if (!c.ok) {
       score -= 15;
-      suggestions.p0.push(`线上异常：**${c.name}**（${c.detail}）`);
+      suggestions.p0.push(`Live check failed / 线上异常: **${c.name}** (${c.detail})`);
     }
   }
 
   // Dead links -> P0
   for (const l of deadLinks) {
     score -= 8;
-    suggestions.p0.push(`失效外链：\`${l.source}\` 中的 ${l.label}（${l.url} → ${l.note}）`);
+    suggestions.p0.push(`Broken link / 失效外链: \`${l.source}\` → ${l.label} (${l.url} → ${l.note})`);
   }
 
   // EN/ZH parity issues -> P1
   for (const p of parityIssues) {
     score -= 4;
-    suggestions.p1.push(`双语同步：\`${p.file}\` → \`${p.field}\`：${p.reason}`);
+    suggestions.p1.push(`Bilingual sync / 双语同步: \`${p.file}\` → \`${p.field}\` — ${p.reason}`);
   }
 
   // Case study completeness & cover images
@@ -457,21 +470,21 @@ function auditEditorialAndSeo(works, liveChecks, parityIssues, deadLinks) {
     if (!d.metrics || d.metrics.length < 2) lowMetrics.push(`${d.no} (${w.id})`);
     if (!d.problem?.en || !d.approach?.en || !d.outcome?.en) {
       score -= 3;
-      suggestions.p1.push(`案例结构不完整：\`${w.file}\` 缺少 problem / approach / outcome 段落`);
+      suggestions.p1.push(`Incomplete case structure / 案例结构缺失: \`${w.file}\` (missing problem/approach/outcome)`);
     }
   }
 
   if (missingLinks.length > 0) {
     score -= Math.min(8, missingLinks.length * 2);
-    suggestions.p2.push(`以下案例暂无外部演示/仓库链接，可考虑补充：${missingLinks.join('、')}`);
+    suggestions.p2.push(`Cases without external links / 暂无外链案例: ${missingLinks.join(', ')}`);
   }
   if (lowMetrics.length > 0) {
     score -= Math.min(6, lowMetrics.length * 2);
-    suggestions.p2.push(`以下案例量化指标不足 2 项：${lowMetrics.join('、')}`);
+    suggestions.p2.push(`Cases with <2 quantified metrics / 量化指标不足 2 项: ${lowMetrics.join(', ')}`);
   }
   if (withCover < works.length) {
     suggestions.p2.push(
-      `实景封面覆盖率：当前 **${withCover}/${works.length}** 篇使用 Cloudflare R2 实景封面（其余使用极简几何 SVG 封面，可在 Keystatic 随时为重点案例补图）`,
+      `R2 cover image coverage / 实景封面覆盖率: **${withCover}/${works.length}** (others use minimal geometric SVG covers; add R2 URLs in Keystatic anytime)`,
     );
   }
 
@@ -493,7 +506,7 @@ function auditEditorialAndSeo(works, liveChecks, parityIssues, deadLinks) {
       seoChecks.push({ label, ok });
       if (!ok) {
         score -= 3;
-        suggestions.p1.push(`SEO 缺失：\`src/pages/index.astro\` 缺少 ${label}`);
+        suggestions.p1.push(`Missing SEO tag / SEO 缺失: \`src/pages/index.astro\` → ${label}`);
       }
     }
   }
@@ -522,54 +535,58 @@ function renderReport({
   const p2 = [...editorial.suggestions.p2];
 
   if (build.ran && !build.ok) {
-    p0.unshift(`构建失败：\`pnpm build\` 报错，请立即修复`);
+    p0.unshift(`Build failed / 构建失败: \`pnpm build\` exited with error`);
   }
-  for (const s of schemaIssues) p1.push(`数据校验：${s}`);
-  for (const r of gh.unlisted.filter((x) => x.priority === '强烈建议收录')) {
-    p1.push(`新增作品候选：**[${r.name}](${r.url})**（${r.pushedDays} 天前更新）— ${r.description}`);
+  for (const s of schemaIssues) p1.push(`Schema check / 数据校验: ${s}`);
+  for (const r of gh.unlisted.filter((x) => x.priority.startsWith('Recommend'))) {
+    p1.push(`New project candidate / 新增作品候选: **[${r.name}](${r.url})** (${r.pushedDays}d ago) — ${r.description}`);
   }
   for (const r of gh.updatedListed) {
-    p2.push(`已收录项目近期活跃：**[${r.name}](${r.url})**（对应 \`${r.workNo}\`，${r.pushedDays} 天前更新），可检查指标/状态是否需刷新`);
+    p2.push(
+      `Active listed project / 已收录项目活跃: **[${r.name}](${r.url})** (\`${r.workNo}\`, ${r.pushedDays}d ago) — consider refreshing metrics/status`,
+    );
   }
   for (const d of deps.outdated.filter((x) => x.isMajor)) {
-    p2.push(`主版本升级可用：\`${d.name}\` ${d.current} → ${d.latest}`);
+    p2.push(`Major upgrade available / 主版本更新: \`${d.name}\` ${d.current} → ${d.latest}`);
   }
 
   const needsUpdate = p0.length > 0 || p1.length > 0;
   const verdict = p0.length > 0
-    ? `🔴 **需要立即处理**（发现 ${p0.length} 项 P0 严重问题，${p1.length} 项 P1 建议更新）`
+    ? `🔴 **Action Required / 需要立即处理** — ${p0.length} P0 critical issue(s), ${p1.length} P1 update suggestion(s)`
     : needsUpdate
-      ? `🟡 **建议更新作品集**（发现 ${p1.length} 项内容/双语/新项目建议，${p2.length} 项可选优化）`
-      : `🟢 **状态健康，本周无需更新**（所有线上检测与内容校验均通过）`;
+      ? `🟡 **Update Recommended / 建议更新作品集** — ${p1.length} P1 content/project suggestion(s), ${p2.length} P2 optional polish item(s)`
+      : `🟢 **Healthy — No Update Needed / 状态健康，本周无需更新**`;
 
   const lines = [];
-  lines.push(`# Weekly Portfolio Audit Report`);
+  lines.push(`# Weekly Portfolio Audit Report · 作品集每周巡检报告`);
   lines.push(``);
-  lines.push(`> **巡检日期**：${TODAY_ISO}　|　**健康评分**：**${editorial.score} / 100**　|　**快捷编辑**：[打开 Keystatic CMS 后台](${KEYSTATIC_URL})`);
+  lines.push(
+    `> **Date / 日期**: ${TODAY_ISO}　|　**Health Score / 健康分**: **${editorial.score} / 100**　|　**Quick Edit / 快捷编辑**: [Open Keystatic CMS](${KEYSTATIC_URL})`,
+  );
   lines.push(``);
-  lines.push(`## 本周结论`);
+  lines.push(`## Verdict · 本周结论`);
   lines.push(``);
   lines.push(verdict);
   lines.push(``);
 
   // Action Checklist
-  lines.push(`## 行动清单（按优先级）`);
+  lines.push(`## Action Checklist · 行动清单`);
   lines.push(``);
   if (p0.length === 0 && p1.length === 0 && p2.length === 0) {
-    lines.push(`- [x] 本周无待办项，保持现状即可。`);
+    lines.push(`- [x] Nothing urgent this week. / 本周无待办项，保持现状即可。`);
   } else {
     if (p0.length > 0) {
-      lines.push(`### P0 · 必须修复`);
+      lines.push(`### P0 · Must Fix / 必须修复`);
       for (const item of p0) lines.push(`- [ ] ${item}`);
       lines.push(``);
     }
     if (p1.length > 0) {
-      lines.push(`### P1 · 建议本周更新`);
+      lines.push(`### P1 · Recommended Updates / 建议本周更新`);
       for (const item of p1) lines.push(`- [ ] ${item}`);
       lines.push(``);
     }
     if (p2.length > 0) {
-      lines.push(`### P2 · 可选优化`);
+      lines.push(`### P2 · Optional Polish / 可选优化`);
       for (const item of p2) lines.push(`- [ ] ${item}`);
       lines.push(``);
     }
@@ -578,32 +595,36 @@ function renderReport({
   // 1. GitHub Activity Radar
   lines.push(`---`);
   lines.push(``);
-  lines.push(`## 1. GitHub 新项目与活跃更新雷达`);
+  lines.push(`## 1. GitHub Activity Radar · 新项目与动态雷达`);
   lines.push(``);
   if (gh.error) {
-    lines.push(`> ⚠️ GitHub API 拉取失败：${gh.error}`);
+    lines.push(`> ⚠️ GitHub API error / 拉取失败: ${gh.error}`);
   } else {
-    lines.push(`已扫描 \`${GITHUB_USER}\` 下 **${gh.totalPublic}** 个非 Fork 公开仓库，对比 \`src/content/work/*.json\`（共 ${editorial.totalWorks} 篇案例）：`);
+    lines.push(
+      `Scanned **${gh.totalPublic}** non-fork public repos under \`${GITHUB_USER}\` against \`src/content/work/*.json\` (${editorial.totalWorks} case studies). / 已扫描 **${gh.totalPublic}** 个非 Fork 公开仓库，对比现有 ${editorial.totalWorks} 篇案例：`,
+    );
     lines.push(``);
     if (gh.unlisted.length > 0) {
-      lines.push(`### 尚未收录的活跃仓库（近 90 天）`);
+      lines.push(`### Active Unlisted Repos (Last 90d) · 尚未收录的活跃仓库`);
       lines.push(``);
-      lines.push(`| 建议级别 | 仓库 | 语言 | 最近更新 | Stars | 简介 |`);
+      lines.push(`| Priority / 建议 | Repo / 仓库 | Lang / 语言 | Updated / 更新 | Stars | Description / 简介 |`);
       lines.push(`| :--- | :--- | :--- | :--- | :---: | :--- |`);
       for (const r of gh.unlisted) {
-        lines.push(`| ${r.priority} | [${r.name}](${r.url}) | ${r.language} | ${r.pushedDays} 天前 | ${r.stars} | ${r.description.replace(/\|/g, '\\|')} |`);
+        lines.push(
+          `| ${r.priority} | [${r.name}](${r.url}) | ${r.language} | ${r.pushedDays}d ago | ${r.stars} | ${r.description.replace(/\|/g, '\\|')} |`,
+        );
       }
       lines.push(``);
     } else {
-      lines.push(`- ✅ 近 90 天内没有遗漏的公开新项目。`);
+      lines.push(`- ✅ No unlisted active public repos in the last 90 days. / 近 90 天内没有遗漏的公开新项目。`);
       lines.push(``);
     }
 
     if (gh.updatedListed.length > 0) {
-      lines.push(`### 已收录项目的近期更新（近 14 天）`);
+      lines.push(`### Recently Updated Listed Projects (Last 14d) · 已收录项目的近期更新`);
       lines.push(``);
       for (const r of gh.updatedListed) {
-        lines.push(`- **[${r.name}](${r.url})**（作品集编号 \`${r.workNo}\`）：${r.pushedDays} 天前有新提交（⭐ ${r.stars}）`);
+        lines.push(`- **[${r.name}](${r.url})** (\`${r.workNo}\`): pushed ${r.pushedDays}d ago (⭐ ${r.stars})`);
       }
       lines.push(``);
     }
@@ -612,39 +633,39 @@ function renderReport({
   // 2. Live Site, Links & Bilingual Health
   lines.push(`---`);
   lines.push(``);
-  lines.push(`## 2. 线上可用性、死链与双语体检`);
+  lines.push(`## 2. Live Site, Links & Bilingual Parity · 线上可用性、死链与双语体检`);
   lines.push(``);
-  lines.push(`### 线上端点监测`);
+  lines.push(`### Live Endpoints · 线上端点监测`);
   lines.push(``);
-  lines.push(`| 检查项 | 状态 | 详情 |`);
+  lines.push(`| Check / 检查项 | Status / 状态 | Detail / 详情 |`);
   lines.push(`| :--- | :---: | :--- |`);
   for (const c of liveChecks) {
     lines.push(`| ${c.name} | ${c.ok ? '✅' : '❌'} | ${c.detail} |`);
   }
   lines.push(``);
 
-  lines.push(`### 外链健康（共检测 ${linkResults.length} 条）`);
+  lines.push(`### External Links · 外链健康 (${linkResults.length} checked)`);
   lines.push(``);
   if (deadLinks.length === 0 && warnLinks.length === 0) {
-    lines.push(`- ✅ 全部 ${linkResults.length} 条外链均可正常访问。`);
+    lines.push(`- ✅ All ${linkResults.length} external links are reachable. / 全部外链均可正常访问。`);
   } else {
     for (const l of deadLinks) {
-      lines.push(`- ❌ \`${l.source}\` — [${l.label}](${l.url})（${l.note}）`);
+      lines.push(`- ❌ \`${l.source}\` — [${l.label}](${l.url}) (${l.note})`);
     }
     for (const l of warnLinks) {
-      lines.push(`- ⚠️ \`${l.source}\` — [${l.label}](${l.url})（HTTP ${l.status} · ${l.note}）`);
+      lines.push(`- ⚠️ \`${l.source}\` — [${l.label}](${l.url}) (HTTP ${l.status} · ${l.note})`);
     }
   }
   lines.push(``);
 
-  lines.push(`### 中英双语一致性检查`);
+  lines.push(`### EN / ZH Bilingual Parity · 中英双语一致性`);
   lines.push(``);
   if (parityIssues.length === 0 && schemaIssues.length === 0) {
-    lines.push(`- ✅ 全部中英双语字段与排序字段均通过校验。`);
+    lines.push(`- ✅ All bilingual fields and \`order\` values passed validation. / 全部双语与排序字段通过校验。`);
   } else {
     for (const s of schemaIssues) lines.push(`- ⚠️ ${s}`);
     for (const p of parityIssues) {
-      lines.push(`- ⚠️ \`${p.file}\` → \`${p.field}\`：${p.reason}`);
+      lines.push(`- ⚠️ \`${p.file}\` → \`${p.field}\`: ${p.reason}`);
     }
   }
   lines.push(``);
@@ -652,26 +673,28 @@ function renderReport({
   // 3. Build & Dependency Health
   lines.push(`---`);
   lines.push(``);
-  lines.push(`## 3. 构建与依赖健康`);
+  lines.push(`## 3. Build & Dependencies · 构建与依赖健康`);
   lines.push(``);
   if (build.ran) {
-    lines.push(`- **Astro + Cloudflare 构建**：${build.ok ? `✅ 通过（耗时 ${build.durationSec}s）` : `❌ 失败（${build.durationSec}s）`}`);
+    lines.push(
+      `- **Astro + Cloudflare Build**: ${build.ok ? `✅ Passed (${build.durationSec}s) / 构建通过` : `❌ Failed (${build.durationSec}s) / 构建失败`}`,
+    );
     if (!build.ok && build.error) {
       lines.push('```text');
       lines.push(build.error);
       lines.push('```');
     }
   } else {
-    lines.push(`- **Astro + Cloudflare 构建**：本次未传 \`--run-build\`，跳过（GitHub Actions 每周自动开启构建验证）。`);
+    lines.push(`- **Astro + Cloudflare Build**: Skipped (pass \`--run-build\` to enable; enabled by default in GitHub Actions).`);
   }
   lines.push(``);
 
   if (deps.error) {
-    lines.push(`- ⚠️ 依赖检查出错：${deps.error}`);
+    lines.push(`- ⚠️ Dependency check error / 依赖检查出错: ${deps.error}`);
   } else if (deps.outdated.length === 0) {
-    lines.push(`- ✅ 全部核心依赖（Astro / Keystatic / React / Wrangler）均为最新。`);
+    lines.push(`- ✅ All core dependencies (Astro / Keystatic / React / Wrangler) are up to date. / 核心依赖均为最新。`);
   } else {
-    lines.push(`| 依赖包 | 当前版本 | 最新版本 | 级别 |`);
+    lines.push(`| Package / 依赖包 | Current / 当前 | Latest / 最新 | Level / 级别 |`);
     lines.push(`| :--- | :---: | :---: | :---: |`);
     for (const d of deps.outdated) {
       lines.push(`| \`${d.name}\` | ${d.current} | ${d.latest} | ${d.isMajor ? '⚠️ Major' : 'Minor / Patch'} |`);
@@ -682,13 +705,15 @@ function renderReport({
   // 4. Editorial & SEO
   lines.push(`---`);
   lines.push(``);
-  lines.push(`## 4. 内容质量与 SEO 检查`);
+  lines.push(`## 4. Editorial & SEO · 内容质量与 SEO 检查`);
   lines.push(``);
-  lines.push(`- **R2 实景封面覆盖**：${editorial.withCover} / ${editorial.totalWorks} 篇（其余展示极简几何 SVG 封面）`);
-  lines.push(`- **SEO 标签校验**：${editorial.seoChecks.map((s) => `${s.ok ? '✅' : '❌'} ${s.label}`).join(' · ')}`);
+  lines.push(
+    `- **R2 Cover Images / 实景封面覆盖**: ${editorial.withCover} / ${editorial.totalWorks} (remaining use minimal geometric SVG covers)`,
+  );
+  lines.push(`- **SEO Tags / 标签校验**: ${editorial.seoChecks.map((s) => `${s.ok ? '✅' : '❌'} ${s.label}`).join(' · ')}`);
   lines.push(``);
   lines.push(`---`);
-  lines.push(`_由 \`scripts/weekly-audit.mjs\` 自动生成 · 可运行 \`pnpm audit:weekly --run-build\` 本地复现。_`);
+  lines.push(`_Auto-generated by \`scripts/weekly-audit.mjs\` · Run locally via \`pnpm audit:weekly --run-build\`._`);
   lines.push(``);
 
   return lines.join('\n');
