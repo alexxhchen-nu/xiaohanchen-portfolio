@@ -1,92 +1,387 @@
 .hm { padding: 0 var(--pad); max-width: var(--container); margin: 0 auto; width: 100%; }
-.hm-hero { padding: clamp(40px, 6vw, 84px) 0 clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--ink); }
-.hm-kicker { font-family: var(--mono); font-size: 13px; color: var(--blue); }
-.hm-name { font-size: clamp(40px, 8.4vw, 124px); font-weight: 900; letter-spacing: -0.045em; line-height: .95; margin-top: 18px; }
-.hm-name span { font-weight: 300; }
-.hm-hero-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: clamp(32px, 5vw, 60px); align-items: start; }
-.hm-lead { font-size: clamp(20px, 2.3vw, 32px); font-weight: 300; line-height: 1.3; letter-spacing: -0.01em; }
-.hm-meta { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--mute); }
-.hm-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; font-family: var(--mono); font-size: 13px; }
-.hm-links a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-.hm-links a:hover { color: var(--blue); border-color: var(--blue); }
 
-.hm-sec { padding: clamp(44px, 6vw, 88px) 0 0; scroll-margin-top: 68px; }
-.hm-sec-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--ink); padding-bottom: 16px; }
-.hm-sec-head span { font-family: var(--mono); font-size: 13px; color: var(--blue); }
-.hm-sec-head h2 { font-size: clamp(26px, 3.4vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; flex: 1; }
-.hm-sec-head button { display: inline-flex; align-items: center; min-height: 32px; font-family: var(--mono); font-size: 12.5px; color: var(--blue); }
-.hm-sec-head button:hover { text-decoration: underline; }
+/* Hero：典藏期刊编辑部排版 × Liquid Glass 折射主卡 */
+.hm-hero {
+  margin-top: clamp(18px, 3vw, 34px);
+  padding: clamp(28px, 4.4vw, 56px);
+  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.hm-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.hm-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+.hm-name {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6.4vw, 90px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  margin-top: 20px;
+  color: var(--ink);
+}
+.hm-name span {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--blue);
+}
+.hm-hero-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(24px, 4.5vw, 64px);
+  margin-top: clamp(26px, 4vw, 44px);
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.hm-lead {
+  font-family: var(--sans);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 400;
+  line-height: 1.44;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.hm-hero-side {
+  padding-left: clamp(0px, 2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+.hm-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+.hm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.hm-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .16s ease, border-color .16s ease, transform .16s ease, background .16s ease;
+}
+.hm-links a:hover {
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(31, 79, 224, 0.35);
+  transform: translateY(-1px);
+}
 
-.hm-group { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--mute); margin-top: 28px; padding-bottom: 6px; }
+/* 章节眉题：典藏期刊衬线标题 + 信号红编号 */
+.hm-sec { padding: clamp(52px, 6.5vw, 92px) 0 0; scroll-margin-top: 84px; }
+.hm-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 0 6px 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.hm-sec-head span {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--red);
+}
+.hm-sec-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  flex: 1;
+}
+.hm-sec-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  transition: background .16s, transform .16s;
+}
+.hm-sec-head button:hover {
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
+}
 
-.hm-work { list-style: none; margin: 0; padding: 0; }
+.hm-group {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  margin: 20px 0 12px 6px;
+}
+.hm-sec > div + div > .hm-group { margin-top: 40px; }
+
+/* Selected Work：D 的大圆角 Liquid Glass 悬浮长条卡 × A 的衬线标题 */
+.hm-work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 .hm-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 2.3fr) minmax(0, 1.05fr) minmax(140px, 0.85fr) 24px;
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: 64px minmax(0, 2.25fr) minmax(0, 1.05fr) minmax(145px, 0.85fr) 26px;
+  gap: 18px;
+  align-items: center;
   width: 100%;
   text-align: left;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-  transition: background .15s;
+  padding: 22px 26px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
 }
 .hm-row:hover,
 .hm-row:focus-visible {
-  background: rgba(31, 79, 224, .05);
+  transform: translateY(-2px);
+  border-color: rgba(31, 79, 224, 0.32);
+  box-shadow: var(--glass-shadow-hover);
+  background: var(--glass-bg-strong);
 }
 .hm-row:hover .hm-row-main strong,
 .hm-row:focus-visible .hm-row-main strong {
   color: var(--blue);
 }
-.hm-row-no { white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--mute); padding-top: 4px; }
-.hm-row-main strong { display: block; font-size: clamp(18px, 2vw, 25px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; transition: color .15s; }
-.hm-row-main em { display: block; font-style: normal; font-size: 14px; color: var(--mute); margin-top: 6px; line-height: 1.48; }
-.hm-row-tag { font-family: var(--mono); font-size: 12px; color: var(--mute); line-height: 1.5; padding-top: 4px; }
-.hm-row-metric { text-align: right; padding-top: 2px; }
-.hm-row-metric b { display: block; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; line-height: 1.25; }
-.hm-row-metric i { display: block; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 4px; line-height: 1.4; }
-.hm-row-arrow { font-size: 20px; color: var(--blue); opacity: 0.35; text-align: right; padding-top: 2px; transition: opacity .15s, transform .15s; }
+.hm-row-no {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue);
+}
+.hm-row-main strong {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--ink);
+  transition: color .15s;
+}
+.hm-row-main em {
+  display: block;
+  font-style: normal;
+  font-size: 13.5px;
+  color: var(--mute);
+  margin-top: 6px;
+  line-height: 1.52;
+}
+.hm-row-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.hm-row-metric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hm-row-metric b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.hm-row-metric i {
+  display: block;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.hm-row-arrow {
+  font-size: 18px;
+  color: var(--blue);
+  opacity: 0.45;
+  text-align: right;
+  transition: opacity .16s, transform .18s ease;
+}
 .hm-row:hover .hm-row-arrow,
-.hm-row:focus-visible .hm-row-arrow { opacity: 1; transform: translateX(3px); }
+.hm-row:focus-visible .hm-row-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
 
-.hm-tr { display: grid; grid-template-columns: 180px minmax(0, 1.4fr) minmax(0, 2fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.hm-tr--pub { grid-template-columns: 180px minmax(0, 1fr) auto; }
-.hm-td-period { font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
-.hm-td-main strong { display: block; font-weight: 500; font-size: 16px; line-height: 1.35; }
-.hm-td-main em { line-height: 1.5; display: block; font-style: normal; font-size: 13px; color: var(--mute); margin-top: 4px; }
-.hm-tr p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
-.hm-td-link { display: inline-flex; align-items: center; min-height: 32px; font-family: var(--mono); font-size: 12.5px; color: var(--blue); justify-self: end; white-space: nowrap; }
-.hm-td-link:hover { text-decoration: underline; }
+/* Experience & Publications：整体液态玻璃面板 */
+.hm-table {
+  border-radius: 24px;
+  padding: 6px 28px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.hm-tr {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1.35fr) minmax(0, 2fr);
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.hm-tr:last-child { border-bottom: 0; }
+.hm-tr--pub { grid-template-columns: 120px minmax(0, 1fr) auto; }
+.hm-td-period { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--mute); }
+.hm-td-main strong { display: block; font-family: var(--sans); font-weight: 600; font-size: 16.5px; letter-spacing: -0.015em; line-height: 1.35; color: var(--ink); }
+.hm-td-main em { line-height: 1.5; display: block; font-style: normal; font-size: 12.5px; color: var(--mute); margin-top: 4px; }
+.hm-tr p { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.hm-td-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  justify-self: end;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .16s, border-color .16s;
+}
+.hm-td-link:hover { background: rgba(255, 255, 255, 0.94); border-color: rgba(31, 79, 224, 0.35); }
 
-.hm-skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 5vw, 80px); }
-.hm-skills > div { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.hm-skills h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--blue); margin-bottom: 8px; }
-.hm-skills p { font-size: 14.5px; line-height: 1.6; }
+/* Skills：液态玻璃双列卡 */
+.hm-skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.hm-skills > div {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.hm-skills h3 {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.hm-skills p { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
 
-.hm-contact { padding-bottom: clamp(48px, 8vw, 120px); }
-.hm-mail { display: inline-block; margin-top: 28px; font-size: clamp(22px, 4.6vw, 64px); font-weight: 900; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; border-bottom: 3px solid var(--ink); }
-.hm-mail:hover { color: var(--blue); border-color: var(--blue); }
-.hm-contact p { line-height: 1.5; font-family: var(--mono); font-size: 13px; color: var(--mute); margin-top: 16px; }
+/* Contact：液态玻璃收尾卡 + 典藏衬线大号邮箱 */
+.hm-contact { padding-bottom: clamp(48px, 7vw, 96px); }
+.hm-mail {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 18px 28px;
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-family: var(--serif);
+  font-size: clamp(26px, 4.2vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .18s ease, transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.hm-mail:hover {
+  color: var(--blue);
+  border-color: rgba(31, 79, 224, 0.35);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px);
+}
+.hm-contact p { line-height: 1.6; font-family: var(--mono); font-size: 12.5px; color: var(--mute); margin-top: 16px; padding-left: 6px; }
 
 @media (max-width: 860px) {
+  .hm-hero { padding: 24px 20px; border-radius: 22px; }
   .hm-hero-row, .hm-skills { grid-template-columns: 1fr; }
+  .hm-hero-side { padding-left: 0; border-left: 0; padding-top: 18px; border-top: 1px solid var(--line); }
   .hm-links a { min-height: 36px; }
   .hm-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
-    padding: 20px 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    align-items: start;
   }
-  .hm-row-no { grid-column: 1; grid-row: 1; padding-top: 0; }
-  .hm-row-arrow { grid-column: 2; grid-row: 1; opacity: 0.7; padding-top: 0; font-size: 16px; }
+  .hm-row-no { grid-column: 1; grid-row: 1; }
+  .hm-row-arrow { grid-column: 2; grid-row: 1; opacity: 0.75; font-size: 16px; }
   .hm-row-main { grid-column: 1 / -1; }
-  .hm-row-tag { grid-column: 1 / -1; padding-top: 0; }
-  .hm-row-metric { grid-column: 1 / -1; text-align: left; padding-top: 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .hm-row-tag { grid-column: 1 / -1; }
+  .hm-row-metric { grid-column: 1 / -1; text-align: left; padding-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
   .hm-row-metric i { margin-top: 0; }
+  .hm-table { padding: 4px 20px; border-radius: 18px; }
   .hm-tr, .hm-tr--pub { grid-template-columns: 1fr; gap: 6px; }
-  .hm-td-link { justify-self: start; }
-}
-
-@media (max-width: 640px) {
-  .hm-name span { font-weight: 400; }
+  .hm-td-link { justify-self: start; margin-top: 4px; }
+  .hm-mail { padding: 14px 18px; border-radius: 16px; }
 }
