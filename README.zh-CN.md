@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://dev.xiaohanchen.cc">
-    <img src="./docs/readme/zh/hero.svg" width="100%" alt="陈晓涵（Alex）个人作品集 — Liquid Editorial 视觉体系，基于 Astro 7、Keystatic CMS、Cloudflare Workers 与每周自动巡检">
+    <img src="./docs/readme/zh/hero.png" width="100%" alt="陈晓涵（Alex）个人作品集 — Liquid Editorial 视觉体系，基于 Astro 7、Keystatic CMS、Cloudflare Workers 与每周自动巡检">
   </a>
 </p>
 
@@ -49,7 +49,7 @@
 ## 系统架构
 
 <p align="center">
-  <img src="./docs/readme/zh/architecture.svg" width="100%" alt="系统架构图：Keystatic CMS 编辑提交 Git JSON，Astro 7 构建至 Cloudflare Workers 与 R2，每周巡检推送至 ntfy.sh">
+  <img src="./docs/readme/zh/architecture.png" width="100%" alt="系统架构图：Keystatic CMS 编辑提交 Git JSON，Astro 7 构建至 Cloudflare Workers 与 R2，每周巡检推送至 ntfy.sh">
 </p>
 
 - **内容集合（`src/content/`）**：`site/hero.json`（个人简介单例）、`work/*.json`（9 篇案例）、`experience/*.json`（4 段经历）、`publications/*.json`（4 篇论文）、`skills/*.json`（4 组技能）。

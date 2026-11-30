@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://dev.xiaohanchen.cc">
-    <img src="./docs/readme/en/hero.svg" width="100%" alt="Xiaohan (Alex) Chen Portfolio — Liquid Editorial portfolio powered by Astro 7, Keystatic CMS, Cloudflare Workers, and Weekly Audit automation">
+    <img src="./docs/readme/en/hero.png" width="100%" alt="Xiaohan (Alex) Chen Portfolio — Liquid Editorial portfolio powered by Astro 7, Keystatic CMS, Cloudflare Workers, and Weekly Audit automation">
   </a>
 </p>
 
@@ -49,7 +49,7 @@ A personal portfolio that treats editorial typography, structured case studies, 
 ## Architecture
 
 <p align="center">
-  <img src="./docs/readme/en/architecture.svg" width="100%" alt="Architecture flow from Keystatic CMS and Git JSON through Astro 7 and Cloudflare Workers to Weekly Audit and ntfy.sh">
+  <img src="./docs/readme/en/architecture.png" width="100%" alt="Architecture flow from Keystatic CMS and Git JSON through Astro 7 and Cloudflare Workers to Weekly Audit and ntfy.sh">
 </p>
 
 - **Content Collections (`src/content/`)**: `site/hero.json` (singleton), `work/*.json` (9 case studies), `experience/*.json` (4), `publications/*.json` (4), `skills/*.json` (4).
