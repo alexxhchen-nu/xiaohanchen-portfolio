@@ -1,0 +1,15 @@
+{
+  "order": 30,
+  "title": {
+    "en": "03 / Data Journalism & Computational Social Science",
+    "zh": "03 / 数据新闻与计算社会科学"
+  },
+  "items": [
+    "Social Network Analysis (NetworkX, Gephi)",
+    "Entity Resolution & Public-Record Auditing",
+    "Investigative Interviewing & SEC/FOIA Verification",
+    "Empirical Literature Synthesis & Meta-Analytic Matrices",
+    "Cross-Platform Content & Framing Analysis",
+    "R (ggplot2) & Reproducible LaTeX / Zenodo Archiving"
+  ]
+}

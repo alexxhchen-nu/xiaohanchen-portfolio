@@ -1,4 +1,4 @@
-import { BiText, CASE_STUDIES, CaseLink, CaseMetric, SMALLER_CARDS } from './i18n';
+import { type BiText, CASE_STUDIES, type CaseLink, type CaseMetric, SMALLER_CARDS } from './i18n';
 
 export type WorkItem = {
   id: string;

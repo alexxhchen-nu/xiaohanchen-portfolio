@@ -1,2 +1,5 @@
 node_modules/
 .pnpm-store/
+.astro/
+dist/
+.wrangler/

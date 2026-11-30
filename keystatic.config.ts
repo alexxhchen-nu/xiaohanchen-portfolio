@@ -1,0 +1,169 @@
+import { collection, config, fields, singleton } from '@keystatic/core';
+
+const isProd =
+  typeof process !== 'undefined'
+    ? process.env.NODE_ENV === 'production'
+    : import.meta.env?.PROD === true;
+
+const biText = (label: string, multiline = false) =>
+  fields.object(
+    {
+      en: fields.text({ label: `${label} (EN)`, multiline }),
+      zh: fields.text({ label: `${label} (中文)`, multiline }),
+    },
+    { label },
+  );
+
+export default config({
+  storage: isProd
+    ? {
+        kind: 'github',
+        repo: 'alexxhchen-nu/xiaohanchen-portfolio',
+      }
+    : {
+        kind: 'local',
+      },
+  ui: {
+    brand: {
+      name: 'Xiaohan Chen · Portfolio CMS',
+    },
+    navigation: {
+      Profile: ['hero'],
+      Content: ['work', 'experience', 'publications', 'skills'],
+    },
+  },
+  singletons: {
+    hero: singleton({
+      label: 'Hero & Contact',
+      path: 'src/content/site/hero',
+      format: { data: 'json' },
+      schema: {
+        namePrefix: fields.text({ label: 'Name Prefix', defaultValue: 'Xiaohan' }),
+        nameNick: fields.text({ label: 'Italic Accent Nickname', defaultValue: '(Alex)' }),
+        nameSuffix: fields.text({ label: 'Name Suffix', defaultValue: 'Chen' }),
+        role: biText('Role Kicker'),
+        lead: biText('Lead Statement', true),
+        meta: biText('Bio / Affiliation Meta', true),
+        email: fields.text({ label: 'Contact Email' }),
+        contactNote: biText('Contact Note'),
+      },
+    }),
+  },
+  collections: {
+    work: collection({
+      label: 'Selected Work',
+      slugField: 'id',
+      path: 'src/content/work/*',
+      format: { data: 'json' },
+      columns: ['no', 'group', 'order'],
+      schema: {
+        id: fields.slug({ name: { label: 'Slug ID (URL key)' } }),
+        order: fields.integer({ label: 'Display Order (lower first)', defaultValue: 10 }),
+        no: fields.text({ label: 'Index Label (e.g. CS-01, DJ-01)' }),
+        group: fields.select({
+          label: 'Category Group',
+          options: [
+            { label: 'AI Systems & Data Engineering', value: 'systems' },
+            { label: 'Data Journalism & Research', value: 'journalism' },
+          ],
+          defaultValue: 'systems',
+        }),
+        coverImage: fields.text({
+          label: 'Cover Image URL (Cloudflare R2 — leave empty for minimal geometric cover)',
+        }),
+        tag: biText('Tag'),
+        status: biText('Status'),
+        title: biText('Title'),
+        subtitle: biText('Subtitle', true),
+        problem: biText('Problem', true),
+        approach: biText('Approach / Architecture', true),
+        outcome: biText('Outcome / Impact', true),
+        bullets: fields.array(biText('Bullet Point', true), {
+          label: 'Key Details',
+          itemLabel: (props) => props.fields.en.value || 'Bullet',
+        }),
+        metrics: fields.array(
+          fields.object({
+            value: fields.text({ label: 'Value (e.g. 505 / 434)' }),
+            label: biText('Label'),
+          }),
+          {
+            label: 'Key Metrics',
+            itemLabel: (props) => props.fields.value.value || 'Metric',
+          },
+        ),
+        stack: fields.array(fields.text({ label: 'Technology' }), {
+          label: 'Tech Stack',
+          itemLabel: (props) => props.value || 'Tech',
+        }),
+        links: fields.array(
+          fields.object({
+            label: biText('Link Label'),
+            url: fields.text({ label: 'URL (https://... or mailto:...)' }),
+          }),
+          {
+            label: 'External Links',
+            itemLabel: (props) => props.fields.label.fields.en.value || props.fields.url.value || 'Link',
+          },
+        ),
+      },
+    }),
+
+    experience: collection({
+      label: 'Experience',
+      slugField: 'id',
+      path: 'src/content/experience/*',
+      format: { data: 'json' },
+      columns: ['order'],
+      schema: {
+        id: fields.slug({ name: { label: 'ID' } }),
+        order: fields.integer({ label: 'Display Order', defaultValue: 10 }),
+        period: biText('Period'),
+        org: biText('Organization'),
+        role: biText('Role'),
+        line: biText('One-line Summary', true),
+      },
+    }),
+
+    publications: collection({
+      label: 'Publications',
+      slugField: 'slug',
+      path: 'src/content/publications/*',
+      format: { data: 'json' },
+      columns: ['year', 'order'],
+      schema: {
+        slug: fields.slug({ name: { label: 'Slug' } }),
+        order: fields.integer({ label: 'Display Order', defaultValue: 10 }),
+        year: fields.text({ label: 'Year', defaultValue: '2026' }),
+        venue: fields.text({ label: 'Venue / Target' }),
+        status: fields.text({ label: 'Status' }),
+        title: fields.text({ label: 'Paper Title' }),
+        authors: fields.text({ label: 'Authors' }),
+        orcid: fields.text({ label: 'ORCID', defaultValue: '0009-0003-7124-5208' }),
+        summary: fields.text({ label: 'Abstract / Summary', multiline: true }),
+        artifacts: fields.array(fields.text({ label: 'Artifact Tag' }), {
+          label: 'Artifacts',
+          itemLabel: (props) => props.value || 'Artifact',
+        }),
+        link: fields.text({ label: 'DOI / Live URL (optional)' }),
+      },
+    }),
+
+    skills: collection({
+      label: 'Skills',
+      slugField: 'id',
+      path: 'src/content/skills/*',
+      format: { data: 'json' },
+      columns: ['order'],
+      schema: {
+        id: fields.slug({ name: { label: 'ID' } }),
+        order: fields.integer({ label: 'Display Order', defaultValue: 10 }),
+        title: biText('Category Title'),
+        items: fields.array(fields.text({ label: 'Skill' }), {
+          label: 'Skill Items',
+          itemLabel: (props) => props.value || 'Skill',
+        }),
+      },
+    }),
+  },
+});

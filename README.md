@@ -1,15 +1,15 @@
 # Xiaohan (Alex) Chen — Portfolio
 
 Live site: **`https://dev.xiaohanchen.cc`** (also routed on `https://xiaohanchen.cc`)  
-Visual CMS: **`https://dev.xiaohanchen.cc/#/studio`**  
+Keystatic CMS Workbench: **`/keystatic`** (local dev zero-config; production GitHub mode at `https://dev.xiaohanchen.cc/keystatic`)  
 Design System Contract: see [DESIGN.md](./DESIGN.md)
 
 ## Architecture
-- **Frontend**: React 19 + TypeScript + esbuild (`pnpm build` → `dist/`).
-- **Backend & Storage**: Cloudflare Worker (`worker/index.ts`) + Static Assets (`dist/`) + Cloudflare R2 bucket (`MEDIA` → `xiaohanchen-portfolio-media`).
-  - `GET /api/content` — loads live `portfolio/content.json` from R2 (silently falls back to bundled defaults if uninitialized or offline).
-  - `PUT /api/content` — publishes Studio edits to R2 in seconds (requires `X-Studio-Token` or Cloudflare Access).
-  - `POST /api/upload` & `GET /media/*` — uploads cover images directly to R2 and serves them with 1-year immutable caching.
+- **Framework**: Astro 7 + React 19 + `@astrojs/cloudflare` (Cloudflare Workers).
+- **CMS**: **Keystatic** (`keystatic.config.ts`) storing structured bilingual JSON in `src/content/` (`site/hero.json`, `work/*.json`, `experience/*.json`, `publications/*.json`, `skills/*.json`).
+  - **Local mode** (`pnpm dev`): edits save directly to `src/content/` on disk — zero configuration.
+  - **Production mode** (`https://dev.xiaohanchen.cc/keystatic`): commits directly to `alexxhchen-nu/xiaohanchen-portfolio` via GitHub OAuth, triggering automatic Cloudflare Workers redeployment.
+- **Cover Images**: Paste any public Cloudflare R2 image URL into a project's `coverImage` field in Keystatic; leave empty to render the bespoke minimalist geometric cover (`src/CaseCover.tsx`).
 - **Legacy Redirects**:
   - `xiaohanchen-portfolio.pages.dev/*` → `301` to `https://dev.xiaohanchen.cc/*`
   - `xiaohanchen-portfolio.vercel.app/*` → `301` to `https://dev.xiaohanchen.cc/*`
@@ -17,15 +17,16 @@ Design System Contract: see [DESIGN.md](./DESIGN.md)
 ## Local Development
 ```bash
 pnpm install --frozen-lockfile
-pnpm build
+pnpm dev
+# Portfolio: http://localhost:4321/
+# Keystatic Workbench: http://localhost:4321/keystatic
 ```
 
-## Operational Guardrails (Watch Out For)
-1. **Single Source of Truth for Copy**: Once you click **Publish Live** in `/#/studio`, live site content is served from R2 (`portfolio/content.json`) and overrides bundled defaults in `src/i18n.ts`. Edit copy/projects/covers in `/#/studio` and use **Export JSON** occasionally for local backups; use code commits for UI/layout/feature changes.
-2. **Protect Publishing Auth**: Never commit `STUDIO_TOKEN` to git. Rotate it anytime in Cloudflare Dashboard → Workers & Pages → `xiaohanchen-portfolio` → Settings → Variables and Secrets (or enable Cloudflare Access on `dev.xiaohanchen.cc/api/*` for passwordless email login).
-3. **Do Not Delete These 3 Resources**:
-   - R2 bucket `xiaohanchen-portfolio-media` (holds live `content.json` and uploaded cover images).
-   - Legacy Pages project `xiaohanchen-portfolio.pages.dev` (maintains the permanent 301 redirect for resume links).
-   - Keep `xiaohanchen.cc` domain auto-renew enabled.
-4. **Keep Visual Consistency**: Follow [DESIGN.md](./DESIGN.md) (`#eceef2` solid canvas, Liquid Glass tokens, `Fraunces × Instrument Sans × JetBrains Mono`).
-5. **Future CMS Migration (e.g. Sanity)**: All UI views consume the unified `PortfolioContent` shape in `src/contentStore.ts`. Switching to Sanity later only requires replacing the `fetch('/api/content')` loader in `src/App.tsx` and importing your exported `portfolio-content.json`.
+## Production Keystatic GitHub Mode Setup (One-Time)
+To edit online at `https://dev.xiaohanchen.cc/keystatic`:
+1. Create a GitHub App (or visit `/keystatic` once deployed and click Keystatic's guided **Create GitHub App** setup).
+2. Add the 3 secrets to Cloudflare Workers → `xiaohanchen-portfolio` → **Settings → Variables and Secrets**:
+   - `KEYSTATIC_GITHUB_CLIENT_ID`
+   - `KEYSTATIC_GITHUB_CLIENT_SECRET`
+   - `KEYSTATIC_SECRET`
+   (Also add a KV namespace binding named `SESSION` if prompted by Astro sessions.)

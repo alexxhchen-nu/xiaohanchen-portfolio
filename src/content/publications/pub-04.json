@@ -1,0 +1,15 @@
+{
+  "order": 40,
+  "year": "2026",
+  "venue": "Empirical Research Synthesis & Specification · Clinical NLP",
+  "status": "Research Spec v1.0",
+  "title": "Source-Fidelity and Multi-Informant Discrepancy Preservation in AI-Assisted Clinical Background Writing",
+  "authors": "Xiaohan Chen (Northwestern University)",
+  "orcid": "0009-0003-7124-5208",
+  "summary": "Synthesizes 9 close-read empirical studies (from 35 OpenAlex candidates) on child/adolescent multi-informant correlation and AI clinical documentation errors (omission under concision, sibling attribution bleed, missing-vs-negative conflation) into a testable software specification.",
+  "artifacts": [
+    "Assessment & Documentation Evidence Matrices",
+    "Synthetic Benchmark Fixtures (TRAIN-A / TRAIN-B)"
+  ],
+  "link": "https://github.com/alexxhchen-nu/psychtool"
+}

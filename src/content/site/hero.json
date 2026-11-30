@@ -1,0 +1,22 @@
+{
+  "namePrefix": "Xiaohan",
+  "nameNick": "(Alex)",
+  "nameSuffix": "Chen",
+  "role": {
+    "en": "Data journalist & computational builder",
+    "zh": "数据记者 / 计算型开发者"
+  },
+  "lead": {
+    "en": "I build provenance-first AI tools, archival data pipelines and leakage-audited research systems, so every claim traces back to evidence.",
+    "zh": "我构建溯源优先的 AI 工具、档案数据管线与经过泄露审计的研究系统，让每一条结论都能追溯到证据。"
+  },
+  "meta": {
+    "en": "Northwestern University · Medill ’27 · HCI Certificate · Ex-NCAA D1 & Canadian national sabre fencer",
+    "zh": "西北大学 · Medill ’27 · HCI 证书 · 前 NCAA D1 与加拿大国家队佩剑运动员"
+  },
+  "email": "alexchen2027@u.northwestern.edu",
+  "contactNote": {
+    "en": "Open to internships and research collaborations. CV on request.",
+    "zh": "欢迎实习与科研合作，简历可邮件索取。"
+  }
+}

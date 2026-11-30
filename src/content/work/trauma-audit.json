@@ -1,0 +1,94 @@
+{
+  "order": 60,
+  "no": "CS-06",
+  "group": "systems",
+  "tag": {
+    "en": "ML Leakage Audit · CCR Research Note · Modal GPU API",
+    "zh": "机器学习泄漏审计 · CCR 投稿手稿 · Modal 云端推理 API"
+  },
+  "status": {
+    "en": "CCR Manuscript Ready · Modal API Live",
+    "zh": "CCR 手稿就绪 · Modal 接口在线"
+  },
+  "title": {
+    "en": "Intergenerational Trauma Corpus Leakage Audit & Honest RoBERTa Benchmark",
+    "zh": "跨代际创伤多源语料数据泄露审计与无偏 RoBERTa 评测基准"
+  },
+  "subtitle": {
+    "en": "Audited 4,094 narratives across 8 public mental-health corpora, proving circular keyword labels and source metadata inflated accuracy from 0.321 (source-grouped) to 0.795.",
+    "zh": "对 8 个公开心理健康语料库的 4,094 条叙事开展全链路审计，揭示启发式关键词标签与来源元数据如何将真实跨源准确率（0.321）虚高放大至 0.795。"
+  },
+  "problem": {
+    "en": "Repurposed mental-health NLP datasets frequently combine multiple Reddit/clinical sources with keyword-assisted silver labels, creating invisible shortcuts where models memorize subreddit provenance instead of psychological constructs.",
+    "zh": "拼合多源公共心理语料时，启发式关键词打标与数据源元特征极易形成循环捷径，使深度学习模型记住“语料出处”而非真实的心理创伤语义。"
+  },
+  "approach": {
+    "en": "Built a reproducible ablation & split-protocol suite (random split vs. 5-fold stratified vs. strict source-grouped split; text-only RoBERTa-large vs. metadata-only logistic regression) and deployed the honest checkpoint on Modal serverless GPUs.",
+    "zh": "构建可复现消融与切分审计套件（随机切分 vs. 分层 5 折 vs. 严格按语料来源分组切分；纯文本 RoBERTa-large vs. 仅元数据逻辑回归），并将去偏模型部署于 Modal Serverless GPU。"
+  },
+  "outcome": {
+    "en": "Demonstrated metadata-only models (0.795) beat text RoBERTa-large (0.704) under naive splits before collapsing to 0.321 under source-grouped evaluation; packaged into an OJS-ready Computational Communication Research (CCR) Research Note.",
+    "zh": "实证证明在常规随机切分下“仅靠元数据逻辑回归（0.795）”即可击败微调 RoBERTa-large（0.704），而在严格跨源切分下回落至 0.321；成果已封装为 CCR 期刊投稿手稿与在线推理接口。"
+  },
+  "bullets": [
+    {
+      "en": "Exposed circular label-derived metadata confounds across 4,094 narratives spanning 8 public corpora.",
+      "zh": "在横跨 8 个公开语料库的 4,094 条文本中定位循环标签与来源混淆特征。"
+    },
+    {
+      "en": "Quantified the 47.4-point accuracy mirage (0.795 metadata shortcut vs. 0.321 honest source-grouped generalization).",
+      "zh": "量化揭示高达 47.4 个百分点的“准确率海市蜃楼”（0.795 元数据捷径 vs. 0.321 严格跨源泛化）。"
+    },
+    {
+      "en": "Shipped live Modal serverless endpoint (/health, /model-info, /predict) and 5 diagnostic publication figures.",
+      "zh": "上线 Modal 无服务器推理端点（/health、/model-info、/predict）及 5 幅出版级诊断图表。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "4,094",
+      "label": {
+        "en": "Narratives Across 8 Corpora",
+        "zh": "跨 8 库审计样本数"
+      }
+    },
+    {
+      "value": "0.795 → 0.321",
+      "label": {
+        "en": "Shortcut vs. Grouped Acc",
+        "zh": "捷径虚高 vs. 跨源真实准确率"
+      }
+    },
+    {
+      "value": "Modal GPU",
+      "label": {
+        "en": "Live Audited Endpoint",
+        "zh": "在线去偏推理接口"
+      }
+    }
+  ],
+  "stack": [
+    "PyTorch",
+    "RoBERTa-large",
+    "Scikit-Learn",
+    "Modal Serverless",
+    "R / ggplot2"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Live Modal API Info",
+        "zh": "在线 Modal 接口状态"
+      },
+      "url": "https://alexxhchen-nu--project4-multimodal-api.us-east.modal.run/model-info"
+    },
+    {
+      "label": {
+        "en": "ORCID Author Profile",
+        "zh": "ORCID 作者主页"
+      },
+      "url": "https://orcid.org/0009-0003-7124-5208"
+    }
+  ],
+  "coverImage": ""
+}

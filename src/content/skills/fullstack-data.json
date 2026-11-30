@@ -1,0 +1,15 @@
+{
+  "order": 20,
+  "title": {
+    "en": "02 / Full-Stack & Data Engineering",
+    "zh": "02 / 全栈工程与数据管线"
+  },
+  "items": [
+    "Python 3.12 (FastAPI, uv, Playwright)",
+    "TypeScript, React 19, Next.js 16",
+    "SQLite (Transactional Schemas), DuckDB, SQL",
+    "Cloudflare Workers, R2 Edge Streaming & Cron",
+    "Modal Serverless GPU Deployment",
+    "MinerU PDF/OCR Layout Extraction"
+  ]
+}

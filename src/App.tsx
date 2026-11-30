@@ -4,22 +4,15 @@ import Header from './Header';
 import Home from './Home';
 import CasePage from './CasePage';
 import Publications from './Publications';
-import Studio from './Studio';
 import Footer from './Footer';
-import { SECTIONS, SectionKey, View } from './data';
-import { BiText, Lang, LangContext, RoleLens, t, useLang } from './i18n';
-import {
-  ContentContext,
-  DEFAULT_CONTENT,
-  PortfolioContent,
-  mergeWithDefault,
-} from './contentStore';
+import { SECTIONS, type SectionKey, type View } from './data';
+import { type BiText, type Lang, LangContext, type RoleLens, t, useLang } from './i18n';
+import { ContentContext, DEFAULT_CONTENT, type PortfolioContent } from './contentStore';
 
 type Route =
   | { kind: 'home' }
   | { kind: 'work'; id: string }
-  | { kind: 'section'; key: SectionKey }
-  | { kind: 'studio' };
+  | { kind: 'section'; key: SectionKey };
 
 const SECTION_COPY: Record<SectionKey, { title: BiText; blurb: BiText }> = {
   publications: {
@@ -41,10 +34,8 @@ function sameRoute(a: Route, b: Route): boolean {
 }
 
 function parseRouteFromHash(): Route {
+  if (typeof window === 'undefined') return { kind: 'home' };
   const hash = window.location.hash || '';
-  if (hash === '#/studio') {
-    return { kind: 'studio' };
-  }
   const workMatch = hash.match(/^#\/work\/([^/?#]+)$/);
   if (workMatch) {
     let id = workMatch[1];
@@ -63,6 +54,7 @@ function parseRouteFromHash(): Route {
 }
 
 function readInitialAnchor(): string | null {
+  if (typeof window === 'undefined') return null;
   const hash = window.location.hash || '';
   if (hash.startsWith('#') && !hash.startsWith('#/') && hash.length > 1) {
     return hash.slice(1);
@@ -71,6 +63,7 @@ function readInitialAnchor(): string | null {
 }
 
 function readInitialLang(): Lang {
+  if (typeof window === 'undefined') return 'en';
   try {
     const saved = window.localStorage.getItem('xc-lang');
     if (saved === 'en' || saved === 'zh') return saved;
@@ -128,17 +121,20 @@ function NotFoundWork({ id, onHome }: { id: string; onHome: () => void }) {
   );
 }
 
-export default function App() {
+export default function App({ initialContent }: { initialContent?: PortfolioContent }) {
   const [route, setRoute] = useState<Route>(parseRouteFromHash);
   const [lang, setLangState] = useState<Lang>(readInitialLang);
   const [lens, setLens] = useState<RoleLens>('default');
-  const [content, setContent] = useState<PortfolioContent>(DEFAULT_CONTENT);
+  const [content, setContent] = useState<PortfolioContent>(initialContent ?? DEFAULT_CONTENT);
   const isFirstRender = useRef(true);
   const pendingAnchorRef = useRef<string | null>(readInitialAnchor());
   const routeRef = useRef<Route>(route);
   routeRef.current = route;
 
-  const resetContent = useCallback(() => setContent(DEFAULT_CONTENT), []);
+  const resetContent = useCallback(
+    () => setContent(initialContent ?? DEFAULT_CONTENT),
+    [initialContent],
+  );
 
   // Redirect legacy *.pages.dev links seamlessly to canonical domain while preserving path & hash.
   useEffect(() => {
@@ -150,24 +146,6 @@ export default function App() {
         window.location.hash;
       window.location.replace(target);
     }
-  }, []);
-
-  // Load live content from Cloudflare R2 via /api/content if available; silently keep defaults otherwise.
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/api/content')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled) return;
-        const merged = mergeWithDefault(data);
-        if (merged) setContent(merged);
-      })
-      .catch(() => {
-        // Static preview or offline mode: keep bundled defaults.
-      });
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   const setLang = useCallback((next: Lang) => {
@@ -257,9 +235,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    if (route.kind === 'studio') {
-      document.title = lang === 'en' ? 'Studio — Xiaohan (Alex) Chen' : '可视化编辑器 — 陈晓涵';
-    } else if (route.kind === 'work') {
+    if (route.kind === 'work') {
       const item = content.work.find((w) => w.id === route.id);
       document.title = item
         ? `${t(item.title, lang)} — Xiaohan (Alex) Chen`
@@ -292,8 +268,7 @@ export default function App() {
           >
             {lang === 'en' ? 'Skip to content' : '跳至正文'}
           </a>
-          {route.kind !== 'studio' && <Header isSubView={isSubView} onHome={navigateHome} />}
-          {route.kind === 'studio' && <Studio onExit={() => navigateHome()} />}
+          <Header isSubView={isSubView} onHome={navigateHome} />
           {route.kind === 'home' && <Home go={go} openWork={openWork} />}
           {route.kind === 'work' &&
             (activeWork ? (
@@ -302,7 +277,7 @@ export default function App() {
               <NotFoundWork id={route.id} onHome={() => navigateHome()} />
             ))}
           {route.kind === 'section' && <Page k={route.key} onHome={() => navigateHome()} />}
-          {route.kind !== 'studio' && <Footer onHome={navigateHome} />}
+          <Footer onHome={navigateHome} />
         </div>
       </LangContext.Provider>
     </ContentContext.Provider>

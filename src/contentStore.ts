@@ -1,13 +1,13 @@
 import { createContext, useContext } from 'react';
-import { PUBLICATIONS, Publication } from './data';
+import { PUBLICATIONS, type Publication } from './data';
 import {
-  BiText,
+  type BiText,
   EXPERIENCE_ONE_LINERS,
-  ExperienceOneLiner,
+  type ExperienceOneLiner,
   SKILL_CATEGORIES,
-  SkillCategory,
+  type SkillCategory,
 } from './i18n';
-import { WORK, WorkItem } from './work';
+import { WORK, type WorkItem } from './work';
 
 export type HeroContent = {
   namePrefix: string;

@@ -1,0 +1,15 @@
+{
+  "order": 10,
+  "title": {
+    "en": "01 / AI, NLP & Agentic Infrastructure",
+    "zh": "01 / AI、NLP 与智能体基础设施"
+  },
+  "items": [
+    "PyTorch & HuggingFace (RoBERTa / BERTopic)",
+    "Model Context Protocol (MCP) Servers",
+    "LiveKit Real-Time Voice Agents",
+    "Provenance & Anti-Hallucination Guardrails",
+    "ML Leakage Auditing & Group-Split Evals",
+    "Agent Skills Architecture (Claude / Codex)"
+  ]
+}

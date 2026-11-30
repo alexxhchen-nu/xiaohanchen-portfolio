@@ -1,0 +1,19 @@
+{
+  "order": 20,
+  "org": {
+    "en": "Roland Berger",
+    "zh": "罗兰贝格管理咨询（Roland Berger）"
+  },
+  "role": {
+    "en": "Consulting Intern (PTA)",
+    "zh": "管理咨询实习生（PTA）"
+  },
+  "period": {
+    "en": "Prior Internship",
+    "zh": "咨询实习经历"
+  },
+  "line": {
+    "en": "Supported quantitative market sizing, competitive benchmarking, and structured desk research under strict client confidentiality.",
+    "zh": "在严格遵守客户保密规范（NDA）前提下，支持行业市场规模测算、竞争格局对标与结构化案头研究。"
+  }
+}

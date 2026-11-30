@@ -1,0 +1,19 @@
+{
+  "order": 40,
+  "org": {
+    "en": "Knight Lab at Northwestern University",
+    "zh": "西北大学骑士实验室（Knight Lab）"
+  },
+  "role": {
+    "en": "AI Content & Research Member",
+    "zh": "AI 内容与研究成员"
+  },
+  "period": {
+    "en": "May 2025–Present",
+    "zh": "2025 年 5 月至今"
+  },
+  "line": {
+    "en": "Collaborates in a six-person interdisciplinary studio on generative visual workflows, LoRA dataset optimization, and reproducible editorial tooling notes.",
+    "zh": "在六人跨学科团队中开展生成式视觉实验、LoRA 数据集优化，并将技术实验沉淀为可复现的新闻工具文档。"
+  }
+}

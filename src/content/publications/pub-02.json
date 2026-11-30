@@ -1,0 +1,16 @@
+{
+  "order": 20,
+  "year": "2026",
+  "venue": "Manuscript · Target: Computational Communication Research (CCR — Research Note)",
+  "status": "OJS Submission Package Ready",
+  "title": "Repurposing Public Mental-Health Corpora for Intergenerational Trauma Exposure Prediction: Circular Labels, Label-Derived Metadata, and Source Confounds",
+  "authors": "Xiaohan Chen (Northwestern University)",
+  "orcid": "0009-0003-7124-5208",
+  "summary": "Audits an end-to-end multimodal prediction pipeline across 4,094 narratives from 8 public corpora. Demonstrates how heuristic keyword labeling and label-derived metadata inflate apparent RoBERTa-large accuracy (0.795 metadata-only vs. 0.321 under source-grouped splits), providing a reusable leakage-audit checklist and reproducible Modal evaluation script.",
+  "artifacts": [
+    "OJS-Ready Manuscript & 5 Diagnostic Figures",
+    "Modal Live API (roberta-large honest checkpoint)",
+    "leakage_eval_modal.py Reproducibility Suite"
+  ],
+  "link": "https://alexxhchen-nu--project4-multimodal-api.us-east.modal.run"
+}
