@@ -10,3 +10,6 @@ custom_domain = true
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "xiaohanchen-portfolio-media"
+
+[vars]
+KEYSTATIC_GITHUB_CLIENT_ID = "Iv23limrZPc84AjKfBbB"
