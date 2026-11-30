@@ -703,7 +703,6 @@ li {
   color: var(--ink);
   overflow-wrap: anywhere;
   line-height: 1.25;
-  letter-spacing: -0.015em;
 }
 .hm-row-metric i {
   display: block;
@@ -739,7 +738,7 @@ li {
   display: grid;
   grid-template-columns: 180px minmax(0, 1.35fr) minmax(0, 2fr);
   gap: 20px;
-  padding: 22px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
   align-items: baseline;
 }
