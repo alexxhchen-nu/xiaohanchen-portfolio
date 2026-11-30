@@ -44,7 +44,7 @@ A personal portfolio that treats editorial typography, structured case studies, 
 
 | Visual System | Git-Backed CMS | Autonomous Weekly Ops |
 | --- | --- | --- |
-| **Liquid Editorial** design contract ([DESIGN.md](./DESIGN.md)) with floating glass cards, 9 bespoke geometric SVG covers (`src/CaseCover.tsx`), and optional Cloudflare R2 `coverImage` overrides. | **Keystatic** ([keystatic.config.ts](./keystatic.config.ts)) manages all bilingual EN/ZH content as plain JSON in `src/content/`—zero external database, zero vendor lock-in. | **Weekly Audit** ([weekly-audit.mjs](./scripts/weekly-audit.mjs)) scans GitHub repos, live endpoints, external links, EN/ZH parity, and builds every Monday, pushing a bilingual summary to iOS/Android via **ntfy.sh**. |
+| **Liquid Editorial** design contract ([DESIGN.md](./DESIGN.md)) with floating glass cards, 18 bespoke geometric SVG covers (`src/CaseCover.tsx`), and optional Cloudflare R2 `coverImage` overrides. | **Keystatic** ([keystatic.config.ts](./keystatic.config.ts)) manages all bilingual EN/ZH content as plain JSON in `src/content/`—zero external database, zero vendor lock-in. | **Weekly Audit** ([weekly-audit.mjs](./scripts/weekly-audit.mjs)) scans GitHub repos, live endpoints, external links, EN/ZH parity, and builds every Monday, pushing a bilingual summary to iOS/Android via **ntfy.sh**. |
 
 ## Architecture
 
@@ -52,7 +52,7 @@ A personal portfolio that treats editorial typography, structured case studies, 
   <img src="./docs/readme/en/architecture.png" width="100%" alt="Architecture flow from Keystatic CMS and Git JSON through Astro 7 and Cloudflare Workers to Weekly Audit and ntfy.sh">
 </p>
 
-- **Content Collections (`src/content/`)**: `site/hero.json` (singleton), `work/*.json` (9 case studies), `experience/*.json` (4), `publications/*.json` (4), `skills/*.json` (4).
+- **Content Collections (`src/content/`)**: `site/hero.json` (singleton), `work/*.json` (18 case studies), `experience/*.json` (6), `publications/*.json` (4), `skills/*.json` (4).
 - **Dev vs. Edge Split (`astro.config.mjs`)**: `pnpm dev` runs Astro's Node.js server so Keystatic's local mode edits `src/content/` directly on disk; `pnpm build` enables `@astrojs/cloudflare` for Cloudflare Workers deployment.
 
 ## Quick Start

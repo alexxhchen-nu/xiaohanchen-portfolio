@@ -44,7 +44,7 @@
 
 | 视觉设计体系 | Git 托管无头后台 | 每周自动巡检与推送 |
 | --- | --- | --- |
-| 遵循 [DESIGN.md](./DESIGN.md) 的 **Liquid Editorial** 规范：液态玻璃悬浮卡片、9 套定制极简几何 SVG 封面（`src/CaseCover.tsx`），并支持随时贴入 Cloudflare R2 实景封面。 | **Keystatic**（[keystatic.config.ts](./keystatic.config.ts)）以结构化双语 JSON 托管全部内容于 `src/content/`——零外部数据库、零平台锁定、完整 Git 版本历史。 | **每周巡检**（[weekly-audit.mjs](./scripts/weekly-audit.mjs)）自动扫描 GitHub 新项目、线上端点、外链死链、中英一致性和构建健康，通过 **ntfy.sh** 秒推到 iOS / Android。 |
+| 遵循 [DESIGN.md](./DESIGN.md) 的 **Liquid Editorial** 规范：液态玻璃悬浮卡片、18 套定制极简几何 SVG 封面（`src/CaseCover.tsx`），并支持随时贴入 Cloudflare R2 实景封面。 | **Keystatic**（[keystatic.config.ts](./keystatic.config.ts)）以结构化双语 JSON 托管全部内容于 `src/content/`——零外部数据库、零平台锁定、完整 Git 版本历史。 | **每周巡检**（[weekly-audit.mjs](./scripts/weekly-audit.mjs)）自动扫描 GitHub 新项目、线上端点、外链死链、中英一致性和构建健康，通过 **ntfy.sh** 秒推到 iOS / Android。 |
 
 ## 系统架构
 
@@ -52,7 +52,7 @@
   <img src="./docs/readme/zh/architecture.png" width="100%" alt="系统架构图：Keystatic CMS 编辑提交 Git JSON，Astro 7 构建至 Cloudflare Workers 与 R2，每周巡检推送至 ntfy.sh">
 </p>
 
-- **内容集合（`src/content/`）**：`site/hero.json`（个人简介单例）、`work/*.json`（9 篇案例）、`experience/*.json`（4 段经历）、`publications/*.json`（4 篇论文）、`skills/*.json`（4 组技能）。
+- **内容集合（`src/content/`）**：`site/hero.json`（个人简介单例）、`work/*.json`（18 篇案例）、`experience/*.json`（6 段经历）、`publications/*.json`（4 篇论文）、`skills/*.json`（4 组技能）。
 - **开发 / 生产自动分流（`astro.config.mjs`）**：本地 `pnpm dev` 使用 Astro Node.js 服务，Keystatic 本地模式零配置直接读写 `src/content/`；`pnpm build` 自动启用 `@astrojs/cloudflare` 生成边缘部署产物。
 
 ## 快速开始
