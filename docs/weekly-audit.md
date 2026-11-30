@@ -13,8 +13,8 @@
 
 ### P1 · Recommended Updates / 建议本周更新
 - [ ] Bilingual sync / 双语同步: `src/content/site/hero.json` → `meta` — Segment mismatch (EN 3 vs ZH 4) / 分段数不一致，可能只更新了一侧
-- [ ] New project candidate / 新增作品候选: **[AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ)** (0d ago) — AgoraIQ — Empirically grounded automated qualitative coding, discourse graph extraction, and agent-based social simulation for Computational Social Science, built on risk-tiered safety guardrails.
 - [ ] New project candidate / 新增作品候选: **[archive-seance](https://github.com/alexxhchen-nu/archive-seance)** (0d ago) — Archive Séance — Chrome MV3 extension: PDF entity graph with Firebase AI Logic hybrid inference (Gemini Nano + cloud fallback)
+- [ ] New project candidate / 新增作品候选: **[AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ)** (0d ago) — AgoraIQ — Empirically grounded automated qualitative coding, discourse graph extraction, and agent-based social simulation for Computational Social Science, built on risk-tiered safety guardrails.
 - [ ] New project candidate / 新增作品候选: **[oil-studio-suite](https://github.com/alexxhchen-nu/oil-studio-suite)** (0d ago) — Antigravity-native EGM-style plugin unifying Oil UI Pro, multi-source UI inspiration, VibeHub, and 4 isolated subagents
 - [ ] New project candidate / 新增作品候选: **[inkstone-workspace](https://github.com/alexxhchen-nu/inkstone-workspace)** (2d ago) — Obsidian starter vault in Simplified and Traditional Chinese
 - [ ] New project candidate / 新增作品候选: **[MaestrIQ](https://github.com/alexxhchen-nu/MaestrIQ)** (3d ago) — MaestrIQ — Orchestrate your everyday files and multi-step tasks with plain-English clarity, safety guardrails, and step-by-step confidence.
@@ -40,8 +40,8 @@ Scanned **16** non-fork public repos under `alexxhchen-nu` against `src/content/
 
 | Priority / 建议 | Repo / 仓库 | Lang / 语言 | Updated / 更新 | Stars | Description / 简介 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| Recommend / 强烈建议 | [AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ) | Python | 0d ago | 0 | AgoraIQ — Empirically grounded automated qualitative coding, discourse graph extraction, and agent-based social simulation for Computational Social Science, built on risk-tiered safety guardrails. |
 | Recommend / 强烈建议 | [archive-seance](https://github.com/alexxhchen-nu/archive-seance) | TypeScript | 0d ago | 0 | Archive Séance — Chrome MV3 extension: PDF entity graph with Firebase AI Logic hybrid inference (Gemini Nano + cloud fallback) |
+| Recommend / 强烈建议 | [AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ) | Python | 0d ago | 0 | AgoraIQ — Empirically grounded automated qualitative coding, discourse graph extraction, and agent-based social simulation for Computational Social Science, built on risk-tiered safety guardrails. |
 | Recommend / 强烈建议 | [oil-studio-suite](https://github.com/alexxhchen-nu/oil-studio-suite) | — | 0d ago | 0 | Antigravity-native EGM-style plugin unifying Oil UI Pro, multi-source UI inspiration, VibeHub, and 4 isolated subagents |
 | Recommend / 强烈建议 | [inkstone-workspace](https://github.com/alexxhchen-nu/inkstone-workspace) | Python | 2d ago | 0 | Obsidian starter vault in Simplified and Traditional Chinese |
 | Recommend / 强烈建议 | [MaestrIQ](https://github.com/alexxhchen-nu/MaestrIQ) | Python | 3d ago | 1 | MaestrIQ — Orchestrate your everyday files and multi-step tasks with plain-English clarity, safety guardrails, and step-by-step confidence. |
@@ -85,7 +85,7 @@ Scanned **16** non-fork public repos under `alexxhchen-nu` against `src/content/
 
 ## 3. Build & Dependencies · 构建与依赖健康
 
-- **Astro + Cloudflare Build**: ✅ Passed (14.9s) / 构建通过
+- **Astro + Cloudflare Build**: ✅ Passed (3.6s) / 构建通过
 
 | Package / 依赖包 | Current / 当前 | Latest / 最新 | Level / 级别 |
 | :--- | :---: | :---: | :---: |
