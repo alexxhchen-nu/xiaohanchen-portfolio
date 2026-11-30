@@ -77,10 +77,12 @@
   box-shadow: var(--glass-shadow);
   background: var(--glass-bg);
 }
-.cp-cover svg {
+.cp-cover svg,
+.cp-cover img {
   display: block;
   width: 100%;
   height: clamp(140px, 18vw, 220px);
+  object-fit: cover;
 }
 
 /* 液态玻璃双栏编辑部正文面板 */

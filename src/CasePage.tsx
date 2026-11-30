@@ -1,15 +1,16 @@
 import './CasePage.css';
 import CaseCover from './CaseCover';
+import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
-import { WORK } from './work';
 
 export default function CasePage({ id, open }: { id: string; open: (id: string | null) => void }) {
   const { lang } = useLang();
+  const { content } = useContent();
   const en = lang === 'en';
-  const idx = WORK.findIndex((w) => w.id === id);
-  const w = WORK[idx];
+  const idx = content.work.findIndex((w) => w.id === id);
+  const w = content.work[idx];
   if (!w) return null;
-  const next = WORK[(idx + 1) % WORK.length];
+  const next = content.work[(idx + 1) % content.work.length];
 
   return (
     <main id="main-content" className="cp" tabIndex={-1}>
@@ -22,7 +23,7 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
       <h1 className="cp-title">{t(w.title, lang)}</h1>
       <p className="cp-sub">{t(w.subtitle, lang)}</p>
 
-      <CaseCover id={w.id} />
+      <CaseCover key={w.id} id={w.id} imageUrl={w.coverImage} alt={t(w.title, lang)} />
 
       <dl className="cp-facts">
         <div>

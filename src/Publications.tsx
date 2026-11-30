@@ -1,9 +1,10 @@
 import './Publications.css';
-import { PUBLICATIONS } from './data';
+import { useContent } from './contentStore';
 import { useLang } from './i18n';
 
 export default function Publications() {
   const { lang } = useLang();
+  const { content } = useContent();
   const en = lang === 'en';
   return (
     <section className="pub" id="publications">
@@ -21,7 +22,7 @@ export default function Publications() {
         </span>
       </div>
       <div className="pub-list">
-        {PUBLICATIONS.map((p) => (
+        {content.publications.map((p) => (
           <article key={p.id} className="pub-item">
             <div className="pub-meta">
               <span className="pub-venue">{p.venue}</span>

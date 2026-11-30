@@ -2,5 +2,18 @@
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "xiaohanchen-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://dev.xiaohanchen.cc/:path*",
+      "permanent": true
+    }
+  ]
 }

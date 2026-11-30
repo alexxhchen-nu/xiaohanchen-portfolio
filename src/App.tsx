@@ -4,15 +4,22 @@ import Header from './Header';
 import Home from './Home';
 import CasePage from './CasePage';
 import Publications from './Publications';
+import Studio from './Studio';
 import Footer from './Footer';
 import { SECTIONS, SectionKey, View } from './data';
-import { WORK } from './work';
 import { BiText, Lang, LangContext, RoleLens, t, useLang } from './i18n';
+import {
+  ContentContext,
+  DEFAULT_CONTENT,
+  PortfolioContent,
+  mergeWithDefault,
+} from './contentStore';
 
 type Route =
   | { kind: 'home' }
   | { kind: 'work'; id: string }
-  | { kind: 'section'; key: SectionKey };
+  | { kind: 'section'; key: SectionKey }
+  | { kind: 'studio' };
 
 const SECTION_COPY: Record<SectionKey, { title: BiText; blurb: BiText }> = {
   publications: {
@@ -35,6 +42,9 @@ function sameRoute(a: Route, b: Route): boolean {
 
 function parseRouteFromHash(): Route {
   const hash = window.location.hash || '';
+  if (hash === '#/studio') {
+    return { kind: 'studio' };
+  }
   const workMatch = hash.match(/^#\/work\/([^/?#]+)$/);
   if (workMatch) {
     let id = workMatch[1];
@@ -122,7 +132,28 @@ export default function App() {
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(readInitialAnchor);
   const [lang, setLangState] = useState<Lang>(readInitialLang);
   const [lens, setLens] = useState<RoleLens>('default');
+  const [content, setContent] = useState<PortfolioContent>(DEFAULT_CONTENT);
   const isFirstRender = useRef(true);
+
+  const resetContent = useCallback(() => setContent(DEFAULT_CONTENT), []);
+
+  // Load live content from Cloudflare R2 via /api/content if available; silently keep defaults otherwise.
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/content')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const merged = mergeWithDefault(data);
+        if (merged) setContent(merged);
+      })
+      .catch(() => {
+        // Static preview or offline mode: keep bundled defaults.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
@@ -154,25 +185,31 @@ export default function App() {
     }
   }, []);
 
-  const openWork = useCallback((id: string | null) => {
-    if (!id) {
-      navigateHome();
-      return;
-    }
-    window.location.hash = `/work/${encodeURIComponent(id)}`;
-    const next: Route = { kind: 'work', id };
-    setRoute((prev) => (sameRoute(prev, next) ? prev : next));
-  }, [navigateHome]);
+  const openWork = useCallback(
+    (id: string | null) => {
+      if (!id) {
+        navigateHome();
+        return;
+      }
+      window.location.hash = `/work/${encodeURIComponent(id)}`;
+      const next: Route = { kind: 'work', id };
+      setRoute((prev) => (sameRoute(prev, next) ? prev : next));
+    },
+    [navigateHome],
+  );
 
-  const go = useCallback((v: View) => {
-    if (v === 'home') {
-      navigateHome();
-      return;
-    }
-    window.location.hash = `/${v}`;
-    const next: Route = { kind: 'section', key: v };
-    setRoute((prev) => (sameRoute(prev, next) ? prev : next));
-  }, [navigateHome]);
+  const go = useCallback(
+    (v: View) => {
+      if (v === 'home') {
+        navigateHome();
+        return;
+      }
+      window.location.hash = `/${v}`;
+      const next: Route = { kind: 'section', key: v };
+      setRoute((prev) => (sameRoute(prev, next) ? prev : next));
+    },
+    [navigateHome],
+  );
 
   useEffect(() => {
     if (route.kind === 'home' && pendingAnchor) {
@@ -198,8 +235,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    if (route.kind === 'work') {
-      const item = WORK.find((w) => w.id === route.id);
+    if (route.kind === 'studio') {
+      document.title = lang === 'en' ? 'Studio — Xiaohan (Alex) Chen' : '可视化编辑器 — 陈晓涵';
+    } else if (route.kind === 'work') {
+      const item = content.work.find((w) => w.id === route.id);
       document.title = item
         ? `${t(item.title, lang)} — Xiaohan (Alex) Chen`
         : `${lang === 'en' ? 'Not Found' : '未找到'} — Xiaohan (Alex) Chen`;
@@ -212,35 +251,38 @@ export default function App() {
           ? 'Xiaohan (Alex) Chen — Data Journalist & Computational Builder'
           : '陈晓涵 (Alex Chen) — 数据记者与计算型开发者';
     }
-  }, [lang, route]);
+  }, [lang, route, content.work]);
 
   const isSubView = route.kind !== 'home';
-  const activeWork = route.kind === 'work' ? WORK.find((w) => w.id === route.id) : null;
+  const activeWork = route.kind === 'work' ? content.work.find((w) => w.id === route.id) : null;
 
   return (
-    <LangContext.Provider value={{ lang, setLang, lens, setLens }}>
-      <div className="app">
-        <a
-          className="skip-link"
-          href="#main-content"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById('main-content')?.focus();
-          }}
-        >
-          {lang === 'en' ? 'Skip to content' : '跳至正文'}
-        </a>
-        <Header isSubView={isSubView} onHome={navigateHome} />
-        {route.kind === 'home' && <Home go={go} openWork={openWork} />}
-        {route.kind === 'work' &&
-          (activeWork ? (
-            <CasePage id={activeWork.id} open={openWork} />
-          ) : (
-            <NotFoundWork id={route.id} onHome={() => navigateHome()} />
-          ))}
-        {route.kind === 'section' && <Page k={route.key} onHome={() => navigateHome()} />}
-        <Footer onHome={navigateHome} />
-      </div>
-    </LangContext.Provider>
+    <ContentContext.Provider value={{ content, setContent, resetContent }}>
+      <LangContext.Provider value={{ lang, setLang, lens, setLens }}>
+        <div className="app">
+          <a
+            className="skip-link"
+            href="#main-content"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('main-content')?.focus();
+            }}
+          >
+            {lang === 'en' ? 'Skip to content' : '跳至正文'}
+          </a>
+          {route.kind !== 'studio' && <Header isSubView={isSubView} onHome={navigateHome} />}
+          {route.kind === 'studio' && <Studio onExit={() => navigateHome()} />}
+          {route.kind === 'home' && <Home go={go} openWork={openWork} />}
+          {route.kind === 'work' &&
+            (activeWork ? (
+              <CasePage id={activeWork.id} open={openWork} />
+            ) : (
+              <NotFoundWork id={route.id} onHome={() => navigateHome()} />
+            ))}
+          {route.kind === 'section' && <Page k={route.key} onHome={() => navigateHome()} />}
+          {route.kind !== 'studio' && <Footer onHome={navigateHome} />}
+        </div>
+      </LangContext.Provider>
+    </ContentContext.Provider>
   );
 }
