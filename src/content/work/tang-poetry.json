@@ -3,58 +3,64 @@
   "no": "DJ-03",
   "group": "journalism",
   "tag": {
-    "en": "Cultural Analytics · Spatial Humanities",
-    "zh": "文化分析 · 古典文学空间计算"
+    "en": "Cultural Analytics · Fine-Tuned BERT · Leaflet Spatial Map",
+    "zh": "文化分析 · BERT 微调分类 · Leaflet 地理情感图谱"
   },
   "status": {
-    "en": "13 Historical Nodes · Interactive Map",
-    "zh": "13 处历史地理节点 · 情感空间映射"
+    "en": "65% Val Acc · 190 Tang Poems · 13 Sites",
+    "zh": "65% 验证准确率 · 190 首唐诗 · 13 处历史地标"
   },
   "title": {
     "en": "Chinese Classical Poetry Sentiment & Historical Geography Map",
-    "zh": "古典唐诗地理空间与意象情感图谱（Chinese Poetry Sentiment Map）"
+    "zh": "古典唐诗情感微调与历史地理空间图谱（Chinese Poetry Sentiment Map）"
   },
   "subtitle": {
-    "en": "Mapped classical Chinese poetic sentiment, frontier/exile motifs, and historical place names onto interactive coordinates across 13 canonical Tang-Song literary sites.",
-    "zh": "将古典诗词中的意象、贬谪/边塞主题与情感极性映射至长安、洛阳、金陵、成都、阳关等 13 个核心历史地理坐标，呈现空间文学情感分布。"
+    "en": "Audited SnowNLP and off-the-shelf RoBERTa across six classical poetry collections (exposing strong positive review bias), fine-tuned bert-base-chinese on 337 labels (65% val accuracy), and mapped 190 Tang poems across 13 place names in Leaflet.",
+    "zh": "在六部古典诗集上实测 SnowNLP 与现成 RoBERTa（揭示电商评论预训练导致的强正向偏差），基于《全唐诗》标签映射 337 条样本微调 bert-base-chinese（65% 验证准确率），并用 Leaflet 映射 190 首唐诗、13 处历史地名。"
   },
   "problem": {
-    "en": "Classical Chinese toponyms shift across dynasties and carry dense affective conventions (e.g., frontier parting at Yangguan vs. imperial nostalgia at Jinling) that flat text search misses.",
-    "zh": "中国古典文学地名历代沿革复杂，且高度凝结特定空间情感范式（如阳关送别、金陵怀古、巴蜀羁旅），纯文本检索难以直观呈现地理与情感的耦合结构。"
+    "en": "Off-the-shelf Chinese sentiment models (SnowNLP, review-trained RoBERTa) misclassify classical poetic melancholia and frontier desolation as overwhelmingly positive due to domain shift from modern e-commerce reviews.",
+    "zh": "现有中文情感模型（SnowNLP、电商评论微调 RoBERTa）因语域错配，往往将古典诗词中的边塞苍凉与羁旅哀思严重误判为正向情感。"
   },
   "approach": {
-    "en": "Reconciled historical toponyms to modern GIS coordinates, scored classical imagery valence (nostalgia, frontier desolation, conviviality, nature serenity), and built an interactive spatial explorer.",
-    "zh": "对齐古今历史地名与经纬度坐标，结合古典意象词典量化作品情感维度（怀古、边塞苍凉、宴饮旷达、山水澄明），构建可交互历史地理探索微视图。"
+    "en": "Evaluated baseline domain bias across 6 classical collections, fine-tuned bert-base-chinese as a 3-class sentiment classifier on 337 labels mapped from Complete Tang Poems tags, and rendered spatial sentiment across 13 historical place names in 190 Tang poems via Leaflet.",
+    "zh": "在六部古诗语料上量化基线正向偏差，基于《全唐诗》标签构造 337 条三分类标注微调 bert-base-chinese，并将 190 首唐诗中 13 处历史地名的情感分布渲染为交互式 Leaflet 地图。"
   },
   "outcome": {
-    "en": "Demonstrates full-stack cultural analytics bridging classical sinology, historical GIS disambiguation, and editorial data visualization.",
-    "zh": "连接古典文献学、历史地理消歧与叙事性数据可视化，展现跨语种数字人文计算能力。"
+    "en": "Achieved 65% 3-class validation accuracy on classical poetry and delivered an interactive spatial humanities map connecting domain-adapted NLP with historical geography.",
+    "zh": "在古诗三分类任务上取得 65% 验证准确率，交付兼具领域自适应 NLP 与历史地理可视化的空间人文交互图谱。"
   },
   "bullets": [],
   "metrics": [
     {
-      "value": "13 Sites",
+      "value": "65% Acc",
       "label": {
-        "en": "Canonical Literary Toponyms",
-        "zh": "核心古典文学地标"
+        "en": "Fine-Tuned bert-base-chinese",
+        "zh": "微调三分类验证准确率"
       }
     },
     {
-      "value": "4 Axes",
+      "value": "190 Poems",
       "label": {
-        "en": "Affective Motif Dimensions",
-        "zh": "四维古典意象情感轴"
+        "en": "Across 13 Historical Sites",
+        "zh": "覆盖 13 处历史地名"
       }
     },
     {
-      "value": "GIS + NLP",
+      "value": "337 Labels",
       "label": {
-        "en": "Historical Toponym Alignment",
-        "zh": "古今地名空间对齐"
+        "en": "Complete Tang Poems Tags",
+        "zh": "全唐诗标签映射集"
       }
     }
   ],
-  "stack": [],
+  "stack": [
+    "PyTorch",
+    "bert-base-chinese",
+    "SnowNLP / RoBERTa Audit",
+    "Leaflet",
+    "Python"
+  ],
   "links": [
     {
       "label": {

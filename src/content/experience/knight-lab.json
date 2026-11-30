@@ -1,7 +1,7 @@
 {
-  "order": 40,
+  "order": 50,
   "org": {
-    "en": "Knight Lab at Northwestern University",
+    "en": "Knight Lab · Northwestern University",
     "zh": "西北大学骑士实验室（Knight Lab）"
   },
   "role": {
@@ -9,11 +9,11 @@
     "zh": "AI 内容与研究成员"
   },
   "period": {
-    "en": "May 2025–Present",
-    "zh": "2025 年 5 月至今"
+    "en": "Sep 2024–Jul 2026",
+    "zh": "2024 年 9 月–2026 年 7 月"
   },
   "line": {
-    "en": "Collaborates in a six-person interdisciplinary studio on generative visual workflows, LoRA dataset optimization, and reproducible editorial tooling notes.",
-    "zh": "在六人跨学科团队中开展生成式视觉实验、LoRA 数据集优化，并将技术实验沉淀为可复现的新闻工具文档。"
+    "en": "Contributed to dataset preparation and LoRA fine-tuning of Stable Diffusion models in a six-person interdisciplinary team, documenting experiments for review and reproducibility.",
+    "zh": "在六人跨学科团队中负责 Stable Diffusion 模型的数据集构建与 LoRA 微调实验，并沉淀可复现实验文档供团队复核。"
   }
 }

@@ -53,10 +53,10 @@
       }
     },
     {
-      "value": "9 Studies",
+      "value": "235 Tests",
       "label": {
-        "en": "Empirical Synthesis Base",
-        "zh": "精读实证文献基座"
+        "en": "Fabrication & Leakage Evals",
+        "zh": "防编造与防串案测试"
       }
     },
     {

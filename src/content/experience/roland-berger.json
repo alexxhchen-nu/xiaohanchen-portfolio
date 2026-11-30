@@ -1,19 +1,19 @@
 {
-  "order": 20,
+  "order": 40,
   "org": {
-    "en": "Roland Berger",
-    "zh": "罗兰贝格管理咨询（Roland Berger）"
+    "en": "Roland Berger — Beijing (On-Site & Remote)",
+    "zh": "罗兰贝格管理咨询（Roland Berger）— 北京"
   },
   "role": {
-    "en": "Consulting Intern (PTA)",
-    "zh": "管理咨询实习生（PTA）"
+    "en": "Research Intern",
+    "zh": "研究实习生（Research Intern）"
   },
   "period": {
-    "en": "Prior Internship",
-    "zh": "咨询实习经历"
+    "en": "Jul 2025–Jul 2026",
+    "zh": "2025 年 7 月–2026 年 7 月"
   },
   "line": {
-    "en": "Supported quantitative market sizing, competitive benchmarking, and structured desk research under strict client confidentiality.",
-    "zh": "在严格遵守客户保密规范（NDA）前提下，支持行业市场规模测算、竞争格局对标与结构化案头研究。"
+    "en": "Automated a Python/Polars/DuckDB pipeline turning multi-GB confidential vendor data into Tableau-ready CSVs; compiled market data from Wind, CEIC, Capital IQ, and Euromonitor and ran OSINT company research (SpiderFoot).",
+    "zh": "编写 Python/Polars/DuckDB 自动化管线，将数 GB 级保密供应商数据清洗转化为 Tableau 就绪 CSV；整合 Wind、CEIC、Capital IQ 与 Euromonitor 市场数据并开展 SpiderFoot 开源情报调研。"
   }
 }

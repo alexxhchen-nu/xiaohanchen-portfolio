@@ -5,11 +5,11 @@
     "zh": "03 / 数据新闻与计算社会科学"
   },
   "items": [
-    "Social Network Analysis (NetworkX, Gephi)",
+    "Social Network Analysis (NetworkX, Gephi, D3.js)",
     "Entity Resolution & Public-Record Auditing",
-    "Investigative Interviewing & SEC/FOIA Verification",
-    "Empirical Literature Synthesis & Meta-Analytic Matrices",
-    "Cross-Platform Content & Framing Analysis",
-    "R (ggplot2) & Reproducible LaTeX / Zenodo Archiving"
+    "Topic Modeling, Framing & Text Classification",
+    "R, Stata, Tableau, Datawrapper & Flourish",
+    "Cross-Platform Collection & Content A/B Testing",
+    "Reproducible LaTeX & Zenodo Archiving"
   ]
 }

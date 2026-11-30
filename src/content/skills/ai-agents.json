@@ -5,11 +5,11 @@
     "zh": "01 / AI、NLP 与智能体基础设施"
   },
   "items": [
-    "PyTorch & HuggingFace (RoBERTa / BERTopic)",
+    "PyTorch, HuggingFace & PEFT / Unsloth (LoRA)",
+    "OpenAI, Anthropic & Gemini Nano (Firebase AI Logic)",
     "Model Context Protocol (MCP) Servers",
     "LiveKit Real-Time Voice Agents",
     "Provenance & Anti-Hallucination Guardrails",
-    "ML Leakage Auditing & Group-Split Evals",
-    "Agent Skills Architecture (Claude / Codex)"
+    "ML Leakage Auditing & Source-Grouped Evals"
   ]
 }
