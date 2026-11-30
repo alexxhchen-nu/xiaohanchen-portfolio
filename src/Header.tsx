@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './Header.css';
-import { BiText, t, useLang } from './i18n';
+import { type BiText, t, useLang } from './i18n';
 
 export type NavItem = {
   id: string;

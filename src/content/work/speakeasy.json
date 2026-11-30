@@ -1,0 +1,87 @@
+{
+  "order": 10,
+  "no": "CS-01",
+  "group": "systems",
+  "tag": {
+    "en": "Voice AI · LiveKit WebRTC · Bilingual Interview Agent",
+    "zh": "实时语音智能体 · LiveKit WebRTC · 中英双语访谈工作台"
+  },
+  "status": {
+    "en": "Shipped Prototype",
+    "zh": "可运行原型已开源"
+  },
+  "title": {
+    "en": "SpeakEasy — Real-Time Bilingual AI Qualitative Interview Studio",
+    "zh": "SpeakEasy — 实时中英双语 AI 定性访谈与结构化洞察工作台"
+  },
+  "subtitle": {
+    "en": "Zero-raw-audio-retention browser voice interviewer with explicit listening → thinking → speaking turn state machine and SQLite field extraction.",
+    "zh": "零原始录音留存的浏览器实时语音访谈系统：显式监听/思考/发言状态机与 SQLite 结构化字段落库。"
+  },
+  "problem": {
+    "en": "Qualitative and market researchers spend hours conducting repetitive intake interviews, yet off-the-shelf voice bots hallucinate follow-ups, leak API secrets to the browser, or store sensitive raw audio without granular consent.",
+    "zh": "定性与市场研究人员在重复性访谈上耗时巨大，而常见语音机器人容易跑题追问、在前端暴露密钥，或未经细粒度授权留存敏感原始音频。"
+  },
+  "approach": {
+    "en": "Built a FastAPI + LiveKit Cloud WebRTC architecture where short-lived participant tokens dispatch a Python voice worker holding an isolated RESEARCH_DATA_SECRET. Session recording is disabled at the room level; only confirmed structured answers persist to local SQLite with resumable interview tokens.",
+    "zh": "采用 FastAPI + LiveKit WebRTC 架构：前端仅获取短期房间令牌，由独立 Python 语音 Worker 持有 RESEARCH_DATA_SECRET 写库；房间级禁用原始录音，仅将确认后的结构化字段写入本地 SQLite，并支持中断续访与一键导出 CSV/JSON。"
+  },
+  "outcome": {
+    "en": "Connects research-goal setup, dynamic bilingual interview moderation, live speaker-labeled captions, and structured CSV/JSON synthesis in a single reproducible local session.",
+    "zh": "在单次会话内打通“研究目标定义 → 访谈提纲生成 → 中英实时语音追问 → 结构化洞察报告与 CSV/JSON 导出”全流程。"
+  },
+  "bullets": [
+    {
+      "en": "Explicit 3-state turn controller (listening → thinking → speaking) with real-time Interviewer / Participant transcription.",
+      "zh": "显式三态轮次状态机（Listening → Thinking → Speaking），配实时角色标注字幕流。"
+    },
+    {
+      "en": "Strict secret isolation: browser receives scoped room token only; worker writes structured fields via server-only secret.",
+      "zh": "严格密钥隔离：浏览器仅持受限房间 Token，仅后端 Worker 具备结构化答案写入权限。"
+    },
+    {
+      "en": "Privacy-by-default: raw audio recording disabled; supports resumable session IDs and instant JSON/CSV export.",
+      "zh": "默认隐私保护：关闭原始音频录制，支持会话断点恢复与单场 JSON/CSV 导出。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "3-State",
+      "label": {
+        "en": "Turn State Machine",
+        "zh": "实时轮次状态机"
+      }
+    },
+    {
+      "value": "0 Bytes",
+      "label": {
+        "en": "Raw Audio Stored",
+        "zh": "原始音频零留存"
+      }
+    },
+    {
+      "value": "EN / ZH",
+      "label": {
+        "en": "Bilingual Voice",
+        "zh": "中英双语实时语音"
+      }
+    }
+  ],
+  "stack": [
+    "Python",
+    "LiveKit WebRTC",
+    "FastAPI",
+    "SQLite",
+    "TypeScript"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo",
+        "zh": "GitHub 仓库"
+      },
+      "url": "https://github.com/alexxhchen-nu/livekit-market-research-agent"
+    }
+  ],
+  "coverImage": ""
+}

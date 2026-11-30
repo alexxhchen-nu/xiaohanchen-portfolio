@@ -1,5 +1,5 @@
 import './Home.css';
-import { View } from './data';
+import type { View } from './data';
 import { useContent } from './contentStore';
 import { PERSONAL_LINKS, t, useLang } from './i18n';
 

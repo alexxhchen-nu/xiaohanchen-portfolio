@@ -1,0 +1,15 @@
+{
+  "order": 30,
+  "year": "2026",
+  "venue": "Working Paper · Computational Social Science (CSS Series #1)",
+  "status": "Working Paper (In Progress)",
+  "title": "Institutional Fields and News Framing: Cross-System Divergence in Chinese-Language Coverage of International Events",
+  "authors": "Xiaohan Chen (Northwestern University)",
+  "orcid": "0009-0003-7124-5208",
+  "summary": "Measures framing divergence across mainland official, mainland commercial, and overseas Chinese-language media (BBC Chinese, Lianhe Zaobao, VOA) using jieba tokenization, BERTopic, and Entman framing lexicons with media-system covariates.",
+  "artifacts": [
+    "Multi-Source Corpus Pipeline",
+    "BERTopic + Entman Lexicon Scripts"
+  ],
+  "link": ""
+}

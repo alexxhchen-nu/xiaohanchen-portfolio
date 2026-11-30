@@ -1,0 +1,15 @@
+{
+  "order": 40,
+  "title": {
+    "en": "04 / Spatial, 3D & Editorial Visualization",
+    "zh": "04 / 空间计算、三维建模与叙事设计"
+  },
+  "items": [
+    "Three.js / WebGL & GLB 3D Morphology",
+    "Historical GIS & Spatial Mapping",
+    "Interactive Editorial SVG Systems",
+    "Obsidian Plugin Development",
+    "Figma, Remotion, Premiere & DaVinci Resolve",
+    "Bilingual Storytelling (English & Chinese Native)"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "order": 20,
+  "no": "CS-02",
+  "group": "systems",
+  "tag": {
+    "en": "Network Science · SNAM Preprint · Zenodo DOI",
+    "zh": "社会网络科学 · SNAM 预印本 · Zenodo DOI"
+  },
+  "status": {
+    "en": "Preprint · Zenodo DOI",
+    "zh": "预印本已发布 · Zenodo DOI"
+  },
+  "title": {
+    "en": "Public Legal Archive Network Extraction & Topological Error Audit",
+    "zh": "公共司法档案社会网络抽取与拓扑误差传播审计"
+  },
+  "subtitle": {
+    "en": "End-to-end PDF-to-graph pipeline over public DOJ releases (505 nodes, 434 edges), measuring how NER/entity-resolution noise distorts PageRank and modularity.",
+    "zh": "基于美国司法部公开档案（505 节点、434 条边）构建 PDF→图谱管线，量化实体消歧误差对 PageRank 与模块度社区结构的扭曲。"
+  },
+  "problem": {
+    "en": "Computational social scientists routinely evaluate text-to-graph extractors using span-level F1, overlooking how minor OCR noise, date-string false positives, or alias splits (\"Ray\" vs. \"Ray Ormond\") corrupt downstream centrality claims.",
+    "zh": "计算社科研究常仅用片段级 F1 评估文本转图谱模型，忽视了日期误识为人物节点或同名异写分裂（如“Ray”与“Ray Ormond”）对下游中心性结论的系统性误导。"
+  },
+  "approach": {
+    "en": "Constructed an automated document acquisition, OCR cleanup, entity-relation extraction, and alias-reconciliation audit pipeline in Python + NetworkX/Gephi, paired with a methodological preprint registered on Zenodo and ORCID.",
+    "zh": "使用 Python + NetworkX/Gephi 构建自动化司法文书抓取、PDF 解析、实体关系抽取与别名消歧审计管线，配套方法论论文已注册 Zenodo DOI 与 ORCID。"
+  },
+  "outcome": {
+    "en": "Cataloged concrete extraction failure modes across 505 nodes, 434 edges, and 65 modularity communities, demonstrating why network-level perturbation metrics must accompany span-level F1.",
+    "zh": "在 505 个节点、434 条边与 65 个模块度社区上实证揭示实体分裂与伪节点如何改变核心节点排序，提出网络级扰动评估框架。"
+  },
+  "bullets": [
+    {
+      "en": "Audited 505 nodes and 434 edges extracted from docket-scale public Department of Justice archival PDFs.",
+      "zh": "对司法部公开卷宗抽取出的 505 个节点与 434 条通信关系边进行全链路审计。"
+    },
+    {
+      "en": "Quantified PageRank rank-order shifts and modularity fragmentation (65 → consolidated clusters) after alias resolution.",
+      "zh": "量化对比去噪与实体合并前后 PageRank 排名漂移及模块度社区碎片化程度。"
+    },
+    {
+      "en": "Published open methodological preprint (DOI: 10.5281/zenodo.23962378) targeting Social Network Analysis and Mining (SNAM).",
+      "zh": "发表开放预印本（DOI: 10.5281/zenodo.23962378），目标期刊 Social Network Analysis and Mining。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "505 / 434",
+      "label": {
+        "en": "Nodes / Edges Audited",
+        "zh": "审计节点 / 边数"
+      }
+    },
+    {
+      "value": "65",
+      "label": {
+        "en": "Raw Modularity Clusters",
+        "zh": "原始模块度簇数"
+      }
+    },
+    {
+      "value": "zenodo.23962378",
+      "label": {
+        "en": "Open Preprint DOI",
+        "zh": "公开预印本 DOI"
+      }
+    }
+  ],
+  "stack": [
+    "Python",
+    "NetworkX",
+    "Gephi",
+    "PDF OCR / NER",
+    "LaTeX"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Zenodo Preprint (DOI)",
+        "zh": "Zenodo 预印本 (DOI)"
+      },
+      "url": "https://doi.org/10.5281/zenodo.23962378"
+    },
+    {
+      "label": {
+        "en": "ORCID Record",
+        "zh": "ORCID 学术记录"
+      },
+      "url": "https://orcid.org/0009-0003-7124-5208"
+    }
+  ],
+  "coverImage": ""
+}

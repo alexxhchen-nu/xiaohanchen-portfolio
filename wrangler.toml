@@ -1,19 +1,12 @@
 name = "xiaohanchen-portfolio"
-main = "worker/index.ts"
+main = "@astrojs/cloudflare/entrypoints/server"
 compatibility_date = "2026-11-01"
-
-[assets]
-directory = "./dist"
-binding = "ASSETS"
+compatibility_flags = ["nodejs_compat"]
 
 [[routes]]
 pattern = "dev.xiaohanchen.cc"
 custom_domain = true
 
-# Bind your Cloudflare R2 bucket for Studio live publishing & cover image uploads.
-# Replace bucket_name below with your existing R2 bucket name, then run:
-#   npx wrangler secret put STUDIO_TOKEN
-# Optional: set R2_PUBLIC_BASE_URL in [vars] if you already serve R2 on a custom domain.
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "xiaohanchen-portfolio-media"

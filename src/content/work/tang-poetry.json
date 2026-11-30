@@ -1,0 +1,68 @@
+{
+  "order": 90,
+  "no": "DJ-03",
+  "group": "journalism",
+  "tag": {
+    "en": "Cultural Analytics · Spatial Humanities",
+    "zh": "文化分析 · 古典文学空间计算"
+  },
+  "status": {
+    "en": "13 Historical Nodes · Interactive Map",
+    "zh": "13 处历史地理节点 · 情感空间映射"
+  },
+  "title": {
+    "en": "Chinese Classical Poetry Sentiment & Historical Geography Map",
+    "zh": "古典唐诗地理空间与意象情感图谱（Chinese Poetry Sentiment Map）"
+  },
+  "subtitle": {
+    "en": "Mapped classical Chinese poetic sentiment, frontier/exile motifs, and historical place names onto interactive coordinates across 13 canonical Tang-Song literary sites.",
+    "zh": "将古典诗词中的意象、贬谪/边塞主题与情感极性映射至长安、洛阳、金陵、成都、阳关等 13 个核心历史地理坐标，呈现空间文学情感分布。"
+  },
+  "problem": {
+    "en": "Classical Chinese toponyms shift across dynasties and carry dense affective conventions (e.g., frontier parting at Yangguan vs. imperial nostalgia at Jinling) that flat text search misses.",
+    "zh": "中国古典文学地名历代沿革复杂，且高度凝结特定空间情感范式（如阳关送别、金陵怀古、巴蜀羁旅），纯文本检索难以直观呈现地理与情感的耦合结构。"
+  },
+  "approach": {
+    "en": "Reconciled historical toponyms to modern GIS coordinates, scored classical imagery valence (nostalgia, frontier desolation, conviviality, nature serenity), and built an interactive spatial explorer.",
+    "zh": "对齐古今历史地名与经纬度坐标，结合古典意象词典量化作品情感维度（怀古、边塞苍凉、宴饮旷达、山水澄明），构建可交互历史地理探索微视图。"
+  },
+  "outcome": {
+    "en": "Demonstrates full-stack cultural analytics bridging classical sinology, historical GIS disambiguation, and editorial data visualization.",
+    "zh": "连接古典文献学、历史地理消歧与叙事性数据可视化，展现跨语种数字人文计算能力。"
+  },
+  "bullets": [],
+  "metrics": [
+    {
+      "value": "13 Sites",
+      "label": {
+        "en": "Canonical Literary Toponyms",
+        "zh": "核心古典文学地标"
+      }
+    },
+    {
+      "value": "4 Axes",
+      "label": {
+        "en": "Affective Motif Dimensions",
+        "zh": "四维古典意象情感轴"
+      }
+    },
+    {
+      "value": "GIS + NLP",
+      "label": {
+        "en": "Historical Toponym Alignment",
+        "zh": "古今地名空间对齐"
+      }
+    }
+  ],
+  "stack": [],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Profile",
+        "zh": "GitHub 主页"
+      },
+      "url": "https://github.com/alexxhchen-nu"
+    }
+  ],
+  "coverImage": ""
+}

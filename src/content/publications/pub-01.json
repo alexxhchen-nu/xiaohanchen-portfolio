@@ -1,0 +1,16 @@
+{
+  "order": 10,
+  "year": "2026",
+  "venue": "Preprint · Target: Social Network Analysis and Mining (SNAM)",
+  "status": "Preprint / Zenodo & LaTeX Package Ready",
+  "title": "Social Network Extraction from Public Legal Archives: Methods, Error Propagation, and a Motivating Public-Record Case",
+  "authors": "Xiaohan Chen (Northwestern University)",
+  "orcid": "0009-0003-7124-5208",
+  "summary": "Reviews text-to-graph extraction pipelines (rules, classical sequence models, LLM prompting/fine-tuning) on docket-scale legal records and argues evaluation must measure network-level perturbation (PageRank, modularity, identity splits) rather than span-level F1 alone. Demonstrates error propagation on a 505-node, 434-edge public DOJ communication graph.",
+  "artifacts": [
+    "LaTeX Source & PDF (240 KB)",
+    "505-Node Gephi / Interactive Web Graph",
+    "Zenodo DOI: 10.5281/zenodo.23962378"
+  ],
+  "link": "https://doi.org/10.5281/zenodo.23962378"
+}

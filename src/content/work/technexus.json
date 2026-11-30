@@ -1,0 +1,68 @@
+{
+  "order": 80,
+  "no": "DJ-02",
+  "group": "journalism",
+  "tag": {
+    "en": "Medill Newsroom Residency · Mar–Jun 2026",
+    "zh": "Medill 驻站新闻实践 · 2026 年 3–6 月"
+  },
+  "status": {
+    "en": "9 Published · 8 Bylined",
+    "zh": "发表 9 篇 · 独立/署名 8 篇"
+  },
+  "title": {
+    "en": "TechNexus Venture Collaborative — Venture & Tech Beat Reporting",
+    "zh": "TechNexus Venture Collaborative — 创投与科技生态深度报道"
+  },
+  "subtitle": {
+    "en": "Reported and published 9 stories (8 bylined) during a full-time Medill journalism residency in Chicago, pairing original founder/investor interviews with SEC filings and venture dataset verification.",
+    "zh": "在芝加哥 TechNexus 完成全职 Medill 驻站记者任期，采写发表 9 篇报道（8 篇署名），将创业者/投资人一手访谈与公开监管文件及创投数据核查相结合。"
+  },
+  "problem": {
+    "en": "Venture-ecosystem coverage often echoes press-release talking points without cross-checking capital deployment, corporate-startup partnership mechanics, or public filings.",
+    "zh": "创投生态报道容易流于公关通稿复述，缺少对资本配置结构、大企业协同机制与公开申报记录的交叉核实。"
+  },
+  "approach": {
+    "en": "Built beat trackers over portfolio cohorts, conducted on-the-record executive interviews, and fact-checked every quantitative claim against primary filings and pitch records under newsroom deadlines.",
+    "zh": "建立赛道与被投组合数据库，开展高管与创始人实名访谈，并在截稿周期内逐条核验全部财务与业务增长口径。"
+  },
+  "outcome": {
+    "en": "Delivered 9 published pieces (8 carrying solo/lead byline) across venture strategy, industrial tech, and founder case analyses.",
+    "zh": "围绕企业创投协同、硬科技商业化与创始人决策共发表 9 篇正式稿件，其中 8 篇带个人署名。"
+  },
+  "bullets": [],
+  "metrics": [
+    {
+      "value": "9",
+      "label": {
+        "en": "Published Stories",
+        "zh": "正式发表稿件"
+      }
+    },
+    {
+      "value": "8",
+      "label": {
+        "en": "Bylined Articles",
+        "zh": "个人署名文章"
+      }
+    },
+    {
+      "value": "10 Weeks",
+      "label": {
+        "en": "Chicago Newsroom Residency",
+        "zh": "芝加哥全职驻站周期"
+      }
+    }
+  ],
+  "stack": [],
+  "links": [
+    {
+      "label": {
+        "en": "Request Bylined Clips",
+        "zh": "索取署名报道合集"
+      },
+      "url": "mailto:alexchen2027@u.northwestern.edu?subject=TechNexus%20Bylined%20Clips"
+    }
+  ],
+  "coverImage": ""
+}
