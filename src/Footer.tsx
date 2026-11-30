@@ -1,18 +1,37 @@
 import './Footer.css';
-import { SECTIONS, View } from './data';
+import { NAV_ITEMS } from './Header';
+import { t, useLang } from './i18n';
 
-export default function Footer({ go }: { go: (v: View) => void }) {
+export default function Footer({ onHome }: { onHome: (anchor?: string) => void }) {
+  const { lang } = useLang();
+  const en = lang === 'en';
   return (
     <footer className="ft">
-      <span>Xiaohan (Alex) Chen</span>
-      <nav aria-label="Footer">
-        {SECTIONS.map((s) => (
-          <button key={s.key} onClick={() => go(s.key)}>{s.title}</button>
-        ))}
-      </nav>
-      <span className="ft-contact">
-        <a href="mailto:alexchen2027@u.northwestern.edu">Email</a> · <a href="https://www.linkedin.com/in/xiaohan-chen-530631293/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="https://github.com/alexxhchen-nu" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://orcid.org/0009-0003-7124-5208" target="_blank" rel="noreferrer">ORCID</a>
-      </span>
+      <div className="ft-inner">
+        <span>Xiaohan (Alex) Chen</span>
+        <nav aria-label={en ? 'Footer navigation' : '页脚导航'}>
+          {NAV_ITEMS.map((item) => (
+            <button key={item.id} type="button" onClick={() => onHome(item.anchor)}>
+              {t(item.label, lang)}
+            </button>
+          ))}
+        </nav>
+        <span className="ft-contact">
+          <a href="mailto:alexchen2027@u.northwestern.edu">{en ? 'Email' : '邮箱'}</a>
+          {' · '}
+          <a href="https://www.linkedin.com/in/xiaohan-chen-530631293/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          {' · '}
+          <a href="https://github.com/alexxhchen-nu" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          {' · '}
+          <a href="https://orcid.org/0009-0003-7124-5208" target="_blank" rel="noopener noreferrer">
+            ORCID
+          </a>
+        </span>
+      </div>
     </footer>
   );
 }

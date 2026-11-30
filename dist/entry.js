@@ -12755,7 +12755,7 @@
   var import_client = __toESM(require_client());
 
   // src/App.tsx
-  var import_react9 = __toESM(require_react());
+  var import_react8 = __toESM(require_react());
 
   // src/Header.tsx
   var import_react2 = __toESM(require_react());
@@ -13007,7 +13007,7 @@
         en: "Clinical NLP \xB7 Provenance HCI \xB7 Local-First Safety Baseline",
         zh: "\u4E34\u5E8A NLP \xB7 \u53E5\u7EA7\u8BC1\u636E\u6EAF\u6E90 \xB7 \u672C\u5730\u4F18\u5148\u9690\u79C1\u62A4\u680F"
       },
-      status: { en: "Interactive Lab Below \u2193 \xB7 Repo Public", zh: "\u4E0B\u65B9\u5185\u5D4C\u5B9E\u65F6\u5DE5\u4F5C\u53F0 \u2193 \xB7 \u5DF2\u5F00\u6E90" },
+      status: { en: "Open-Source Prototype \xB7 23 ADRs", zh: "\u5F00\u6E90\u539F\u578B \xB7 23 \u4EFD\u67B6\u6784\u51B3\u7B56\u8BB0\u5F55" },
       title: {
         en: "psychtool \u2014 Source-Traceable Clinical Background Writing Workspace",
         zh: "psychtool \u2014 \u53E5\u7EA7\u6EAF\u6E90\u4E0E\u591A\u4FE1\u606F\u6E90\u51B2\u7A81\u4FDD\u7559\u7684\u4E34\u5E8A\u80CC\u666F\u5199\u4F5C\u5DE5\u4F5C\u53F0"
@@ -13025,8 +13025,8 @@
         zh: "\u91C7\u7528 FastAPI + React + \u5355\u5E93 SQLite \u4E09\u680F\u5DE5\u4F5C\u53F0\uFF08\u7AE0\u8282\uFF5C\u8349\u7A3F\uFF5C\u6765\u6E90\u5361\uFF09\uFF0C\u6C89\u6DC0 23 \u4EFD\u67B6\u6784\u51B3\u7B56\u8BB0\u5F55\uFF08ADR\uFF09\uFF1A\u4EC5\u7ED1\u5B9A Loopback\u3001\u4F1A\u8BDD\u7EA7 Token \u4E0E\u4E25\u683C CSP\u3001\u62D2\u7EDD\u4E91\u540C\u6B65\u76EE\u5F55\u3001\u54C8\u5E0C\u94FE\u5BA1\u8BA1\u65E5\u5FD7\uFF0C\u4EE5\u53CA\u5355\u4E8B\u52A1\u5185\u201C\u6539\u6E90\u5373\u964D\u7EA7\u5F85\u6838\u201D\u8FDE\u9501\u3002"
       },
       outcome: {
-        en: 'Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored ("This is not a diagnosis. The diagnosis is yours."). Try the live synthetic workbench in Section 02 below.',
-        zh: "\u8349\u7A3F\u4E2D\u6BCF\u53E5\u4E8B\u5B9E\u9648\u8FF0\u5747\u7ED1\u5B9A\u540C\u6848\u6709\u6548\u8BC1\u636E\uFF0C\u65E0\u51FA\u5904\u7684\u53E5\u5B50\u81EA\u52A8\u6807\u4E3A Unverified\uFF0C\u8BCA\u65AD\u4E0E\u5EFA\u8BAE\u7AE0\u8282\u5F3A\u5236\u4EC5\u7531\u4E34\u5E8A\u4EBA\u5458\u64B0\u5199\u3002\u53EF\u76F4\u63A5\u4F53\u9A8C\u4E0B\u65B9 02 \u533A\u5B9E\u65F6\u4EA4\u4E92\u5DE5\u4F5C\u53F0\u3002"
+        en: 'Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored ("This is not a diagnosis. The diagnosis is yours."), backed by a Playwright E2E security test suite.',
+        zh: "\u8349\u7A3F\u4E2D\u6BCF\u53E5\u4E8B\u5B9E\u9648\u8FF0\u5747\u7ED1\u5B9A\u540C\u6848\u6709\u6548\u8BC1\u636E\uFF0C\u65E0\u51FA\u5904\u7684\u53E5\u5B50\u81EA\u52A8\u6807\u4E3A Unverified\uFF0C\u8BCA\u65AD\u4E0E\u5EFA\u8BAE\u7AE0\u8282\u5F3A\u5236\u4EC5\u7531\u4E34\u5E8A\u4EBA\u5458\u64B0\u5199\uFF0C\u5E76\u914D\u5957 Playwright \u7AEF\u5230\u7AEF\u5B89\u5168\u6D4B\u8BD5\u5957\u4EF6\u3002"
       },
       bullets: [
         {
@@ -13311,37 +13311,37 @@
     { id: "skills", no: "04", label: { en: "Skills", zh: "\u6280\u80FD" }, anchor: "skills" },
     { id: "contact", no: "05", label: { en: "Contact", zh: "\u8054\u7CFB" }, anchor: "contact" }
   ];
-  function Header({ view, go }) {
+  function Header({
+    isSubView,
+    onHome
+  }) {
     const { lang, setLang } = useLang();
     const [open, setOpen] = (0, import_react2.useState)(false);
+    const toggleRef = (0, import_react2.useRef)(null);
+    (0, import_react2.useEffect)(() => {
+      if (!open) return;
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      };
+      const mq = window.matchMedia?.("(min-width: 861px)");
+      const onMqChange = (e) => {
+        if (e.matches) setOpen(false);
+      };
+      window.addEventListener("keydown", onKeyDown);
+      mq?.addEventListener?.("change", onMqChange);
+      return () => {
+        window.removeEventListener("keydown", onKeyDown);
+        mq?.removeEventListener?.("change", onMqChange);
+      };
+    }, [open]);
     const navigateItem = (item) => {
       setOpen(false);
-      if (view === "home" && window.location.hash.startsWith("#/work")) {
-        window.location.hash = "";
-        setTimeout(() => document.getElementById(item.anchor ?? "")?.scrollIntoView({ behavior: "smooth" }), 80);
-        return;
-      }
-      if (view !== "home") {
-        go("home");
-        if (item.anchor) {
-          setTimeout(() => {
-            document.getElementById(item.anchor)?.scrollIntoView({ behavior: "smooth" });
-          }, 60);
-        }
-        return;
-      }
-      if (item.anchor) {
-        const el = document.getElementById(item.anchor);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-      }
-      if (item.targetView) {
-        go(item.targetView);
-      }
+      onHome(item.anchor);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { className: "hd", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", { className: "hd", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-inner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-bar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-left", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -13351,37 +13351,42 @@
               className: "hd-logo",
               onClick: () => {
                 setOpen(false);
-                go("home");
+                onHome();
               },
-              "aria-label": "Home",
+              "aria-label": lang === "en" ? "Home" : "\u8FD4\u56DE\u9996\u9875",
               children: "XC"
             }
           ),
-          view !== "home" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          isSubView && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
             "button",
             {
               type: "button",
               className: "hd-back",
               onClick: () => {
                 setOpen(false);
-                go("home");
+                onHome();
               },
-              children: lang === "en" ? "\u2190 Overview" : "\u2190 \u8FD4\u56DE\u603B\u89C8"
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", children: "\u2190" }),
+                " ",
+                lang === "en" ? "Overview" : "\u8FD4\u56DE\u603B\u89C8"
+              ]
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hd-nav", "aria-label": "Primary", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", onClick: () => navigateItem(item), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hd-no", children: item.no }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hd-nav", "aria-label": lang === "en" ? "Primary navigation" : "\u4E3B\u5BFC\u822A", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", onClick: () => navigateItem(item), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "hd-no", "aria-hidden": "true", children: item.no }),
           " ",
           t(item.label, lang)
         ] }, item.id)) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-right", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-lang", role: "group", "aria-label": "Language switcher", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "hd-lang", role: "group", "aria-label": lang === "en" ? "Language switcher" : "\u8BED\u8A00\u5207\u6362", children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
               "button",
               {
                 type: "button",
                 className: lang === "en" ? "on" : "",
+                "aria-pressed": lang === "en",
                 onClick: () => setLang("en"),
                 children: "EN"
               }
@@ -13391,6 +13396,7 @@
               {
                 type: "button",
                 className: lang === "zh" ? "on" : "",
+                "aria-pressed": lang === "zh",
                 onClick: () => setLang("zh"),
                 children: "\u4E2D"
               }
@@ -13399,24 +13405,23 @@
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
             "button",
             {
+              ref: toggleRef,
               type: "button",
               className: "hd-toggle",
               "aria-expanded": open,
+              "aria-controls": "hd-drawer",
               onClick: () => setOpen(!open),
               children: open ? lang === "en" ? "Close" : "\u6536\u8D77" : lang === "en" ? "Menu" : "\u83DC\u5355"
             }
           )
         ] })
       ] }),
-      open && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "hd-drawer", "aria-label": "Mobile", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", onClick: () => navigateItem(item), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.no }),
+      open && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { id: "hd-drawer", className: "hd-drawer", "aria-label": lang === "en" ? "Mobile navigation" : "\u79FB\u52A8\u7AEF\u5BFC\u822A", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", onClick: () => navigateItem(item), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", children: item.no }),
         t(item.label, lang)
       ] }, item.id)) })
-    ] });
+    ] }) });
   }
-
-  // src/Home.tsx
-  var import_react3 = __toESM(require_react());
 
   // src/data.ts
   var SECTIONS = [
@@ -13633,78 +13638,8 @@
     )
   ];
 
-  // src/CasePage.tsx
-  var import_jsx_runtime2 = __toESM(require_jsx_runtime());
-  function CasePage({ id, open }) {
-    const { lang } = useLang();
-    const en = lang === "en";
-    const idx = WORK.findIndex((w2) => w2.id === id);
-    const w = WORK[idx];
-    if (!w) return null;
-    const next = WORK[(idx + 1) % WORK.length];
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("main", { className: "cp", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "cp-back", onClick: () => open(null), children: [
-        "\u2190 ",
-        en ? "All work" : "\u5168\u90E8\u4F5C\u54C1"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { className: "cp-kicker", children: [
-        w.no,
-        " \xB7 ",
-        t(w.tag, lang)
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { className: "cp-title", children: t(w.title, lang) }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "cp-sub", children: t(w.subtitle, lang) }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("dl", { className: "cp-facts", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dt", { children: en ? "Status" : "\u72B6\u6001" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dd", { children: t(w.status, lang) })
-        ] }),
-        w.metrics.map((m) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dt", { children: t(m.label, lang) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dd", { children: m.value })
-        ] }, m.value)),
-        w.stack.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cp-facts-wide", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dt", { children: en ? "Stack" : "\u6280\u672F\u6808" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dd", { children: w.stack.join(" \xB7 ") })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cp-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Problem" : "\u95EE\u9898" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: t(w.problem, lang) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Approach" : "\u65B9\u6CD5" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: t(w.approach, lang) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Outcome" : "\u6210\u679C" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: t(w.outcome, lang) })
-        ] }),
-        w.bullets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Key details" : "\u5173\u952E\u7EC6\u8282" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ul", { children: w.bullets.map((b, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: t(b, lang) }, i)) })
-        ] }),
-        w.links.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Links" : "\u94FE\u63A5" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "cp-links", children: w.links.map((l) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { href: l.url, target: "_blank", rel: "noreferrer", children: [
-            t(l.label, lang),
-            " \u2197"
-          ] }, l.url)) })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "cp-next", onClick: () => open(next.id), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: en ? "Next project" : "\u4E0B\u4E00\u4E2A\u9879\u76EE" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("strong", { children: [
-          t(next.title, lang),
-          " \u2192"
-        ] })
-      ] })
-    ] });
-  }
-
   // src/Home.tsx
-  var import_jsx_runtime3 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime2 = __toESM(require_jsx_runtime());
   var EMAIL = "alexchen2027@u.northwestern.edu";
   var COPY = {
     role: {
@@ -13720,120 +13655,210 @@
       zh: "\u897F\u5317\u5927\u5B66 \xB7 Medill \u201927 \xB7 HCI \u8BC1\u4E66 \xB7 \u524D NCAA D1 \u4E0E\u52A0\u62FF\u5927\u56FD\u5BB6\u961F\u4F69\u5251\u8FD0\u52A8\u5458"
     }
   };
-  function Home({ go }) {
+  var LINK_ZH = {
+    Email: "\u90AE\u7BB1",
+    "Zenodo Preprint": "Zenodo \u9884\u5370\u672C",
+    "Dev Blog": "\u6280\u672F\u535A\u5BA2"
+  };
+  function Home({
+    go,
+    openWork
+  }) {
     const { lang } = useLang();
-    const readHash = () => {
-      const m = window.location.hash.match(/^#\/work\/(.+)$/);
-      return m && WORK.some((w) => w.id === m[1]) ? m[1] : null;
-    };
-    const [activeId, setActiveId] = (0, import_react3.useState)(readHash);
-    (0, import_react3.useEffect)(() => {
-      const on = () => setActiveId(readHash());
-      window.addEventListener("hashchange", on);
-      return () => window.removeEventListener("hashchange", on);
-    }, []);
-    const open = (id) => {
-      window.location.hash = id ? `/work/${id}` : "";
-      window.scrollTo(0, 0);
-    };
-    if (activeId) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(CasePage, { id: activeId, open });
     const en = lang === "en";
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { className: "hm", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hm-kicker", children: t(COPY.role, lang) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h1", { className: "hm-name", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("main", { id: "main-content", className: "hm", tabIndex: -1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "hm-kicker", children: t(COPY.role, lang) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("h1", { className: "hm-name", children: [
           "Xiaohan ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "(Alex)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "(Alex)" }),
           " Chen"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "hm-hero-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hm-lead", children: t(COPY.lead, lang) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "hm-hero-side", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hm-meta", children: t(COPY.meta, lang) }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "hm-links", children: PERSONAL_LINKS.map((l) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "a",
-              {
-                href: l.url,
-                target: l.url.startsWith("mailto:") ? void 0 : "_blank",
-                rel: "noreferrer",
-                children: [
-                  l.label,
-                  " \u2197"
-                ]
-              },
-              l.label
-            )) })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "hm-hero-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "hm-lead", children: t(COPY.lead, lang) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "hm-hero-side", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "hm-meta", children: t(COPY.meta, lang) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "hm-links", children: PERSONAL_LINKS.map((l) => {
+              const isMail = l.url.startsWith("mailto:");
+              const label = en ? l.label : LINK_ZH[l.label] ?? l.label;
+              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                "a",
+                {
+                  href: l.url,
+                  target: isMail ? void 0 : "_blank",
+                  rel: isMail ? void 0 : "noopener noreferrer",
+                  children: [
+                    label,
+                    " ",
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                  ]
+                },
+                l.label
+              );
+            }) })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-sec", id: "work", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "hm-sec-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "01" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Selected Work" : "\u7CBE\u9009\u4F5C\u54C1" })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-sec", id: "work", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "hm-sec-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "01" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Selected Work" : "\u7CBE\u9009\u4F5C\u54C1" })
         ] }),
-        ["systems", "journalism"].map((g) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { className: "hm-group", children: g === "systems" ? en ? "AI systems & data engineering" : "AI \u7CFB\u7EDF\u4E0E\u6570\u636E\u5DE5\u7A0B" : en ? "Data journalism & research" : "\u6570\u636E\u65B0\u95FB\u4E0E\u7814\u7A76" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ol", { className: "hm-work", children: WORK.filter((w) => w.group === g).map((cs) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "hm-row", onClick: () => open(cs.id), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "hm-row-no", children: cs.no }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "hm-row-main", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t(cs.title, lang) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: t(cs.subtitle, lang) })
+        ["systems", "journalism"].map((g) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "hm-group", children: g === "systems" ? en ? "AI systems & data engineering" : "AI \u7CFB\u7EDF\u4E0E\u6570\u636E\u5DE5\u7A0B" : en ? "Data journalism & research" : "\u6570\u636E\u65B0\u95FB\u4E0E\u7814\u7A76" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ol", { className: "hm-work", children: WORK.filter((w) => w.group === g).map((cs) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "hm-row", onClick: () => openWork(cs.id), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "hm-row-no", children: cs.no }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "hm-row-main", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: t(cs.title, lang) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("em", { children: t(cs.subtitle, lang) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "hm-row-tag", children: t(cs.tag, lang) }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "hm-row-metric", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: cs.metrics[0]?.value }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", { children: cs.metrics[0] ? t(cs.metrics[0].label, lang) : "" })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "hm-row-tag", children: t(cs.tag, lang) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "hm-row-metric", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: cs.metrics[0]?.value }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("i", { children: cs.metrics[0] ? t(cs.metrics[0].label, lang) : "" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "hm-row-arrow", "aria-hidden": "true", children: "\u2192" })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "hm-row-arrow", "aria-hidden": "true", children: "\u2192" })
           ] }) }, cs.id)) })
         ] }, g))
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-sec", id: "experience", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "hm-sec-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "02" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Experience" : "\u7ECF\u5386" })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-sec", id: "experience", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "hm-sec-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "02" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Experience" : "\u7ECF\u5386" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "hm-table", children: EXPERIENCE_ONE_LINERS.map((x) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "hm-tr", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "hm-td-period", children: t(x.period, lang) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "hm-td-main", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: t(x.org, lang) }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: t(x.role, lang) })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "hm-table", children: EXPERIENCE_ONE_LINERS.map((x) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "hm-tr", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "hm-td-period", children: t(x.period, lang) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "hm-td-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: t(x.org, lang) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("em", { children: t(x.role, lang) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t(x.line, lang) })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: t(x.line, lang) })
         ] }, x.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-sec", id: "publications", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "hm-sec-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "03" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Publications" : "\u5B66\u672F\u53D1\u8868" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => go("publications"), children: en ? "All \u2192" : "\u5168\u90E8 \u2192" })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-sec", id: "publications", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "hm-sec-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "03" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Publications" : "\u5B66\u672F\u53D1\u8868" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", onClick: () => go("publications"), children: [
+            en ? "All" : "\u5168\u90E8",
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
+          ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "hm-table", children: PUBLICATIONS.slice(0, 3).map((p) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "hm-tr", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "hm-td-period", children: p.year }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "hm-td-main", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: p.title }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: p.venue })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "hm-table", children: PUBLICATIONS.slice(0, 3).map((p) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "hm-tr hm-tr--pub", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "hm-td-period", children: p.year }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "hm-td-main", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: p.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("em", { children: p.venue })
           ] }),
-          p.link ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { className: "hm-td-link", href: p.link, target: "_blank", rel: "noreferrer", children: "DOI \u2197" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", {})
+          p.link ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "hm-td-link", href: p.link, target: "_blank", rel: "noopener noreferrer", children: [
+            "DOI ",
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", {})
         ] }, p.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-sec", id: "skills", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "hm-sec-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "04" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Skills" : "\u6280\u80FD" })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-sec", id: "skills", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "hm-sec-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "04" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Skills" : "\u6280\u80FD" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "hm-skills", children: SKILL_CATEGORIES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: t(c.title, lang) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: c.items.join(" \xB7 ") })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "hm-skills", children: SKILL_CATEGORIES.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: t(c.title, lang) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: c.items.join(" \xB7 ") })
         ] }, c.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hm-sec hm-contact", id: "contact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "hm-sec-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "05" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Contact" : "\u8054\u7CFB" })
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "hm-sec hm-contact", id: "contact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "hm-sec-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: "05" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: en ? "Contact" : "\u8054\u7CFB" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { className: "hm-mail", href: `mailto:${EMAIL}`, children: EMAIL }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: en ? "Open to internships and research collaborations. CV on request." : "\u6B22\u8FCE\u5B9E\u4E60\u4E0E\u79D1\u7814\u5408\u4F5C\uFF0C\u7B80\u5386\u53EF\u90AE\u4EF6\u7D22\u53D6\u3002" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("a", { className: "hm-mail", href: `mailto:${EMAIL}`, children: EMAIL }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { children: en ? "Open to internships and research collaborations. CV on request." : "\u6B22\u8FCE\u5B9E\u4E60\u4E0E\u79D1\u7814\u5408\u4F5C\uFF0C\u7B80\u5386\u53EF\u90AE\u4EF6\u7D22\u53D6\u3002" })
+      ] })
+    ] });
+  }
+
+  // src/CasePage.tsx
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime());
+  function CasePage({ id, open }) {
+    const { lang } = useLang();
+    const en = lang === "en";
+    const idx = WORK.findIndex((w2) => w2.id === id);
+    const w = WORK[idx];
+    if (!w) return null;
+    const next = WORK[(idx + 1) % WORK.length];
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { id: "main-content", className: "cp", tabIndex: -1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "cp-back", onClick: () => open(null), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", children: "\u2190" }),
+        " ",
+        en ? "All work" : "\u5168\u90E8\u4F5C\u54C1"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "cp-kicker", children: [
+        w.no,
+        " \xB7 ",
+        t(w.tag, lang)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { className: "cp-title", children: t(w.title, lang) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "cp-sub", children: t(w.subtitle, lang) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("dl", { className: "cp-facts", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dt", { children: en ? "Status" : "\u72B6\u6001" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dd", { children: t(w.status, lang) })
+        ] }),
+        w.metrics.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dt", { children: t(m.label, lang) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dd", { children: m.value })
+        ] }, `${w.id}-${m.label.en}-${i}`)),
+        w.stack.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "cp-facts-wide", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dt", { children: en ? "Stack" : "\u6280\u672F\u6808" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dd", { children: w.stack.join(" \xB7 ") })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "cp-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Problem" : "\u95EE\u9898" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t(w.problem, lang) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Approach" : "\u65B9\u6CD5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t(w.approach, lang) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Outcome" : "\u6210\u679C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t(w.outcome, lang) })
+        ] }),
+        w.bullets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Key details" : "\u5173\u952E\u7EC6\u8282" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { children: w.bullets.map((b, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: t(b, lang) }, i)) })
+        ] }),
+        w.links.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: en ? "Links" : "\u94FE\u63A5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "cp-links", children: w.links.map((l) => {
+            const isMail = l.url.startsWith("mailto:");
+            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+              "a",
+              {
+                href: l.url,
+                target: isMail ? void 0 : "_blank",
+                rel: isMail ? void 0 : "noopener noreferrer",
+                children: [
+                  t(l.label, lang),
+                  " ",
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                ]
+              },
+              l.url
+            );
+          }) })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "cp-next", onClick: () => open(next.id), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: en ? "Next project" : "\u4E0B\u4E00\u4E2A\u9879\u76EE" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { children: [
+          t(next.title, lang),
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
+        ] })
       ] })
     ] });
   }
@@ -13855,15 +13880,18 @@
   // src/Publications.tsx
   var import_jsx_runtime5 = __toESM(require_jsx_runtime());
   function Publications({ full, go }) {
+    const { lang } = useLang();
+    const en = lang === "en";
     const list = full ? PUBLICATIONS : PUBLICATIONS.slice(0, 4);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "pub", id: "publications", children: [
       !full && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(SectionHead, { k: "publications", go, no: "03" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pub-bar", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
-          "ORCID iD: ",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "https://orcid.org/0009-0003-7124-5208", target: "_blank", rel: "noreferrer", children: "https://orcid.org/0009-0003-7124-5208" })
+          "ORCID iD:",
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "https://orcid.org/0009-0003-7124-5208", target: "_blank", rel: "noopener noreferrer", children: "https://orcid.org/0009-0003-7124-5208" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Focus: Computational Social Science \xB7 Network Science \xB7 Clinical NLP \xB7 Digital Humanities" })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: en ? "Focus: Computational Social Science \xB7 Network Science \xB7 Clinical NLP \xB7 Digital Humanities" : "\u7814\u7A76\u65B9\u5411\uFF1A\u8BA1\u7B97\u793E\u4F1A\u79D1\u5B66 \xB7 \u7F51\u7EDC\u79D1\u5B66 \xB7 \u4E34\u5E8A NLP \xB7 \u6570\u5B57\u4EBA\u6587" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pub-list", children: list.map((p) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("article", { className: "pub-item", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pub-meta", children: [
@@ -13882,7 +13910,11 @@
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pub-summary", children: p.summary }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pub-foot", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pub-tags", children: p.artifacts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pub-tag", children: a }, a)) }),
-          p.link && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: p.link, target: "_blank", rel: "noreferrer", className: "pub-link", children: "Inspect Record / Live Endpoint \u2192" })
+          p.link && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { href: p.link, target: "_blank", rel: "noopener noreferrer", className: "pub-link", children: [
+            en ? "Inspect Record / Live Endpoint" : "\u67E5\u770B\u8BB0\u5F55 / \u5728\u7EBF\u7AEF\u70B9",
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
+          ] })
         ] })
       ] }, p.id)) })
     ] });
@@ -13956,7 +13988,7 @@
   }
 
   // src/Code.tsx
-  var import_react4 = __toESM(require_react());
+  var import_react3 = __toESM(require_react());
 
   // src/Rows.tsx
   var import_jsx_runtime7 = __toESM(require_jsx_runtime());
@@ -13972,7 +14004,7 @@
   // src/Code.tsx
   var import_jsx_runtime8 = __toESM(require_jsx_runtime());
   function Code({ full, go }) {
-    const [q, setQ] = (0, import_react4.useState)("");
+    const [q, setQ] = (0, import_react3.useState)("");
     const k = q.trim().toLowerCase();
     const rows = CODE_ITEMS.filter((r) => (r.name + " " + r.meta + " " + r.badge).toLowerCase().includes(k)).map((r) => ({ id: r.id, title: r.name, meta: r.meta, badge: r.badge }));
     const skills = DEV_SKILLS.filter((s) => s.toLowerCase().includes(k));
@@ -13989,11 +14021,11 @@
   }
 
   // src/Reading.tsx
-  var import_react5 = __toESM(require_react());
+  var import_react4 = __toESM(require_react());
   var import_jsx_runtime9 = __toESM(require_jsx_runtime());
   var TABS = ["All", "Writing", "Synthesis", "Skills"];
   function Reading({ full, go }) {
-    const [tab, setTab] = (0, import_react5.useState)("All");
+    const [tab, setTab] = (0, import_react4.useState)("All");
     const base = full ? READING : READING.slice(0, 2);
     const rows = base.filter((r) => tab === "All" || r.kind === tab).map((r) => ({ id: r.id, title: r.title, meta: r.meta, badge: r.badge || (full ? r.kind : void 0) }));
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { id: "reading", children: [
@@ -14004,7 +14036,7 @@
   }
 
   // src/Interests.tsx
-  var import_react6 = __toESM(require_react());
+  var import_react5 = __toESM(require_react());
 
   // src/facts.ts
   var INTERESTS = [
@@ -14018,7 +14050,7 @@
   // src/Interests.tsx
   var import_jsx_runtime10 = __toESM(require_jsx_runtime());
   function Interests({ full, go }) {
-    const [sel, setSel] = (0, import_react6.useState)(null);
+    const [sel, setSel] = (0, import_react5.useState)(null);
     const cur = INTERESTS.find((i) => i.name === sel);
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { id: "interests", children: [
       !full && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SectionHead, { k: "interests", go }),
@@ -14031,10 +14063,10 @@
   }
 
   // src/Design.tsx
-  var import_react8 = __toESM(require_react());
+  var import_react7 = __toESM(require_react());
 
   // src/Modal.tsx
-  var import_react7 = __toESM(require_react());
+  var import_react6 = __toESM(require_react());
   var import_jsx_runtime11 = __toESM(require_jsx_runtime());
   function Modal({
     onClose,
@@ -14043,7 +14075,7 @@
     topBar,
     children
   }) {
-    (0, import_react7.useEffect)(() => {
+    (0, import_react6.useEffect)(() => {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       const h = (e) => e.key === "Escape" && onClose();
@@ -14072,7 +14104,7 @@
   // src/Design.tsx
   var import_jsx_runtime12 = __toESM(require_jsx_runtime());
   function Design({ full, go }) {
-    const [sel, setSel] = (0, import_react8.useState)(null);
+    const [sel, setSel] = (0, import_react7.useState)(null);
     const list = full ? DESIGNS : DESIGNS.slice(0, 4);
     const step = (d) => setSel((s) => s === null ? s : (s + d + DESIGNS.length) % DESIGNS.length);
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { id: "design", children: [
@@ -14102,36 +14134,117 @@
 
   // src/Footer.tsx
   var import_jsx_runtime13 = __toESM(require_jsx_runtime());
-  function Footer({ go }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("footer", { className: "ft", children: [
+  function Footer({ onHome }) {
+    const { lang } = useLang();
+    const en = lang === "en";
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("footer", { className: "ft", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "ft-inner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "Xiaohan (Alex) Chen" }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("nav", { "aria-label": "Footer", children: SECTIONS.map((s) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { onClick: () => go(s.key), children: s.title }, s.key)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("nav", { "aria-label": en ? "Footer navigation" : "\u9875\u811A\u5BFC\u822A", children: NAV_ITEMS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", onClick: () => onHome(item.anchor), children: t(item.label, lang) }, item.id)) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "ft-contact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "mailto:alexchen2027@u.northwestern.edu", children: "Email" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "mailto:alexchen2027@u.northwestern.edu", children: en ? "Email" : "\u90AE\u7BB1" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://www.linkedin.com/in/xiaohan-chen-530631293/", target: "_blank", rel: "noreferrer", children: "LinkedIn" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://www.linkedin.com/in/xiaohan-chen-530631293/", target: "_blank", rel: "noopener noreferrer", children: "LinkedIn" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://github.com/alexxhchen-nu", target: "_blank", rel: "noreferrer", children: "GitHub" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://github.com/alexxhchen-nu", target: "_blank", rel: "noopener noreferrer", children: "GitHub" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://orcid.org/0009-0003-7124-5208", target: "_blank", rel: "noreferrer", children: "ORCID" })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { href: "https://orcid.org/0009-0003-7124-5208", target: "_blank", rel: "noopener noreferrer", children: "ORCID" })
       ] })
-    ] });
+    ] }) });
   }
 
   // src/App.tsx
   var import_jsx_runtime14 = __toESM(require_jsx_runtime());
-  function Page({ k, go }) {
+  var SECTION_COPY = {
+    publications: {
+      title: { en: "Publications", zh: "\u5B66\u672F\u53D1\u8868" },
+      blurb: {
+        en: "Preprints, research notes, and reproducible artifacts across computational social science and clinical NLP.",
+        zh: "\u8BA1\u7B97\u793E\u4F1A\u79D1\u5B66\u3001\u7F51\u7EDC\u79D1\u5B66\u4E0E\u4E34\u5E8A NLP \u65B9\u5411\u7684\u9884\u5370\u672C\u3001\u7814\u7A76\u624B\u7A3F\u4E0E\u53EF\u590D\u73B0\u6570\u636E\u4EA7\u7269\u3002"
+      }
+    },
+    shop: {
+      title: { en: "Tools & Packs", zh: "\u5DE5\u5177\u4E0E\u8D44\u6599\u5305" },
+      blurb: { en: "Selected datasets and reproducible workflow packs.", zh: "\u7CBE\u9009\u6570\u636E\u96C6\u4E0E\u53EF\u590D\u73B0\u5DE5\u4F5C\u6D41\u8D44\u6599\u5305\u3002" }
+    },
+    code: {
+      title: { en: "Code", zh: "\u5F00\u6E90\u4EE3\u7801" },
+      blurb: { en: "Open-source repositories and research tooling.", zh: "\u5F00\u6E90\u4EE3\u7801\u4ED3\u5E93\u4E0E\u7814\u7A76\u5DE5\u5177\u3002" }
+    },
+    reading: {
+      title: { en: "Reading", zh: "\u9605\u8BFB" },
+      blurb: { en: "Notes on methodology, design, and journalism.", zh: "\u65B9\u6CD5\u8BBA\u3001\u8BBE\u8BA1\u4E0E\u65B0\u95FB\u5199\u4F5C\u7B14\u8BB0\u3002" }
+    },
+    interests: {
+      title: { en: "Interests", zh: "\u5174\u8DA3" },
+      blurb: { en: "Fencing, archival research, and computational humanities.", zh: "\u51FB\u5251\u3001\u6863\u6848\u7814\u7A76\u4E0E\u8BA1\u7B97\u4EBA\u6587\u3002" }
+    },
+    design: {
+      title: { en: "Design", zh: "\u8BBE\u8BA1" },
+      blurb: { en: "Editorial systems and information design studies.", zh: "\u7F16\u8F91\u90E8\u89C6\u89C9\u7CFB\u7EDF\u4E0E\u4FE1\u606F\u8BBE\u8BA1\u4E60\u4F5C\u3002" }
+    }
+  };
+  var VALID_SECTIONS = new Set(SECTIONS.map((s) => s.key));
+  function sameRoute(a, b) {
+    if (a.kind !== b.kind) return false;
+    if (a.kind === "work" && b.kind === "work") return a.id === b.id;
+    if (a.kind === "section" && b.kind === "section") return a.key === b.key;
+    return true;
+  }
+  function parseRouteFromHash() {
+    const hash = window.location.hash || "";
+    const workMatch = hash.match(/^#\/work\/([^/?#]+)$/);
+    if (workMatch) {
+      let id = workMatch[1];
+      try {
+        id = decodeURIComponent(workMatch[1]);
+      } catch {
+      }
+      return { kind: "work", id };
+    }
+    const secMatch = hash.match(/^#\/([^/?#]+)$/);
+    if (secMatch && VALID_SECTIONS.has(secMatch[1])) {
+      return { kind: "section", key: secMatch[1] };
+    }
+    return { kind: "home" };
+  }
+  function readInitialAnchor() {
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#") && !hash.startsWith("#/") && hash.length > 1) {
+      return hash.slice(1);
+    }
+    return null;
+  }
+  function readInitialLang() {
+    try {
+      const saved = window.localStorage.getItem("xc-lang");
+      if (saved === "en" || saved === "zh") return saved;
+    } catch {
+    }
+    return "en";
+  }
+  function scrollToAnchor(anchor) {
+    const el = document.getElementById(anchor);
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+  function Page({ k, onHome }) {
     const { lang } = useLang();
     const s = SECTIONS.find((x) => x.key === k);
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("main", { className: "page", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", className: "page-back-btn", onClick: () => go("home"), children: lang === "en" ? "\u2190 Back to Portfolio Overview" : "\u2190 \u8FD4\u56DE\u4F5C\u54C1\u96C6\u603B\u89C8" }),
+    const copy = SECTION_COPY[k];
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("main", { id: "main-content", className: "page", tabIndex: -1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "page-back-btn", onClick: onHome, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { "aria-hidden": "true", children: "\u2190" }),
+        " ",
+        lang === "en" ? "Back to Portfolio Overview" : "\u8FD4\u56DE\u4F5C\u54C1\u96C6\u603B\u89C8"
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "page-no", children: [
         s.no,
         " / ",
-        s.title
+        t(copy.title, lang)
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { className: "page-title", children: s.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "page-blurb", children: s.blurb }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { className: "page-title", children: t(copy.title, lang) }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "page-blurb", children: t(copy.blurb, lang) }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "page-body", children: [
         k === "publications" && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Publications, { full: true }),
         k === "shop" && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Shop, { full: true }),
@@ -14142,21 +14255,125 @@
       ] })
     ] });
   }
+  function NotFoundWork({ id, onHome }) {
+    const { lang } = useLang();
+    const en = lang === "en";
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("main", { id: "main-content", className: "page", tabIndex: -1, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "page-back-btn", onClick: onHome, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { "aria-hidden": "true", children: "\u2190" }),
+        " ",
+        en ? "Back to Portfolio Overview" : "\u8FD4\u56DE\u4F5C\u54C1\u96C6\u603B\u89C8"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "page-no", children: [
+        "404 / ",
+        en ? "Project not found" : "\u672A\u627E\u5230\u9879\u76EE"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { className: "page-title", children: en ? "Case study not found" : "\u672A\u627E\u5230\u8BE5\u6848\u4F8B" }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "page-blurb", children: en ? `No case study matches "${id}". Return to the overview to browse all projects.` : `\u672A\u627E\u5230\u6807\u8BC6\u4E3A \u201C${id}\u201D \u7684\u6848\u4F8B\uFF0C\u8BF7\u8FD4\u56DE\u9996\u9875\u6D4F\u89C8\u5168\u90E8\u4F5C\u54C1\u3002` })
+    ] });
+  }
   function App() {
-    const [view, setView] = (0, import_react9.useState)("home");
-    const [lang, setLang] = (0, import_react9.useState)("en");
-    const [lens, setLens] = (0, import_react9.useState)("default");
-    const go = (v) => {
-      setView(v);
+    const [route, setRoute] = (0, import_react8.useState)(parseRouteFromHash);
+    const [pendingAnchor, setPendingAnchor] = (0, import_react8.useState)(readInitialAnchor);
+    const [lang, setLangState] = (0, import_react8.useState)(readInitialLang);
+    const [lens, setLens] = (0, import_react8.useState)("default");
+    const isFirstRender = (0, import_react8.useRef)(true);
+    const setLang = (0, import_react8.useCallback)((next) => {
+      setLangState(next);
+      try {
+        window.localStorage.setItem("xc-lang", next);
+      } catch {
+      }
+    }, []);
+    (0, import_react8.useEffect)(() => {
+      const onHash = () => {
+        const next = parseRouteFromHash();
+        setRoute((prev) => sameRoute(prev, next) ? prev : next);
+      };
+      window.addEventListener("hashchange", onHash);
+      return () => window.removeEventListener("hashchange", onHash);
+    }, []);
+    const navigateHome = (0, import_react8.useCallback)((anchor) => {
+      if (window.location.hash) {
+        window.history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+      setRoute((prev) => sameRoute(prev, { kind: "home" }) ? prev : { kind: "home" });
+      if (anchor) {
+        setPendingAnchor(anchor);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }, []);
+    const openWork = (0, import_react8.useCallback)((id) => {
+      if (!id) {
+        navigateHome();
+        return;
+      }
+      window.location.hash = `/work/${encodeURIComponent(id)}`;
+      const next = { kind: "work", id };
+      setRoute((prev) => sameRoute(prev, next) ? prev : next);
+    }, [navigateHome]);
+    const go = (0, import_react8.useCallback)((v) => {
+      if (v === "home") {
+        navigateHome();
+        return;
+      }
+      window.location.hash = `/${v}`;
+      const next = { kind: "section", key: v };
+      setRoute((prev) => sameRoute(prev, next) ? prev : next);
+    }, [navigateHome]);
+    (0, import_react8.useEffect)(() => {
+      if (route.kind === "home" && pendingAnchor) {
+        const target = pendingAnchor;
+        setPendingAnchor(null);
+        const rafId = requestAnimationFrame(() => scrollToAnchor(target));
+        return () => cancelAnimationFrame(rafId);
+      }
+    }, [route, pendingAnchor]);
+    (0, import_react8.useEffect)(() => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        return;
+      }
+      if (pendingAnchor) return;
       window.scrollTo(0, 0);
-    };
-    (0, import_react9.useEffect)(() => {
-      window.scrollTo(0, 0);
-    }, [view]);
+      const rafId = requestAnimationFrame(() => {
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(rafId);
+    }, [route, pendingAnchor]);
+    (0, import_react8.useEffect)(() => {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      if (route.kind === "work") {
+        const item = WORK.find((w) => w.id === route.id);
+        document.title = item ? `${t(item.title, lang)} \u2014 Xiaohan (Alex) Chen` : `${lang === "en" ? "Not Found" : "\u672A\u627E\u5230"} \u2014 Xiaohan (Alex) Chen`;
+      } else if (route.kind === "section") {
+        const copy = SECTION_COPY[route.key];
+        document.title = `${t(copy.title, lang)} \u2014 Xiaohan (Alex) Chen`;
+      } else {
+        document.title = lang === "en" ? "Xiaohan (Alex) Chen \u2014 Data Journalist & Computational Builder" : "\u9648\u6653\u6DB5 (Alex Chen) \u2014 \u6570\u636E\u8BB0\u8005\u4E0E\u8BA1\u7B97\u578B\u5F00\u53D1\u8005";
+      }
+    }, [lang, route]);
+    const isSubView = route.kind !== "home";
+    const activeWork = route.kind === "work" ? WORK.find((w) => w.id === route.id) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(LangContext.Provider, { value: { lang, setLang, lens, setLens }, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "app", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Header, { view, go }),
-      view === "home" ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Home, { go }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Page, { k: view, go }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Footer, { go })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+        "a",
+        {
+          className: "skip-link",
+          href: "#main-content",
+          onClick: (e) => {
+            e.preventDefault();
+            document.getElementById("main-content")?.focus();
+          },
+          children: lang === "en" ? "Skip to content" : "\u8DF3\u81F3\u6B63\u6587"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Header, { isSubView, onHome: navigateHome }),
+      route.kind === "home" && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Home, { go, openWork }),
+      route.kind === "work" && (activeWork ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CasePage, { id: activeWork.id, open: openWork }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(NotFoundWork, { id: route.id, onHome: () => navigateHome() })),
+      route.kind === "section" && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Page, { k: route.key, onHome: () => navigateHome() }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Footer, { onHome: navigateHome })
     ] }) });
   }
 

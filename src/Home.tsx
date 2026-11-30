@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
 import './Home.css';
 import { PUBLICATIONS, View } from './data';
 import { WORK } from './work';
-import CasePage from './CasePage';
 import {
   EXPERIENCE_ONE_LINERS,
   PERSONAL_LINKS,
@@ -28,27 +26,24 @@ const COPY = {
   },
 };
 
-export default function Home({ go }: { go: (v: View) => void }) {
+const LINK_ZH: Record<string, string> = {
+  Email: '邮箱',
+  'Zenodo Preprint': 'Zenodo 预印本',
+  'Dev Blog': '技术博客',
+};
+
+export default function Home({
+  go,
+  openWork,
+}: {
+  go: (v: View) => void;
+  openWork: (id: string) => void;
+}) {
   const { lang } = useLang();
-  const readHash = () => {
-    const m = window.location.hash.match(/^#\/work\/(.+)$/);
-    return m && WORK.some((w) => w.id === m[1]) ? m[1] : null;
-  };
-  const [activeId, setActiveId] = useState<string | null>(readHash);
-  useEffect(() => {
-    const on = () => setActiveId(readHash());
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
-  }, []);
-  const open = (id: string | null) => {
-    window.location.hash = id ? `/work/${id}` : '';
-    window.scrollTo(0, 0);
-  };
-  if (activeId) return <CasePage id={activeId} open={open} />;
   const en = lang === 'en';
 
   return (
-    <main className="hm">
+    <main id="main-content" className="hm" tabIndex={-1}>
       <section className="hm-hero">
         <p className="hm-kicker">{t(COPY.role, lang)}</p>
         <h1 className="hm-name">
@@ -59,16 +54,20 @@ export default function Home({ go }: { go: (v: View) => void }) {
           <div className="hm-hero-side">
             <p className="hm-meta">{t(COPY.meta, lang)}</p>
             <div className="hm-links">
-              {PERSONAL_LINKS.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.url}
-                  target={l.url.startsWith('mailto:') ? undefined : '_blank'}
-                  rel="noreferrer"
-                >
-                  {l.label} ↗
-                </a>
-              ))}
+              {PERSONAL_LINKS.map((l) => {
+                const isMail = l.url.startsWith('mailto:');
+                const label = en ? l.label : LINK_ZH[l.label] ?? l.label;
+                return (
+                  <a
+                    key={l.label}
+                    href={l.url}
+                    target={isMail ? undefined : '_blank'}
+                    rel={isMail ? undefined : 'noopener noreferrer'}
+                  >
+                    {label} <span aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -76,7 +75,7 @@ export default function Home({ go }: { go: (v: View) => void }) {
 
       <section className="hm-sec" id="work">
         <header className="hm-sec-head">
-          <span>01</span>
+          <span aria-hidden="true">01</span>
           <h2>{en ? 'Selected Work' : '精选作品'}</h2>
         </header>
         {(['systems', 'journalism'] as const).map((g) => (
@@ -89,7 +88,7 @@ export default function Home({ go }: { go: (v: View) => void }) {
             <ol className="hm-work">
               {WORK.filter((w) => w.group === g).map((cs) => (
                 <li key={cs.id}>
-                  <button type="button" className="hm-row" onClick={() => open(cs.id)}>
+                  <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
                     <span className="hm-row-no">{cs.no}</span>
                     <span className="hm-row-main">
                       <strong>{t(cs.title, lang)}</strong>
@@ -111,7 +110,7 @@ export default function Home({ go }: { go: (v: View) => void }) {
 
       <section className="hm-sec" id="experience">
         <header className="hm-sec-head">
-          <span>02</span>
+          <span aria-hidden="true">02</span>
           <h2>{en ? 'Experience' : '经历'}</h2>
         </header>
         <div className="hm-table">
@@ -130,23 +129,23 @@ export default function Home({ go }: { go: (v: View) => void }) {
 
       <section className="hm-sec" id="publications">
         <header className="hm-sec-head">
-          <span>03</span>
+          <span aria-hidden="true">03</span>
           <h2>{en ? 'Publications' : '学术发表'}</h2>
           <button type="button" onClick={() => go('publications')}>
-            {en ? 'All →' : '全部 →'}
+            {en ? 'All' : '全部'} <span aria-hidden="true">→</span>
           </button>
         </header>
         <div className="hm-table">
           {PUBLICATIONS.slice(0, 3).map((p) => (
-            <div key={p.id} className="hm-tr">
+            <div key={p.id} className="hm-tr hm-tr--pub">
               <span className="hm-td-period">{p.year}</span>
               <span className="hm-td-main">
                 <strong>{p.title}</strong>
                 <em>{p.venue}</em>
               </span>
               {p.link ? (
-                <a className="hm-td-link" href={p.link} target="_blank" rel="noreferrer">
-                  DOI ↗
+                <a className="hm-td-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                  DOI <span aria-hidden="true">↗</span>
                 </a>
               ) : (
                 <span />
@@ -158,7 +157,7 @@ export default function Home({ go }: { go: (v: View) => void }) {
 
       <section className="hm-sec" id="skills">
         <header className="hm-sec-head">
-          <span>04</span>
+          <span aria-hidden="true">04</span>
           <h2>{en ? 'Skills' : '技能'}</h2>
         </header>
         <div className="hm-skills">
@@ -173,7 +172,7 @@ export default function Home({ go }: { go: (v: View) => void }) {
 
       <section className="hm-sec hm-contact" id="contact">
         <header className="hm-sec-head">
-          <span>05</span>
+          <span aria-hidden="true">05</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
         <a className="hm-mail" href={`mailto:${EMAIL}`}>

@@ -395,7 +395,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: 'Clinical NLP · Provenance HCI · Local-First Safety Baseline',
       zh: '临床 NLP · 句级证据溯源 · 本地优先隐私护栏',
     },
-    status: { en: 'Interactive Lab Below ↓ · Repo Public', zh: '下方内嵌实时工作台 ↓ · 已开源' },
+    status: { en: 'Open-Source Prototype · 23 ADRs', zh: '开源原型 · 23 份架构决策记录' },
     title: {
       en: 'psychtool — Source-Traceable Clinical Background Writing Workspace',
       zh: 'psychtool — 句级溯源与多信息源冲突保留的临床背景写作工作台',
@@ -413,8 +413,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '采用 FastAPI + React + 单库 SQLite 三栏工作台（章节｜草稿｜来源卡），沉淀 23 份架构决策记录（ADR）：仅绑定 Loopback、会话级 Token 与严格 CSP、拒绝云同步目录、哈希链审计日志，以及单事务内“改源即降级待核”连锁。',
     },
     outcome: {
-      en: 'Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored ("This is not a diagnosis. The diagnosis is yours."). Try the live synthetic workbench in Section 02 below.',
-      zh: '草稿中每句事实陈述均绑定同案有效证据，无出处的句子自动标为 Unverified，诊断与建议章节强制仅由临床人员撰写。可直接体验下方 02 区实时交互工作台。',
+      en: 'Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored ("This is not a diagnosis. The diagnosis is yours."), backed by a Playwright E2E security test suite.',
+      zh: '草稿中每句事实陈述均绑定同案有效证据，无出处的句子自动标为 Unverified，诊断与建议章节强制仅由临床人员撰写，并配套 Playwright 端到端安全测试套件。',
     },
     bullets: [
       {
