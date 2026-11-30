@@ -11,9 +11,9 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
   const next = WORK[(idx + 1) % WORK.length];
 
   return (
-    <main className="cp">
+    <main id="main-content" className="cp" tabIndex={-1}>
       <button type="button" className="cp-back" onClick={() => open(null)}>
-        ← {en ? 'All work' : '全部作品'}
+        <span aria-hidden="true">←</span> {en ? 'All work' : '全部作品'}
       </button>
       <p className="cp-kicker">
         {w.no} · {t(w.tag, lang)}
@@ -26,8 +26,8 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
           <dt>{en ? 'Status' : '状态'}</dt>
           <dd>{t(w.status, lang)}</dd>
         </div>
-        {w.metrics.map((m) => (
-          <div key={m.value}>
+        {w.metrics.map((m, i) => (
+          <div key={`${w.id}-${m.label.en}-${i}`}>
             <dt>{t(m.label, lang)}</dt>
             <dd>{m.value}</dd>
           </div>
@@ -67,11 +67,19 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
           <section>
             <h2>{en ? 'Links' : '链接'}</h2>
             <p className="cp-links">
-              {w.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
-                  {t(l.label, lang)} ↗
-                </a>
-              ))}
+              {w.links.map((l) => {
+                const isMail = l.url.startsWith('mailto:');
+                return (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target={isMail ? undefined : '_blank'}
+                    rel={isMail ? undefined : 'noopener noreferrer'}
+                  >
+                    {t(l.label, lang)} <span aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
             </p>
           </section>
         )}
@@ -79,7 +87,9 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
 
       <button type="button" className="cp-next" onClick={() => open(next.id)}>
         <span>{en ? 'Next project' : '下一个项目'}</span>
-        <strong>{t(next.title, lang)} →</strong>
+        <strong>
+          {t(next.title, lang)} <span aria-hidden="true">→</span>
+        </strong>
       </button>
     </main>
   );
