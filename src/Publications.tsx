@@ -1,15 +1,12 @@
 import './Publications.css';
-import SectionHead from './SectionHead';
-import { PUBLICATIONS, View } from './data';
+import { PUBLICATIONS } from './data';
 import { useLang } from './i18n';
 
-export default function Publications({ full, go }: { full?: boolean; go?: (v: View) => void }) {
+export default function Publications() {
   const { lang } = useLang();
   const en = lang === 'en';
-  const list = full ? PUBLICATIONS : PUBLICATIONS.slice(0, 4);
   return (
     <section className="pub" id="publications">
-      {!full && <SectionHead k="publications" go={go} no="03" />}
       <div className="pub-bar">
         <span>
           ORCID iD:{' '}
@@ -24,7 +21,7 @@ export default function Publications({ full, go }: { full?: boolean; go?: (v: Vi
         </span>
       </div>
       <div className="pub-list">
-        {list.map((p) => (
+        {PUBLICATIONS.map((p) => (
           <article key={p.id} className="pub-item">
             <div className="pub-meta">
               <span className="pub-venue">{p.venue}</span>

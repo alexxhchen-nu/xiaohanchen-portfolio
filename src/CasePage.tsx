@@ -1,4 +1,5 @@
 import './CasePage.css';
+import CaseDiagram from './CaseDiagram';
 import { t, useLang } from './i18n';
 import { WORK } from './work';
 
@@ -39,6 +40,8 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
           </div>
         )}
       </dl>
+
+      <CaseDiagram id={w.id} />
 
       <div className="cp-body">
         <section>
