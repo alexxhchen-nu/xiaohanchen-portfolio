@@ -1,5 +1,6 @@
 {
   "order": 50,
+  "kind": "research",
   "org": {
     "en": "Knight Lab · Northwestern University",
     "zh": "西北大学骑士实验室（Knight Lab）"

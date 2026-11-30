@@ -1,5 +1,6 @@
 {
   "order": 10,
+  "kind": "research",
   "org": {
     "en": "COMAP Lab (Dr. Yingdan Lu) · Northwestern University",
     "zh": "西北大学 COMAP 实验室（Dr. Yingdan Lu）"

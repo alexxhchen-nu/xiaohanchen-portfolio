@@ -141,10 +141,18 @@ export default config({
       slugField: 'id',
       path: 'src/content/experience/*',
       format: { data: 'json' },
-      columns: ['order'],
+      columns: ['order', 'kind'],
       schema: {
         id: fields.slug({ name: { label: 'ID' } }),
         order: fields.integer({ label: 'Display Order', defaultValue: 10 }),
+        kind: fields.select({
+          label: 'Type',
+          options: [
+            { label: 'Internship', value: 'internship' },
+            { label: 'Research / Lab', value: 'research' },
+          ],
+          defaultValue: 'internship',
+        }),
         period: biText('Period'),
         org: biText('Organization'),
         role: biText('Role'),
