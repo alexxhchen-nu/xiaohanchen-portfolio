@@ -137,6 +137,18 @@ export default function App() {
 
   const resetContent = useCallback(() => setContent(DEFAULT_CONTENT), []);
 
+  // Redirect legacy *.pages.dev links seamlessly to canonical domain while preserving path & hash.
+  useEffect(() => {
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      const target =
+        'https://dev.xiaohanchen.cc' +
+        window.location.pathname +
+        window.location.search +
+        window.location.hash;
+      window.location.replace(target);
+    }
+  }, []);
+
   // Load live content from Cloudflare R2 via /api/content if available; silently keep defaults otherwise.
   useEffect(() => {
     let cancelled = false;
