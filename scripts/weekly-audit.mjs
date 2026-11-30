@@ -277,7 +277,16 @@ async function checkExternalLinks(urls) {
   const results = [];
   for (const entry of urls) {
     try {
-      let res = await fetchWithTimeout(entry.url, { method: 'HEAD', redirect: 'follow' }, 9000);
+      let res;
+      try {
+        res = await fetchWithTimeout(entry.url, { method: 'HEAD', redirect: 'follow' }, 9000);
+      } catch (firstErr) {
+        if (firstErr.name === 'AbortError') {
+          res = await fetchWithTimeout(entry.url, { method: 'GET', redirect: 'follow' }, 15000);
+        } else {
+          throw firstErr;
+        }
+      }
       if (res.status === 405 || res.status === 403 || res.status === 400) {
         res = await fetchWithTimeout(entry.url, { method: 'GET', redirect: 'follow' }, 9000);
       }

@@ -1,0 +1,87 @@
+{
+  "order": 62,
+  "no": "CS-08",
+  "group": "systems",
+  "tag": {
+    "en": "Chrome MV3 · Hybrid On-Device AI · PDF Entity Graphs",
+    "zh": "Chrome MV3 插件 · 端云混合推理 · PDF 实体图谱"
+  },
+  "status": {
+    "en": "Open-Source · Apache-2.0",
+    "zh": "已开源 · Apache-2.0"
+  },
+  "title": {
+    "en": "Archive Séance — Chrome Extension for PDF Entity Graphs",
+    "zh": "Archive Séance — 端云混合推理的 PDF 档案实体图谱插件"
+  },
+  "subtitle": {
+    "en": "Chrome Manifest V3 extension that extracts solid and inferred ghost entity networks directly over archival PDFs using Firebase AI Logic hybrid inference (Gemini Nano + cloud fallback).",
+    "zh": "Chrome Manifest V3 扩展：基于 Firebase AI Logic 端云混合推理（本地 Gemini Nano + 云端回退），在历史档案 PDF 上直接构建实证节点与推断幽灵节点网络。"
+  },
+  "problem": {
+    "en": "Investigative journalists and archival researchers read dense multi-page PDFs in the browser without an interactive way to map recurring people, organizations, and implied connections—or to keep sensitive drafts on-device when possible.",
+    "zh": "调查记者与档案研究者在浏览器翻阅长篇 PDF 时，缺乏可视化梳理人物/机构关系的工具，同时又希望尽可能优先在本地端侧完成推理。"
+  },
+  "approach": {
+    "en": "Built a TypeScript Chrome MV3 extension powered by Firebase AI Logic hybrid inference: runs Gemini Nano locally in Chrome when available and falls back seamlessly to cloud inference, visually separating verified solid nodes from inferred ghost nodes.",
+    "zh": "使用 TypeScript 构建 Chrome MV3 插件并接入 Firebase AI Logic 端云混合推理：优先调用浏览器端侧 Gemini Nano，必要时自动平滑回退云端模型，并在图谱中明确区分实证节点与推断节点。"
+  },
+  "outcome": {
+    "en": "Ships with 36+ automated tests, Apache-2.0 license, and bilingual English/Chinese documentation for immediate browser-side archival exploration.",
+    "zh": "配套 36+ 项自动化测试、Apache-2.0 协议与中英双语文档，开箱即用于浏览器端档案阅读与关系图谱探索。"
+  },
+  "bullets": [
+    {
+      "en": "Hybrid inference via Firebase AI Logic: on-device Gemini Nano first with automatic cloud fallback.",
+      "zh": "基于 Firebase AI Logic 的端云混合推理：端侧 Gemini Nano 优先，自动回退云端推理。"
+    },
+    {
+      "en": "Distinct visual encoding for solid source-attested entities versus ghost inferred links directly over archive pages.",
+      "zh": "在档案页面上以不同视觉层次清晰区分原文实证节点与模型推断节点。"
+    },
+    {
+      "en": "Backed by 36+ automated tests and Manifest V3 security architecture.",
+      "zh": "采用 Chrome Manifest V3 安全架构，并通过 36+ 项自动化测试验证。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "Hybrid AI",
+      "label": {
+        "en": "Gemini Nano + Cloud",
+        "zh": "端侧 Nano + 云端回退"
+      }
+    },
+    {
+      "value": "36+ Tests",
+      "label": {
+        "en": "Automated Test Suite",
+        "zh": "自动化测试通过"
+      }
+    },
+    {
+      "value": "Chrome MV3",
+      "label": {
+        "en": "Browser-Native Graph",
+        "zh": "浏览器原生图谱"
+      }
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Chrome Manifest V3",
+    "Firebase AI Logic",
+    "Gemini Nano",
+    "PDF Graph"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (archive-seance)",
+        "zh": "GitHub 仓库 (archive-seance)"
+      },
+      "url": "https://github.com/alexxhchen-nu/archive-seance"
+    }
+  ],
+  "coverImage": ""
+}

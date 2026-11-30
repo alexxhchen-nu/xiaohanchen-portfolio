@@ -1,0 +1,86 @@
+{
+  "order": 65,
+  "no": "CS-11",
+  "group": "systems",
+  "tag": {
+    "en": "Digital Humanities · Obsidian Vault · Simplified & Traditional Chinese",
+    "zh": "数字人文 · Obsidian 考古库 · 简繁双平行模板"
+  },
+  "status": {
+    "en": "Open-Source · MIT + CI",
+    "zh": "已开源 · MIT + CI 校验"
+  },
+  "title": {
+    "en": "Inkstone Workspace — Turnkey Obsidian Archaeological Notes Vault",
+    "zh": "Inkstone Workspace — 开箱即用的简繁双语 Obsidian 考古笔记起始库"
+  },
+  "subtitle": {
+    "en": "Standalone Obsidian starter vault shipping parallel Simplified (zh-Hans) and Traditional (zh-Hant) Chinese vaults for report import, tomb extraction, and site/artifact knowledge graphs.",
+    "zh": "独立开源的 Obsidian 考古笔记起始库，平行提供简体（zh-Hans）与繁体（zh-Hant）双库，串联“导入报告 → 转 Markdown → 抽取墓葬 → 补遗址与器物笔记”全流程。"
+  },
+  "problem": {
+    "en": "Archaeology students and researchers adopting Obsidian spend weeks inventing incompatible frontmatter schemas and bilingual folder hierarchies before taking their first excavation note.",
+    "zh": "考古与历史研究者在使用 Obsidian 管理田野报告时，往往在模板字段、简繁术语统一和目录结构上耗费大量前期搭建成本。"
+  },
+  "approach": {
+    "en": "Packaged a clean, CI-verified Obsidian starter vault with parallel vault/zh-Hans and vault/zh-Hant trees, standardized tomb/site/artifact note templates, and seamless handoff from Untangle extraction outputs.",
+    "zh": "构建经过 GitHub Actions CI 校验的 Obsidian 起始库，内置 vault/zh-Hans 与 vault/zh-Hant 平行双库、标准化墓葬/遗址/器物笔记模板，并可与 Untangle 抽取结果无缝衔接。"
+  },
+  "outcome": {
+    "en": "Gives humanities researchers an immediately usable, MIT-licensed knowledge workspace with automated starter-vault CI validation.",
+    "zh": "为数字人文与考古研究者提供开箱即用、MIT 开源且带自动化 CI 校验的知识管理工作区。"
+  },
+  "bullets": [
+    {
+      "en": "Parallel Simplified (vault/zh-Hans) and Traditional (vault/zh-Hant) Chinese vaults maintained in sync.",
+      "zh": "同步维护简体（vault/zh-Hans）与繁体（vault/zh-Hant）两套平行考古知识库。"
+    },
+    {
+      "en": "Structured end-to-end note workflow: report import → Markdown conversion → tomb extraction → site & artifact linking.",
+      "zh": "覆盖“导入报告 → 转 Markdown → 抽取墓葬 → 遗址与器物关联”的完整笔记流。"
+    },
+    {
+      "en": "Automated starter-vault CI workflow verifying template integrity on every commit.",
+      "zh": "配套 starter-vault CI 流水线，每次提交自动验证模板结构完整性。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "2 Vaults",
+      "label": {
+        "en": "zh-Hans & zh-Hant",
+        "zh": "简繁平行双库"
+      }
+    },
+    {
+      "value": "4 Stages",
+      "label": {
+        "en": "Report to Artifact Graph",
+        "zh": "四阶段考古笔记流"
+      }
+    },
+    {
+      "value": "MIT + CI",
+      "label": {
+        "en": "Verified Starter Repo",
+        "zh": "开源且持续校验"
+      }
+    }
+  ],
+  "stack": [
+    "Obsidian",
+    "Markdown Schemas",
+    "Python",
+    "GitHub Actions CI"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (inkstone-workspace)",
+        "zh": "GitHub 仓库 (inkstone-workspace)"
+      },
+      "url": "https://github.com/alexxhchen-nu/inkstone-workspace"
+    }
+  ],
+  "coverImage": ""
+}

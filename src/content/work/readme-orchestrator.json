@@ -1,0 +1,86 @@
+{
+  "order": 66,
+  "no": "CS-12",
+  "group": "systems",
+  "tag": {
+    "en": "Developer Tooling · Agent Skills · 100-Point README Rubric",
+    "zh": "开发者工具 · Agent Skills · 百点 README 审计系统"
+  },
+  "status": {
+    "en": "Open-Source · Bilingual",
+    "zh": "已开源 · 中英双语"
+  },
+  "title": {
+    "en": "README Orchestrator — Intelligent Design Router & 100-Point Auditor",
+    "zh": "README Orchestrator — 智能 README 视觉路由、蓝图库与百点审计总控台"
+  },
+  "subtitle": {
+    "en": "Routes open-source repositories to project-native visual blueprints and audits finished READMEs across a 100-point six-dimension rubric for Agent Skills runtimes.",
+    "zh": "面向 Agent Skills 运行时的智能 README 视觉路由、组件蓝图库与 100 分六维审计总控台，帮助开源项目快速建立清晰可读的门面文档。"
+  },
+  "problem": {
+    "en": "Technical repositories often suffer from either barren text walls or generic badge clutter, and coding agents lack a structured rubric to route visual themes and verify legibility.",
+    "zh": "大量技术仓库要么是毫无层次的纯文字墙，要么堆满千篇一律的徽章；编程智能体也缺乏结构化的视觉路由与可读性量化评估标准。"
+  },
+  "approach": {
+    "en": "Built a Python-backed router and component blueprint library paired with a 100-point six-dimension rubric auditor that evaluates value clarity, proof placement, SVG craftsmanship, and copyable onboarding.",
+    "zh": "构建基于 Python 的视觉主题路由器、可复用组件蓝图库与 100 分六维审计器，从价值传达、首屏实证、SVG 规范与上手路径等维度给出可量化反馈。"
+  },
+  "outcome": {
+    "en": "Ships as a reusable Agent Skill with bilingual English/Chinese documentation and attribution registry, actively used across multiple open-source repositories.",
+    "zh": "以可复用 Agent Skill 形态开源，附带中英双语文档与致谢清单，并已应用于多个公开仓库的 README 升级实践。"
+  },
+  "bullets": [
+    {
+      "en": "Theme router matching repository categories (CLI, AI systems, research, design tools) to project-native visual grammars.",
+      "zh": "根据仓库类型（CLI、AI 系统、科研工具、设计资源）自动匹配原生视觉语法。"
+    },
+    {
+      "en": "Reusable SVG & Markdown component blueprint library designed for GitHub CSP constraints.",
+      "zh": "面向 GitHub 安全策略打造的可复用 SVG 与 Markdown 组件蓝图库。"
+    },
+    {
+      "en": "100-point six-dimension rubric auditor catching structural gaps before publishing.",
+      "zh": "内置 100 分六维审计器，发布前自动发现信息架构与视觉可读性短板。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "100-Pt",
+      "label": {
+        "en": "6-Dimension Rubric",
+        "zh": "六维量化审计评分"
+      }
+    },
+    {
+      "value": "Bilingual",
+      "label": {
+        "en": "EN + ZH Skill Docs",
+        "zh": "中英双语文档体系"
+      }
+    },
+    {
+      "value": "Agent Skill",
+      "label": {
+        "en": "Plug-and-Play Runtime",
+        "zh": "即插即用智能体技能"
+      }
+    }
+  ],
+  "stack": [
+    "Python",
+    "Agent Skills",
+    "SVG Design Systems",
+    "Markdown Auditing"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (readme-orchestrator)",
+        "zh": "GitHub 仓库 (readme-orchestrator)"
+      },
+      "url": "https://github.com/alexxhchen-nu/readme-orchestrator"
+    }
+  ],
+  "coverImage": ""
+}

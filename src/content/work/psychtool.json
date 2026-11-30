@@ -7,16 +7,16 @@
     "zh": "临床 NLP · 句级证据溯源 · 本地优先隐私护栏"
   },
   "status": {
-    "en": "Open-Source Prototype · 23 ADRs",
-    "zh": "开源原型 · 23 份架构决策记录"
+    "en": "Active Research Prototype · Trilingual Docs",
+    "zh": "活跃研究原型 · 简繁英三语文档"
   },
   "title": {
     "en": "psychtool — Source-Traceable Clinical Background Writing Workspace",
     "zh": "psychtool — 句级溯源与多信息源冲突保留的临床背景写作工作台"
   },
   "subtitle": {
-    "en": "Grounded in a 9-study empirical synthesis (341-study meta-analysis): enforces SQLite cross-case foreign-key isolation, atomic edit invalidation cascades, and zero diagnostic fabrication.",
-    "zh": "基于 9 项实证研究精读（含 341 项研究元分析）设计：以 SQLite 复合外键阻断串案、原子级更正失效连锁与本地安全自检，杜绝 AI 抹平家属/教师分歧或编造诊断。"
+    "en": "Built for non-technical clinical trainees (synthetic materials only): preserves who said what, when, and with what certainty via SQLite cross-case FK isolation and atomic stale-claim cascades.",
+    "zh": "面向非技术背景临床培训生（仅限合成材料验证）：以 SQLite 复合外键阻断串案与原子级失效连锁，在起草时严格保留“谁在何时、以何种确定性说了什么”。"
   },
   "problem": {
     "en": "Youth, caregiver, and teacher informants correlate only weakly-to-moderately in clinical assessments. Standard LLM summarizers flatten these discrepancies, bleed sibling history into the client, or rewrite \"not mentioned\" into \"negative.\"",
@@ -27,8 +27,8 @@
     "zh": "采用 FastAPI + React + 单库 SQLite 三栏工作台（章节｜草稿｜来源卡），沉淀 23 份架构决策记录（ADR）：仅绑定 Loopback、会话级 Token 与严格 CSP、拒绝云同步目录、哈希链审计日志，以及单事务内“改源即降级待核”连锁。"
   },
   "outcome": {
-    "en": "Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored (\"This is not a diagnosis. The diagnosis is yours.\"), backed by a Playwright E2E security test suite.",
-    "zh": "草稿中每句事实陈述均绑定同案有效证据，无出处的句子自动标为 Unverified，诊断与建议章节强制仅由临床人员撰写，并配套 Playwright 端到端安全测试套件。"
+    "en": "Every factual draft sentence links to active same-case evidence before prose is finalized; diagnostic and treatment sections remain strictly human-authored, verified by a Playwright E2E security suite and trilingual documentation.",
+    "zh": "草稿中每句事实陈述均绑定同案有效证据，无出处的句子自动标为 Unverified；诊断、量表解释与治疗决策强制由人工完成，配套 Playwright 安全端到端测试与简繁英三语文档。"
   },
   "bullets": [
     {
@@ -40,8 +40,8 @@
       "zh": "原子级更正连锁（ADR 0018）：上游证据分类变更时，同一事务内自动将下游陈述与已批段落退回 Needs review。"
     },
     {
-      "en": "Local security baseline (ADR 0011): loopback-only server, cloud-folder block, X-Psychtool-Token auth, and Playwright E2E security suite.",
-      "zh": "本地安全基线（ADR 0011）：仅本地回环监听、拦截云盘同步目录、全接口令牌校验及 Playwright 安全端到端测试。"
+      "en": "Local security baseline (ADR 0011) + trilingual documentation (EN / 简体中文 / 繁體中文) scoped strictly to synthetic youth-background validation.",
+      "zh": "本地安全基线（ADR 0011）配合简繁英三语文档，明确限定仅使用合成青少年背景材料验证，不做临床诊断。"
     }
   ],
   "metrics": [

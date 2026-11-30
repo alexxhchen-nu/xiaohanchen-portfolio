@@ -1,0 +1,86 @@
+{
+  "order": 140,
+  "no": "DJ-05",
+  "group": "journalism",
+  "tag": {
+    "en": "Technical Distillation · LLM Engineering · Reliability Frameworks",
+    "zh": "技术知识提炼 · 大模型工程 · 可靠性方法论"
+  },
+  "status": {
+    "en": "Open-Source · MIT",
+    "zh": "已开源 · MIT"
+  },
+  "title": {
+    "en": "Karpathy Engineering Thinking Toolkit — Distilled ML & Agent Patterns",
+    "zh": "Andrej Karpathy 工程思维与编码框架 — 实战化大模型工程手册"
+  },
+  "subtitle": {
+    "en": "Practical, non-roleplay reference distilling Andrej Karpathy's neural-network training recipes, march-of-nines reliability framing, minimal-implementation philosophy, and LLM/agent coding patterns.",
+    "zh": "纯实用向、非角色扮演的工程参考工具箱：系统整理 Andrej Karpathy 的神经网络训练配方、“九的进军”可靠性框架、极简实现哲学与 LLM/Agent 编码范式。"
+  },
+  "problem": {
+    "en": "Valuable ML engineering heuristics from lectures, essays, and code walkthroughs are scattered across hours of video and posts—while many online summaries turn them into gimmicky persona prompts.",
+    "zh": "大量高价值的机器学习工程经验散落在长达数十小时的讲座、博客与代码演示中，而网上常见整理往往流于华而不实的角色扮演提示词。"
+  },
+  "approach": {
+    "en": "Extracted and verified core engineering recipes—training debugging checklists, march-of-nines reliability targets, minimal-baseline-first discipline, and practical agent loops—into a structured bilingual MIT toolkit.",
+    "zh": "以纯工程视角核查并提炼核心方法：训练调试清单、可靠性量级拆解、最小基线优先原则及实用 Agent 协作回路，整理为结构化中英双语 MIT 工具集。"
+  },
+  "outcome": {
+    "en": "Serves as a concise, verified engineering reference that developers and coding agents can consult directly during model training and system design.",
+    "zh": "成为开发者与编程智能体在模型训练及系统设计时可直接查阅的精炼工程参考库。"
+  },
+  "bullets": [
+    {
+      "en": "Purely practical engineering distillation—explicitly avoids persona roleplay in favor of verifiable checklists.",
+      "zh": "坚持纯实用工程导向，拒绝角色扮演，只沉淀可落地的核查清单与模式。"
+    },
+    {
+      "en": "Covers training recipes, march-of-nines reliability framing, minimal-implementation discipline, and LLM/agent workflows.",
+      "zh": "完整覆盖训练配方、可靠性进军框架、极简实现哲学与 LLM/Agent 实用模式。"
+    },
+    {
+      "en": "Bilingual English/Chinese reference packaged under MIT license.",
+      "zh": "中英双语编写，MIT 协议开源维护。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "4 Pillars",
+      "label": {
+        "en": "Training · Reliability · Agents",
+        "zh": "四大工程核心模块"
+      }
+    },
+    {
+      "value": "0 Roleplay",
+      "label": {
+        "en": "Pure Practical Checklists",
+        "zh": "纯实用工程清单"
+      }
+    },
+    {
+      "value": "MIT",
+      "label": {
+        "en": "Bilingual Open Toolkit",
+        "zh": "中英双语开源工具箱"
+      }
+    }
+  ],
+  "stack": [
+    "LLM Engineering",
+    "Training Recipes",
+    "Reliability Frameworks",
+    "Bilingual Docs"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (andrej-karpathy-perspective)",
+        "zh": "GitHub 仓库 (andrej-karpathy-perspective)"
+      },
+      "url": "https://github.com/alexxhchen-nu/andrej-karpathy-perspective"
+    }
+  ],
+  "coverImage": ""
+}

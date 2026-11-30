@@ -3,53 +3,53 @@
   "no": "CS-03",
   "group": "systems",
   "tag": {
-    "en": "Digital Humanities · CLI + MCP + Obsidian + 3D/GIS",
-    "zh": "数字人文全栈 · CLI + MCP + Obsidian + 三维与 GIS"
+    "en": "Digital Humanities · Full-Stack Workbench · 3D & GIS",
+    "zh": "数字人文全栈 · 考古报告核验 · 三维与 GIS"
   },
   "status": {
-    "en": "Shipped · Multi-Surface Toolkit",
-    "zh": "已开源 · 多端工具链"
+    "en": "Active Successor · Open-Source",
+    "zh": "新一代主线已开源"
   },
   "title": {
-    "en": "Untangle & Archaeo-Tomb-Parser — Excavation Reports to Verified 3D & GIS",
-    "zh": "Untangle & Archaeo-Tomb-Parser — 考古发掘报告结构化核验与三维重建"
+    "en": "Untangle — Excavation Reports to Source-Verified 3D & GIS",
+    "zh": "Untangle — 考古发掘报告结构化核验与三维重建工作台"
   },
   "subtitle": {
-    "en": "Transforms noisy Chinese excavation PDFs via MinerU into source-checked JSON/CSV tables, GIS site maps, and rotatable 3D tomb morphology models.",
-    "zh": "通过 MinerU 将中文田野考古报告（含低清扫描件）转化为逐段对照核验的 JSON/CSV 墓葬表、GIS 遗址图与可旋转 3D 模型。"
+    "en": "Next-generation full-stack evolution of archaeo-tomb-parser: transforms Chinese excavation PDFs via MinerU into side-by-side verified tomb tables, GIS site maps, and rotatable 3D models.",
+    "zh": "archaeo-tomb-parser 的新一代全栈升级版：通过 MinerU 将中文田野考古报告（含低清扫描件）转化为逐段对照核验的墓葬表、GIS 遗址图与可旋转 3D 模型。"
   },
   "problem": {
     "en": "Archaeological dimensions and grave-goods inventories are locked inside dense Chinese monographs and degraded PDF scans; generic LLM extraction silently blurs recorded measurements with geometric guesses.",
     "zh": "大量中国考古墓葬尺寸与随葬品数据深埋在排版复杂的发掘报告和低质量扫描 PDF 中；通用大模型抽取极易混淆“原文实测值”与“模型推断值”。"
   },
   "approach": {
-    "en": "Unified Next.js 16 + FastAPI workbench (Untangle) paired with modular CLI, Model Context Protocol (MCP) server, and Obsidian plugin surfaces (archaeo-tomb-parser), strictly tagging each field as Explicit, Inferred, or Unextracted.",
-    "zh": "构建 Next.js 16 + FastAPI 全栈工作台（Untangle），并同步封装 Python CLI、MCP Server 与 Obsidian 插件三端入口，对每个字段严格区分“原文有 / 推断待核 / 未抽取”。"
+    "en": "Evolved the earlier archaeo-tomb-parser (CLI, MCP server, Obsidian plugin) into Untangle—a unified Python + web workbench linking every extracted tomb field directly to source paragraphs with strict Explicit / Inferred / Unextracted provenance tags.",
+    "zh": "在早期 archaeo-tomb-parser（CLI、MCP Server、Obsidian 插件）基础上重构升级为 Untangle 一体化工作台，将每条墓葬字段与原文段落双向锚定，严格区分“原文有 / 推断待核 / 未抽取”。"
   },
   "outcome": {
-    "en": "Enables humanities scholars without coding backgrounds to parse reports side-by-side against source paragraphs and export GLB 3D tomb models and multi-site GIS maps in one workflow.",
-    "zh": "让无编程背景的考古与人文学者也能边对照原文边核验数据，一键生成可导出 GLB 的三维墓葬模型与多遗址 GIS 地图。"
+    "en": "Enables humanities scholars without coding backgrounds to verify extracted tomb records against original text and export GLB 3D morphology models and multi-site GIS maps in one copyright-clean open-source workflow.",
+    "zh": "让无编程背景的考古与人文学者也能边对照原文边核验数据，在严格版权合规的开源流程中一键生成三维 GLB 墓葬模型与多遗址 GIS 地图。"
   },
   "bullets": [
     {
-      "en": "Side-by-side DynamicParser linking every extracted tomb dimension (length, width, depth, orientation) to source text.",
-      "zh": "原文与结构化墓葬表逐段双向联动，墓口长宽深、墓向与随葬器物一目了然。"
+      "en": "Successor to archaeo-tomb-parser: consolidates MinerU OCR layout recovery, side-by-side source verification, GIS mapping, and 3D tomb modelling into one cohesive workspace.",
+      "zh": "全面承接并升级 archaeo-tomb-parser：整合 MinerU OCR 版面恢复、原文逐段核验、GIS 遗址成图与三维墓葬建模。"
     },
     {
-      "en": "Ships across 4 surfaces: Web Studio (/Library, /DynamicParser, /GIS, /Modelling), CLI, MCP Server, and Obsidian Plugin.",
-      "zh": "提供四端形态：Web 四合一工作台、命令行 CLI、AI 智能体 MCP Server 与 Obsidian 插件。"
+      "en": "Pairs cleanly with Inkstone Workspace (parallel Simplified/Traditional Chinese Obsidian starter vault) and legacy CLI / MCP surfaces.",
+      "zh": "与独立配套库 Inkstone Workspace（简繁双语 Obsidian 考古起始库）及原有 CLI / MCP 接口无缝衔接。"
     },
     {
-      "en": "Zero copyright leakage: open-source repos ship clean schema code and synthetic demos with copyrighted scans stripped.",
+      "en": "Strict copyright hygiene: public repository strips third-party copyrighted book scans and ships pure extraction schemas plus synthetic demos.",
       "zh": "严格版权合规：公开仓库剥离受版权保护的田野扫描图与原书全文，仅交付纯净解析架构与合成示例。"
     }
   ],
   "metrics": [
     {
-      "value": "4 Surfaces",
+      "value": "4 Modules",
       "label": {
-        "en": "Web · CLI · MCP · Obsidian",
-        "zh": "四端无缝调用"
+        "en": "Parse · Verify · GIS · 3D",
+        "zh": "解析、核验、GIS 与三维"
       }
     },
     {
@@ -68,25 +68,25 @@
     }
   ],
   "stack": [
-    "Next.js 16",
-    "FastAPI",
     "Python 3.12",
+    "FastAPI",
     "MinerU OCR",
     "Three.js / GLB",
+    "GIS",
     "MCP"
   ],
   "links": [
     {
       "label": {
-        "en": "Untangle Repo",
-        "zh": "Untangle 主仓库"
+        "en": "Untangle (Current)",
+        "zh": "Untangle（最新主仓库）"
       },
       "url": "https://github.com/alexxhchen-nu/untangle"
     },
     {
       "label": {
-        "en": "Archaeo-Tomb-Parser",
-        "zh": "Archaeo-Tomb-Parser 仓库"
+        "en": "Archaeo-Tomb-Parser (v1)",
+        "zh": "Archaeo-Tomb-Parser（初代）"
       },
       "url": "https://github.com/alexxhchen-nu/archaeo-tomb-parser"
     }

@@ -1,0 +1,86 @@
+{
+  "order": 130,
+  "no": "DJ-04",
+  "group": "journalism",
+  "tag": {
+    "en": "Corpus Synthesis · AI Ecosystem Research · Callable Playbooks",
+    "zh": "语料精炼 · 中文 AI 生态研究 · 可调用智能体手册"
+  },
+  "status": {
+    "en": "Open-Source · 1,145 Posts",
+    "zh": "已开源 · 1,145 条实战帖"
+  },
+  "title": {
+    "en": "AI Creators on X — 1,145 Technical Posts Distilled into Agent Playbooks",
+    "zh": "AI Creators on X — 20 位中文 AI 创作者 1,145 条实战帖提炼手册"
+  },
+  "subtitle": {
+    "en": "Systematic corpus distillation of 1,145 high-signal technical posts from 20 leading Chinese AI practitioners on X into 6 callable RIA++ agent playbooks.",
+    "zh": "对 X 平台 20 位中文头部 AI 创作者的 1,145 条高密度技术实战帖进行结构化语料提炼，沉淀为 6 套可直接调用的 RIA++ 智能体能力手册。"
+  },
+  "problem": {
+    "en": "High-signal engineering workflows shared by Chinese AI builders on X are scattered across ephemeral threads, making it hard to synthesize recurring patterns or invoke them programmatically.",
+    "zh": "中文 AI 开发者在 X 上分享的一线工程实践分散在大量零碎帖文中，既难以系统归纳共性方法，也无法直接被编程智能体检索调用。"
+  },
+  "approach": {
+    "en": "Collected and audited 1,145 technical posts across 20 creators, clustering empirical workflows into structured TypeScript-backed playbooks with traceable source provenance.",
+    "zh": "系统采集并筛选 20 位创作者的 1,145 条技术帖，按工程场景聚类去噪，封装为带出处溯源与结构化触发条件的 TypeScript 可调用能力卡。"
+  },
+  "outcome": {
+    "en": "Transforms social-media practitioner knowledge into an open, inspectable corpus and 6 reusable playbooks ready for agent workflows.",
+    "zh": "将社交媒体一线实战经验转化为公开可核查的知识语料与 6 套可复用智能体工作流手册。"
+  },
+  "bullets": [
+    {
+      "en": "Empirical corpus spanning 20 Chinese AI creators and 1,145 technical posts.",
+      "zh": "覆盖 20 位中文 AI 创作者、累计 1,145 条高信号技术帖的实证语料库。"
+    },
+    {
+      "en": "Distilled into 6 structured, callable RIA++ agent playbooks rather than raw link dumps.",
+      "zh": "提炼为 6 套结构化、可直接调用的 RIA++ 智能体手册，而非简单书签堆砌。"
+    },
+    {
+      "en": "Open-science style visual documentation with clear provenance and taxonomy.",
+      "zh": "采用开放科学风格的视觉文档体系，分类与出处清晰可追溯。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "1,145",
+      "label": {
+        "en": "Technical Posts Audited",
+        "zh": "精读提炼技术帖"
+      }
+    },
+    {
+      "value": "20",
+      "label": {
+        "en": "Chinese AI Creators",
+        "zh": "中文头部 AI 创作者"
+      }
+    },
+    {
+      "value": "6 Playbooks",
+      "label": {
+        "en": "Callable Agent Cards",
+        "zh": "可调用能力手册"
+      }
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Corpus Distillation",
+    "Agent Playbooks",
+    "Open Science Docs"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (ai-creators-on-x)",
+        "zh": "GitHub 仓库 (ai-creators-on-x)"
+      },
+      "url": "https://github.com/alexxhchen-nu/ai-creators-on-x"
+    }
+  ],
+  "coverImage": ""
+}

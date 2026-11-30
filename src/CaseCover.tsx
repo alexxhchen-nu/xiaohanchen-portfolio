@@ -175,6 +175,167 @@ export default function CaseCover({
           </svg>
         );
 
+      /* CS-07 AgoraIQ: 双世界反事实镜像节点 */
+      case 'agoraiq':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <line x1="480" y1="24" x2="480" y2="196" stroke={INK} strokeOpacity="0.2" strokeWidth="1.5" strokeDasharray="5 5" />
+            <circle cx="290" cy="110" r="62" fill="rgba(31,79,224,0.09)" stroke={BLUE} strokeOpacity="0.45" strokeWidth="1.6" />
+            <circle cx="670" cy="110" r="62" fill="rgba(225,29,72,0.08)" stroke={RED} strokeOpacity="0.45" strokeWidth="1.6" />
+            <line x1="290" y1="110" x2="670" y2="110" stroke={INK} strokeOpacity="0.28" strokeWidth="1.6" />
+            <circle cx="290" cy="110" r="16" fill={BLUE} />
+            <circle cx="670" cy="110" r="16" fill={RED} />
+            <circle cx="480" cy="110" r="8" fill={INK} />
+          </svg>
+        );
+
+      /* CS-08 Archive Séance: 实证节点与虚线幽灵节点 */
+      case 'archive-seance':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <rect x="140" y="34" width="680" height="152" rx="18" fill="rgba(255,255,255,0.62)" stroke={INK} strokeOpacity="0.14" strokeWidth="1.4" />
+            <line x1="250" y1="130" x2="440" y2="82" stroke={INK} strokeOpacity="0.35" strokeWidth="1.8" />
+            <line x1="440" y1="82" x2="640" y2="136" stroke={BLUE} strokeWidth="1.8" strokeDasharray="6 6" />
+            <line x1="440" y1="82" x2="710" y2="74" stroke={RED} strokeOpacity="0.65" strokeWidth="1.6" strokeDasharray="4 5" />
+            <circle cx="250" cy="130" r="16" fill={INK} />
+            <circle cx="440" cy="82" r="20" fill={BLUE} />
+            <circle cx="640" cy="136" r="18" fill="none" stroke={BLUE} strokeWidth="2" strokeDasharray="5 4" />
+            <circle cx="710" cy="74" r="12" fill="none" stroke={RED} strokeWidth="2" strokeDasharray="4 4" />
+          </svg>
+        );
+
+      /* CS-09 MaestrIQ: 分步检查清单与安全闸门 */
+      case 'maestriq':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            {[
+              [62, 520, BLUE, 0.85],
+              [104, 420, INK, 0.55],
+              [146, 320, INK, 0.25],
+            ].map(([y, w, fill, op], i) => (
+              <g key={i}>
+                <circle cx="196" cy={Number(y) + 7} r="9" fill={i === 0 ? BLUE : i === 1 ? INK : '#ffffff'} stroke={INK} strokeOpacity="0.35" strokeWidth="1.5" />
+                <rect x="232" y={Number(y)} width={Number(w)} height="14" rx="7" fill={String(fill)} opacity={Number(op)} />
+              </g>
+            ))}
+            <circle cx="770" cy="110" r="34" fill="rgba(255,255,255,0.86)" stroke={BLUE} strokeWidth="2" />
+            <path d="M756 110 L766 120 L786 98" fill="none" stroke={BLUE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+
+      /* CS-10 pear: 静态单核网关汇聚路由 */
+      case 'pear':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <path d="M160 56 C300 56, 340 110, 480 110 C620 110, 660 56, 800 56" fill="none" stroke={INK} strokeOpacity="0.28" strokeWidth="2" />
+            <path d="M160 110 L800 110" fill="none" stroke={BLUE} strokeWidth="2.4" />
+            <path d="M160 164 C300 164, 340 110, 480 110 C620 110, 660 164, 800 164" fill="none" stroke={INK} strokeOpacity="0.28" strokeWidth="2" />
+            <rect x="444" y="74" width="72" height="72" rx="22" fill={INK} />
+            <circle cx="480" cy="110" r="14" fill={BLUE} />
+            <circle cx="160" cy="56" r="8" fill={INK} opacity="0.5" />
+            <circle cx="160" cy="110" r="9" fill={BLUE} />
+            <circle cx="160" cy="164" r="8" fill={INK} opacity="0.5" />
+            <circle cx="800" cy="56" r="8" fill={RED} />
+            <circle cx="800" cy="110" r="9" fill={BLUE} />
+            <circle cx="800" cy="164" r="8" fill={INK} opacity="0.5" />
+          </svg>
+        );
+
+      /* CS-11 Inkstone Workspace: 简繁双平行库对称卡片 */
+      case 'inkstone-workspace':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <rect x="160" y="36" width="290" height="148" rx="18" fill="rgba(255,255,255,0.88)" stroke={INK} strokeOpacity="0.18" strokeWidth="1.5" />
+            <rect x="510" y="36" width="290" height="148" rx="18" fill="rgba(255,255,255,0.88)" stroke={RED} strokeOpacity="0.35" strokeWidth="1.6" />
+            <rect x="196" y="70" width="160" height="12" rx="6" fill={INK} opacity="0.72" />
+            <rect x="196" y="98" width="210" height="10" rx="5" fill={INK} opacity="0.2" />
+            <rect x="196" y="124" width="130" height="10" rx="5" fill={BLUE} opacity="0.55" />
+            <rect x="546" y="70" width="160" height="12" rx="6" fill={RED} opacity="0.78" />
+            <rect x="546" y="98" width="210" height="10" rx="5" fill={INK} opacity="0.2" />
+            <rect x="546" y="124" width="130" height="10" rx="5" fill={INK} opacity="0.45" />
+          </svg>
+        );
+
+      /* CS-12 README Orchestrator: 六维标尺与组件蓝图网格 */
+      case 'readme-orchestrator':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <rect x="140" y="34" width="420" height="152" rx="18" fill="rgba(255,255,255,0.86)" stroke={BLUE} strokeOpacity="0.35" strokeWidth="1.5" />
+            <rect x="172" y="64" width="240" height="16" rx="8" fill={INK} opacity="0.82" />
+            <rect x="172" y="98" width="340" height="10" rx="5" fill={INK} opacity="0.18" />
+            <rect x="172" y="124" width="150" height="32" rx="10" fill={BLUE} opacity="0.85" />
+            <rect x="336" y="124" width="150" height="32" rx="10" fill="#eef1f6" stroke={INK} strokeOpacity="0.2" />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect key={i} x={604 + i * 38} y={168 - (48 + ((i * 23) % 76))} width="22" height={48 + ((i * 23) % 76)} rx="6" fill={i === 4 ? RED : i % 2 === 0 ? BLUE : INK} opacity={i === 4 ? 0.85 : 0.65} />
+            ))}
+          </svg>
+        );
+
+      /* CS-13 Studio Suite: 四隔离专职节点环绕核心 */
+      case 'studio-suite':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <line x1="250" y1="64" x2="480" y2="110" stroke={INK} strokeOpacity="0.22" strokeWidth="1.6" />
+            <line x1="250" y1="156" x2="480" y2="110" stroke={INK} strokeOpacity="0.22" strokeWidth="1.6" />
+            <line x1="710" y1="64" x2="480" y2="110" stroke={INK} strokeOpacity="0.22" strokeWidth="1.6" />
+            <line x1="710" y1="156" x2="480" y2="110" stroke={INK} strokeOpacity="0.22" strokeWidth="1.6" />
+            <circle cx="480" cy="110" r="28" fill={INK} />
+            <circle cx="480" cy="110" r="9" fill={BLUE} />
+            <rect x="194" y="42" width="112" height="44" rx="14" fill="#ffffff" stroke={BLUE} strokeWidth="1.6" />
+            <rect x="194" y="134" width="112" height="44" rx="14" fill="#ffffff" stroke={INK} strokeOpacity="0.25" strokeWidth="1.5" />
+            <rect x="654" y="42" width="112" height="44" rx="14" fill="#ffffff" stroke={RED} strokeOpacity="0.55" strokeWidth="1.6" />
+            <rect x="654" y="134" width="112" height="44" rx="14" fill="#ffffff" stroke={INK} strokeOpacity="0.25" strokeWidth="1.5" />
+          </svg>
+        );
+
+      /* DJ-04 AI Creators on X: 语料矩阵提炼为 6 张能力卡 */
+      case 'ai-creators-on-x':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            {[0, 1, 2, 3, 4].map((row) =>
+              [0, 1, 2, 3].map((col) => (
+                <circle key={`${row}-${col}`} cx={160 + col * 36} cy={46 + row * 32} r="6" fill={row === 1 && col === 2 ? RED : INK} opacity={0.18 + ((row + col) % 3) * 0.2} />
+              )),
+            )}
+            <line x1="320" y1="110" x2="410" y2="110" stroke={BLUE} strokeWidth="2.2" />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <rect
+                key={i}
+                x={440 + (i % 3) * 136}
+                y={i < 3 ? 42 : 120}
+                width="116"
+                height="58"
+                rx="14"
+                fill={i === 0 ? BLUE : '#ffffff'}
+                stroke={i === 0 ? BLUE : INK}
+                strokeOpacity={i === 0 ? 1 : 0.16}
+                strokeWidth="1.4"
+              />
+            ))}
+          </svg>
+        );
+
+      /* DJ-05 Karpathy Toolkit: 九的进军阶梯可靠性曲线 */
+      case 'karpathy-toolkit':
+        return (
+          <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="960" height="220" fill="#eef1f6" />
+            <path d="M140 176 H300 V140 H460 V104 H620 V68 H820" fill="none" stroke={INK} strokeWidth="2.4" />
+            <circle cx="300" cy="140" r="8" fill="#ffffff" stroke={INK} strokeWidth="2" />
+            <circle cx="460" cy="104" r="10" fill={BLUE} />
+            <circle cx="620" cy="68" r="12" fill={RED} />
+            <line x1="140" y1="44" x2="820" y2="44" stroke={BLUE} strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="5 5" />
+          </svg>
+        );
+
       /* DJ-03 Classical Poetry Map: 地理坐标点阵与航线 */
       default:
         return (
