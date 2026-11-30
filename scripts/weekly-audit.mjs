@@ -784,6 +784,57 @@ async function sendPushoverNotification(summary) {
   }
 }
 
+async function sendNtfyNotification(summary) {
+  const topicUrl = process.env.NTFY_TOPIC_URL?.trim();
+  if (!topicUrl) {
+    console.log('ntfy.sh skipped (NTFY_TOPIC_URL not set).');
+    return;
+  }
+
+  const title = `Portfolio Audit (${summary.score}/100)`;
+  const lines = [
+    `Date: ${TODAY_ISO} | P0: ${summary.p0Count} · P1: ${summary.p1Count} · P2: ${summary.p2Count}`,
+  ];
+  if (summary.highlights.length > 0) {
+    lines.push('', ...summary.highlights.map((h) => `• ${h}`));
+  } else {
+    lines.push('', 'All checks passed — no updates needed this week. / 一切正常，本周无需更新。');
+  }
+
+  const reportUrl = `https://github.com/${GITHUB_USER}/xiaohanchen-portfolio/blob/main/docs/weekly-audit.md`;
+  const headers = {
+    Title: title,
+    Priority: summary.p0Count > 0 ? 'high' : 'default',
+    Tags: summary.p0Count > 0 ? 'rotating_light,memo' : summary.p1Count > 0 ? 'sparkles,memo' : 'white_check_mark,memo',
+    Click: reportUrl,
+    Actions: `view, Weekly Report, ${reportUrl}; view, Keystatic CMS, ${KEYSTATIC_URL}`,
+    'Content-Type': 'text/plain; charset=utf-8',
+  };
+  if (process.env.NTFY_TOKEN?.trim()) {
+    headers.Authorization = `Bearer ${process.env.NTFY_TOKEN.trim()}`;
+  }
+
+  try {
+    const res = await fetchWithTimeout(
+      topicUrl,
+      {
+        method: 'POST',
+        headers,
+        body: lines.join('\n').slice(0, 3500),
+      },
+      10000,
+    );
+    if (!res.ok) {
+      const text = await res.text();
+      console.warn(`ntfy.sh failed (HTTP ${res.status}): ${text}`);
+    } else {
+      console.log('ntfy.sh notification sent.');
+    }
+  } catch (err) {
+    console.warn(`ntfy.sh error: ${err.message}`);
+  }
+}
+
 // ---------- Main ----------
 
 async function main() {
@@ -828,7 +879,10 @@ async function main() {
   fs.writeFileSync(OUTPUT_PATH, markdown, 'utf8');
   console.log(`Done! Report written to ${path.relative(ROOT, OUTPUT_PATH)} (Score: ${editorial.score}/100)`);
 
-  await sendPushoverNotification(summary);
+  await Promise.all([
+    sendNtfyNotification(summary),
+    sendPushoverNotification(summary),
+  ]);
 }
 
 main().catch((err) => {
