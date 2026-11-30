@@ -47,6 +47,9 @@ export default function Home({
                   </a>
                 );
               })}
+              <a href="/cv">
+                {en ? 'CV' : '在线简历'} <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>

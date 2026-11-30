@@ -1,0 +1,551 @@
+---
+export const prerender = true;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Xiaohan (Alex) Chen</title>
+    <meta
+      name="description"
+      content="Curriculum Vitae of Xiaohan (Alex) Chen — Northwestern University (Medill ’27), Computational Social Science, Data Journalism, and AI Systems."
+    />
+    <meta name="theme-color" content="#eceef2" />
+    <link rel="canonical" href="https://dev.xiaohanchen.cc/cv" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #eceef2;
+        --ink: #141413;
+        --ink-soft: #2e3138;
+        --mute: #5a606c;
+        --line: rgba(20, 20, 19, 0.1);
+        --blue: #1f4fe0;
+        --red: #e11d48;
+        --serif: 'Fraunces', Georgia, serif;
+        --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 14.5px;
+        line-height: 1.62;
+        -webkit-font-smoothing: antialiased;
+        padding: 20px 16px 64px;
+      }
+
+      .cv-topbar {
+        max-width: 920px;
+        margin: 0 auto 18px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: sticky;
+        top: 14px;
+        z-index: 20;
+      }
+
+      .cv-topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cv-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(20, 20, 19, 0.12);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+        transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+      }
+
+      .cv-btn:hover {
+        border-color: rgba(31, 79, 224, 0.4);
+        color: var(--blue);
+        transform: translateY(-1px);
+      }
+
+      .cv-btn-primary {
+        background: var(--ink);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .cv-btn-primary:hover {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #ffffff;
+      }
+
+      .cv-stamp {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--mute);
+        letter-spacing: 0.03em;
+      }
+
+      .cv-sheet {
+        max-width: 920px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 26px;
+        box-shadow: 0 16px 48px rgba(15, 23, 42, 0.07);
+        padding: clamp(28px, 5vw, 56px);
+      }
+
+      .cv-header {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cv-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 10px;
+      }
+
+      .cv-kicker::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--red);
+      }
+
+      .cv-name {
+        font-family: var(--serif);
+        font-size: clamp(36px, 5.5vw, 56px);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1.04;
+        margin: 0;
+      }
+
+      .cv-name em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--blue);
+      }
+
+      .cv-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--mute);
+      }
+
+      .cv-meta-row a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(31, 79, 224, 0.25);
+        transition: color 0.15s, border-color 0.15s;
+      }
+
+      .cv-meta-row a:hover {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+      }
+
+      .cv-sec {
+        margin-top: 28px;
+      }
+
+      .cv-sec-title {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cv-sec-no {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--red);
+        letter-spacing: 0.08em;
+      }
+
+      .cv-sec-title h2 {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .cv-summary {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 14.5px;
+        line-height: 1.68;
+      }
+
+      .cv-entry {
+        margin-bottom: 16px;
+      }
+
+      .cv-entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .cv-entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+
+      .cv-entry-head h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .cv-entry-org {
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+
+      .cv-date {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+
+      .cv-sub {
+        margin: 3px 0 6px;
+        font-size: 13.5px;
+        color: var(--mute);
+      }
+
+      .cv-list {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        color: var(--ink-soft);
+      }
+
+      .cv-list li {
+        margin-bottom: 5px;
+      }
+
+      .cv-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .cv-list a,
+      .cv-entry a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .cv-list a:hover,
+      .cv-entry a:hover {
+        text-decoration: underline;
+      }
+
+      .cv-skills-grid {
+        display: grid;
+        gap: 8px;
+      }
+
+      .cv-skill-row {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      .cv-skill-row strong {
+        color: var(--ink);
+      }
+
+      @media (max-width: 640px) {
+        .cv-stamp { display: none; }
+        .cv-sheet { border-radius: 20px; padding: 24px 18px; }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+          font-size: 10.5pt;
+          line-height: 1.45;
+        }
+        .cv-topbar { display: none !important; }
+        .cv-sheet {
+          max-width: 100%;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          padding: 0;
+          background: #ffffff;
+        }
+        .cv-sec { margin-top: 16px; }
+        .cv-entry { break-inside: avoid; margin-bottom: 10px; }
+        a { color: var(--ink) !important; border-bottom: 0 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="cv-topbar" aria-label="CV actions">
+      <div class="cv-topbar-left">
+        <a class="cv-btn" href="/">← Portfolio</a>
+        <span class="cv-stamp">Curriculum Vitae · Updated Nov 2026</span>
+      </div>
+      <button type="button" class="cv-btn cv-btn-primary" onclick="window.print()">
+        Print / Save PDF ↗
+      </button>
+    </nav>
+
+    <main class="cv-sheet">
+      <header class="cv-header">
+        <div class="cv-kicker">Curriculum Vitae</div>
+        <h1 class="cv-name">Xiaohan <em>(Alex)</em> Chen</h1>
+        <div class="cv-meta-row">
+          <span>Evanston, IL</span>
+          <a href="mailto:alexchen2027@u.northwestern.edu">alexchen2027@u.northwestern.edu</a>
+          <a href="https://orcid.org/0009-0003-7124-5208" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-7124-5208</a>
+          <a href="https://dev.xiaohanchen.cc">dev.xiaohanchen.cc</a>
+          <a href="https://github.com/alexxhchen-nu" target="_blank" rel="noopener noreferrer">GitHub: alexxhchen-nu</a>
+          <a href="https://huggingface.co/alexxhchen" target="_blank" rel="noopener noreferrer">Hugging Face: alexxhchen</a>
+          <a href="https://www.linkedin.com/in/xiaohan-chen-530631293" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </header>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">01</span>
+          <h2>Summary &amp; Research Interests</h2>
+        </div>
+        <p class="cv-summary">
+          Data-journalism undergraduate and former NCAA Division I and Canadian national team fencer who builds computational pipelines for text, network, and platform data and audits where they fail. Founder of a fencing data-journalism outlet (13,900+ reads). Research interests: digital humanities and computational social science; building human-centered, low-barrier intelligent tools that turn public records and archives into research data, and measuring how extraction and measurement error shape conclusions about crime and justice, trauma, and cultural memory; Chinese-language information environments.
+        </p>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">02</span>
+          <h2>Education</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Northwestern University, Medill School of Journalism <span class="cv-entry-org">— Evanston, IL</span></h3>
+            <span class="cv-date">Expected June 2027</span>
+          </div>
+          <p class="cv-sub">
+            B.S. in Journalism; Specialization in Data Journalism; Certificate in Human-Computer Interaction (requirements completed). GPA 3.73/4.00; Dean’s List (multiple quarters).
+          </p>
+          <ul class="cv-list">
+            <li><strong>Quantitative coursework:</strong> Intro to Probability &amp; Statistics (A); Statistical Methods in Psychology (A); Fundamentals of Computer Programming 1.5 (A); Fundamentals of Computer Programming (A−); Single-Variable Differential Calculus (A−); Journalism Research Methods (A−); Special Topics: Sports Data Journalism (A); Analysis of Social Data (Winter 2027, in progress).</li>
+            <li><strong>Computational social science (Fall 2026, in progress):</strong> Cultural Analytics; The Sociology of Online News; Digital Propaganda and Repression; Communication and Technology.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">03</span>
+          <h2>Research Experience</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Research Assistant <span class="cv-entry-org">— COMAP Lab (Dr. Yingdan Lu), Northwestern University</span></h3>
+            <span class="cv-date">Oct 2026 – Present</span>
+          </div>
+          <ul class="cv-list">
+            <li>Built and maintain the lab’s trending-topic data pipelines for three Chinese platforms (Douyin, Weibo, Bilibili): serverless Modal cron jobs feed SQLite time-series stores (unique items vs. time-stamped ranking snapshots), archived to Hugging Face for the team.</li>
+            <li><strong>Douyin:</strong> collects the official top-50 hot list and paginates every video in each topic; documented a baseline of 29 rounds, 3,035 unique videos, and 33,278 ranking snapshots; logged pagination limits and unreliable end-of-list signals; produced round-to-round rank-change reports.</li>
+            <li><strong>Weibo &amp; Bilibili:</strong> one collection round every 5 minutes (~1,500 items per round across 50 topics on each platform), output in the lab’s shared 22-column data codebook with masked samples and a 14-field collection log; documented coverage limits up front (e.g., Weibo visitor mode returns 5–18 posts per topic).</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>AI Content and Research Member <span class="cv-entry-org">— Knight Lab, Northwestern University</span></h3>
+            <span class="cv-date">Sep 2024 – Jul 2026</span>
+          </div>
+          <ul class="cv-list">
+            <li>Contributed to dataset preparation and LoRA fine-tuning of Stable Diffusion models in a six-person interdisciplinary team; documented experiments for review and reproducibility.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">04</span>
+          <h2>Preprints &amp; Manuscripts (Single-Authored)</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Social Network Extraction from Public Legal Archives: Methods, Error Propagation, and a Motivating Public-Record Case</h3>
+            <span class="cv-date">Nov 4, 2026</span>
+          </div>
+          <p class="cv-sub">
+            Zenodo preprint · <a href="https://doi.org/10.5281/zenodo.23962378" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.23962378</a> · <a href="https://alexxhchen-nu.github.io/epstein" target="_blank" rel="noopener noreferrer">Interactive D3.js Explorer</a>
+          </p>
+          <ul class="cv-list">
+            <li>PDF-to-network pipeline (Python/NetworkX) with entity resolution, PageRank, and modularity-based community detection; D3.js force-directed visualization of a 505-node exploratory graph from public DOJ records. Follow-up OCR and entity-resolution cleaning shrank the graph from 505 nodes / 434 edges to 186 / 117.</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Repurposing Public Mental-Health Corpora for Intergenerational Trauma Exposure Prediction: Circular Labels, Label-Derived Metadata, and Source Confounds</h3>
+            <span class="cv-date">2026</span>
+          </div>
+          <p class="cv-sub">
+            Unpublished manuscript · <a href="https://alexxhchen-nu--project4-multimodal-api.us-east.modal.run/model-info" target="_blank" rel="noopener noreferrer">Live Modal Inference API</a>
+          </p>
+          <ul class="cv-list">
+            <li>Audit of 4,094 narratives from eight public corpora with reproducible leakage checks; PyTorch/RoBERTa-large fine-tuning with text–metadata fusion, staged encoder unfreezing, and five-fold source-grouped evaluation on Modal A100.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">05</span>
+          <h2>Selected Computational Projects</h2>
+        </div>
+        <ul class="cv-list">
+          <li><strong>Speak Easy</strong> (Jul 2026 – Present; <a href="https://github.com/alexxhchen-nu/livekit-market-research-agent" target="_blank" rel="noopener noreferrer">GitHub</a>): bilingual AI-moderated research interview studio with stateful probing, TF-IDF/logistic-regression action classifier on pseudo-labeled turns, and LoRA fine-tune of Qwen2-7B-Instruct (PEFT/Unsloth) on ~1,460 curated Chinese–English interview examples.</li>
+          <li><strong>psychtool</strong> (<a href="https://github.com/alexxhchen-nu/psychtool" target="_blank" rel="noopener noreferrer">GitHub</a>): privacy-first source-traceable clinical writing workspace designed around HIPAA privacy constraints, drafting source-cited reports behind a human review gate; 235 tests and evals for fabrication and case leakage.</li>
+          <li><strong>Untangle</strong> (Jul 2026 – Present; <a href="https://github.com/alexxhchen-nu/untangle" target="_blank" rel="noopener noreferrer">GitHub</a>, successor to <a href="https://github.com/alexxhchen-nu/archaeo-tomb-parser" target="_blank" rel="noopener noreferrer">archaeo-tomb-parser</a>): MinerU-powered CLI/MCP/Obsidian/web workflow turning Chinese excavation reports (including poor scans) into verified JSON/CSV, GIS maps, and 3D tomb layout models.</li>
+          <li><strong>Chinese Poetry Sentiment Map</strong> (Jul 2026): audited SnowNLP and off-the-shelf RoBERTa across six classical poetry collections (exposing strong positive bias); fine-tuned <code>bert-base-chinese</code> as a 3-class classifier on 337 labels (65% validation accuracy); mapped sentiment across 13 place names in 190 Tang poems in Leaflet.</li>
+          <li><strong>Additional Open-Source Systems</strong>: <a href="https://github.com/alexxhchen-nu/AgoraIQ" target="_blank" rel="noopener noreferrer">AgoraIQ</a>, <a href="https://github.com/alexxhchen-nu/archive-seance" target="_blank" rel="noopener noreferrer">Archive Séance</a>, <a href="https://github.com/alexxhchen-nu/MaestrIQ" target="_blank" rel="noopener noreferrer">MaestrIQ</a>, and <a href="https://github.com/alexxhchen-nu/pear" target="_blank" rel="noopener noreferrer">pear</a> — see full portfolio at <a href="/">dev.xiaohanchen.cc</a>.</li>
+        </ul>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">06</span>
+          <h2>Independent Publishing</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Founder and Data Journalist <span class="cv-entry-org">— Data Journalism in Fencing</span></h3>
+            <span class="cv-date">May 2025 – Present</span>
+          </div>
+          <ul class="cv-list">
+            <li>Run a fencing data-journalism outlet (13,900+ reads): frame story questions, collect and clean competition data, analyze in Python, and publish visual findings on Substack, Instagram, X, Threads, and Bluesky.</li>
+            <li>Tested posting schedules, story formats, and distribution channels; recorded 280% Instagram follower growth over two weeks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">07</span>
+          <h2>Professional Experience</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Corporate Communications Intern <span class="cv-entry-org">— Burson, Beijing</span></h3>
+            <span class="cv-date">Jul – Sep 2026</span>
+          </div>
+          <ul class="cv-list">
+            <li>Contributed to brand and communications strategy and designed visual PR materials and pitch decks; drafted bilingual press releases and Q&amp;A documents; compiled daily and weekly brand-sentiment and social-media trend reports.</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Editorial Intern <span class="cv-entry-org">— TechNexus Venture Collaborative, Chicago</span></h3>
+            <span class="cv-date">Mar – Jun 2026</span>
+          </div>
+          <ul class="cv-list">
+            <li>Published nine articles on technology, venture capital, and startups (eight under my byline); prepared founder/investor research and newsletters.</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Research Intern <span class="cv-entry-org">— Roland Berger, Beijing (on-site Jul–Aug 2025; remote thereafter)</span></h3>
+            <span class="cv-date">Jul 2025 – Jul 2026</span>
+          </div>
+          <ul class="cv-list">
+            <li>Automated a Python/Polars/DuckDB pipeline turning multi-GB confidential vendor data into Tableau-ready CSVs.</li>
+            <li>Compiled market data from Wind, CEIC, Capital IQ, Euromonitor, and other databases; ran OSINT company research (SpiderFoot).</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Social Media Operations Intern <span class="cv-entry-org">— Huamao Group, Beijing</span></h3>
+            <span class="cv-date">Jul – Aug 2024</span>
+          </div>
+          <ul class="cv-list">
+            <li>Supported short-form video production and ran content A/B tests on hashtag composition, video structure, and algorithm-oriented posting strategy; contributed to content receiving 1M+ views and 100K+ likes.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">08</span>
+          <h2>Athletics</h2>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>NCAA Division I Women’s Sabre <span class="cv-entry-org">— Northwestern University</span></h3>
+            <span class="cv-date">2023 – 2026</span>
+          </div>
+          <p class="cv-summary">
+            Three seasons as a full-time student-athlete: NCAA Championships qualifier (2025; 6th at NCAA Midwest Regional); USFCA Second Team All-Region (2024–25); USFCA All-Academic Team (2023–24); CCFC team champion (2026). Junior and Senior Canadian National Champion; selected to Team Canada for the Junior World Championships; competed on the FIE Grand Prix circuit with Canada’s senior national team.
+          </p>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <div class="cv-sec-title">
+          <span class="cv-sec-no">09</span>
+          <h2>Skills</h2>
+        </div>
+        <div class="cv-skills-grid">
+          <p class="cv-skill-row"><strong>Languages:</strong> English, Chinese.</p>
+          <p class="cv-skill-row"><strong>AI &amp; agentic development:</strong> LLM API integration (OpenAI, Anthropic), MCP servers, agentic coding workflows.</p>
+          <p class="cv-skill-row"><strong>Programming &amp; tools:</strong> Python (NetworkX, scikit-learn, PyTorch, PEFT/Unsloth, Polars), Go, SQL (DuckDB, SQLite), R, Stata, JavaScript/TypeScript, D3.js, Playwright; Modal, Hugging Face Hub; Gephi, Tableau, Datawrapper, Flourish.</p>
+          <p class="cv-skill-row"><strong>Methods:</strong> topic modeling, complex network analysis, text classification, transformer fine-tuning, data collection and cleaning, data visualization, A/B testing.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
