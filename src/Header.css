@@ -28,9 +28,9 @@
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
 .hd-left {
@@ -48,6 +48,7 @@
   border-radius: 999px;
   background: var(--ink);
   color: #ffffff;
+  font-family: var(--mono);
   font-weight: 600;
   letter-spacing: 0.04em;
   font-size: 12px;
@@ -64,8 +65,9 @@
   align-items: center;
   gap: 4px;
   min-height: 32px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--blue);
   background: var(--glass-chip);
   border: 1px solid var(--glass-border);
@@ -94,8 +96,10 @@
 }
 
 .hd-nav button .hd-no {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--blue);
-  margin-right: 4px;
+  margin-right: 5px;
   font-size: 11px;
 }
 
@@ -130,8 +134,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
   min-width: 34px;
   height: 28px;
   padding: 0 9px;
@@ -151,8 +156,9 @@
   align-items: center;
   justify-content: center;
   height: 34px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
   border-radius: 999px;
   border: 1px solid var(--glass-border);
   background: var(--glass-chip);

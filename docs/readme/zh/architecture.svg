@@ -20,7 +20,7 @@
   <text x="360" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#111318">ASTRO 7 + REACT 19</text>
   <text x="360" y="142" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#111318">静态预渲染前台</text>
   <text x="360" y="172" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#4B5563">Liquid Editorial 视觉</text>
-  <text x="360" y="202" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#4B5563">几何 SVG + R2 封面</text>
+  <text x="360" y="202" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#4B5563">几何 SVG + R2 封面</text>
 
   <!-- Arrow 2 -->
   <line x1="592" y1="148" x2="620" y2="148" stroke="#111318" stroke-width="2.5"/>
@@ -42,7 +42,7 @@
   <text x="956" y="108" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#DC2626">每周自动巡检</text>
   <text x="956" y="142" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="20" fill="#111318">周一 14:00 UTC</text>
   <text x="956" y="172" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#4B5563">新项目 / 死链 / 双语</text>
-  <text x="956" y="202" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#4B5563">ntfy.sh 推送</text>
+  <text x="956" y="202" font-family="'Instrument Sans', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="500" fill="#4B5563">ntfy.sh 推送</text>
 
   <!-- Bottom Strip -->
   <rect x="40" y="252" width="1120" height="54" rx="14" fill="#FFFFFF" stroke="#D6DCE6" stroke-width="1.2"/>
