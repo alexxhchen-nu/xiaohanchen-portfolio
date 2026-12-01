@@ -20,7 +20,7 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
       </button>
       <p className="cp-kicker">
         <span className="cp-kicker-icon" aria-hidden="true">
-          <WorkIcon id={w.id} size={16} />
+          <WorkIcon id={w.id} size={20} />
         </span>
         {w.no} · {t(w.tag, lang)}
       </p>

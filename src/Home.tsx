@@ -44,13 +44,13 @@ export default function Home({
                     target={isMail ? undefined : '_blank'}
                     rel={isMail ? undefined : 'noopener noreferrer'}
                   >
-                    <LinkIcon label={l.label} size={14} className="hm-link-icon" />
+                    <LinkIcon label={l.label} size={16} className="hm-link-icon" />
                     {label} <span aria-hidden="true">↗</span>
                   </a>
                 );
               })}
               <a href="/cv">
-                <LinkIcon label="CV" size={14} className="hm-link-icon" />
+                <LinkIcon label="CV" size={16} className="hm-link-icon" />
                 {en ? 'CV' : '在线简历'} <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -66,7 +66,7 @@ export default function Home({
         {(['systems', 'journalism'] as const).map((g) => (
           <div key={g}>
             <h3 className="hm-group">
-              <GroupIcon group={g} size={15} className="hm-group-icon" />
+              <GroupIcon group={g} size={18} className="hm-group-icon" />
               {g === 'systems'
                 ? en ? 'AI systems & data engineering' : 'AI 系统与数据工程'
                 : en ? 'Data journalism & research' : '数据新闻与研究'}
@@ -77,7 +77,7 @@ export default function Home({
                   <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
                     <span className="hm-row-id">
                       <span className="hm-row-icon" aria-hidden="true">
-                        <WorkIcon id={cs.id} size={19} />
+                        <WorkIcon id={cs.id} size={26} />
                       </span>
                       <span className="hm-row-no">{cs.no}</span>
                     </span>
@@ -165,7 +165,7 @@ export default function Home({
           {skills.map((c) => (
             <div key={c.id}>
               <h3>
-                <SkillIcon id={c.id} size={16} className="hm-skill-icon" />
+                <SkillIcon id={c.id} size={20} className="hm-skill-icon" />
                 {t(c.title, lang)}
               </h3>
               <p>{c.items.join(' · ')}</p>
