@@ -15,33 +15,33 @@
     "zh": "公共司法档案社会网络抽取与拓扑误差传播审计"
   },
   "subtitle": {
-    "en": "End-to-end PDF-to-graph pipeline over public DOJ releases (505 nodes, 434 edges), measuring how NER/entity-resolution noise distorts PageRank and modularity.",
-    "zh": "基于美国司法部公开档案（505 节点、434 条边）构建 PDF→图谱管线，量化实体消歧误差对 PageRank 与模块度社区结构的扭曲。"
+    "en": "PDF-to-graph pipeline over public DOJ releases (505 nodes, 434 edges) that measures how OCR and entity-resolution errors distort PageRank and modularity.",
+    "zh": "从美国司法部公开档案中抽取社会网络（505 个节点、434 条边），测量 OCR 与实体消歧误差如何扭曲 PageRank 排序和社区划分。"
   },
   "problem": {
-    "en": "Computational social scientists routinely evaluate text-to-graph extractors using span-level F1, overlooking how minor OCR noise, date-string false positives, or alias splits (\"Ray\" vs. \"Ray Ormond\") corrupt downstream centrality claims.",
-    "zh": "计算社科研究常仅用片段级 F1 评估文本转图谱模型，忽视了日期误识为人物节点或同名异写分裂（如“Ray”与“Ray Ormond”）对下游中心性结论的系统性误导。"
+    "en": "Computational social scientists often judge text-to-graph extractors by span-level F1 alone, missing how OCR noise, dates mistaken for people, or split aliases (\"Ray\" vs. \"Ray Ormond\") skew centrality rankings.",
+    "zh": "计算社科研究常只用片段级 F1 来评估文本转图谱模型，容易忽略日期被误认成人物，或同名异写分裂（如“Ray”与“Ray Ormond”）对下游中心性结论的误导。"
   },
   "approach": {
-    "en": "Constructed an automated document acquisition, OCR cleanup, entity-relation extraction, and alias-reconciliation audit pipeline in Python + NetworkX/Gephi, paired with a methodological preprint registered on Zenodo and ORCID.",
-    "zh": "使用 Python + NetworkX/Gephi 构建自动化司法文书抓取、PDF 解析、实体关系抽取与别名消歧审计管线，配套方法论论文已注册 Zenodo DOI 与 ORCID。"
+    "en": "Built an automated Python + NetworkX/Gephi pipeline for document collection, OCR cleanup, entity-relation extraction, and alias reconciliation, documented in a methodological preprint on Zenodo and ORCID.",
+    "zh": "用 Python、NetworkX 和 Gephi 搭建司法文书抓取、PDF 解析、实体关系抽取与别名合并审计管线，并把方法论写成预印本注册在 Zenodo 和 ORCID。"
   },
   "outcome": {
-    "en": "Cataloged concrete extraction failure modes across 505 nodes, 434 edges, and 65 modularity communities, demonstrating why network-level perturbation metrics must accompany span-level F1.",
-    "zh": "在 505 个节点、434 条边与 65 个模块度社区上实证揭示实体分裂与伪节点如何改变核心节点排序，提出网络级扰动评估框架。"
+    "en": "Documented extraction failure modes across 505 nodes, 434 edges, and 65 modularity communities, showing why network-level checks need to sit alongside span-level F1.",
+    "zh": "在 505 个节点、434 条边和 65 个模块度社区上，展示实体分裂和伪节点如何改变核心人物排序，并提出网络级扰动评估方法。"
   },
   "bullets": [
     {
-      "en": "Audited 505 nodes and 434 edges extracted from docket-scale public Department of Justice archival PDFs.",
-      "zh": "对司法部公开卷宗抽取出的 505 个节点与 434 条通信关系边进行全链路审计。"
+      "en": "Audited 505 nodes and 434 edges extracted from public Department of Justice archival PDFs.",
+      "zh": "逐项审计从司法部公开卷宗中抽取的 505 个节点和 434 条通信关系边。"
     },
     {
-      "en": "Follow-up OCR & entity-resolution cleaning pass shrank the graph from 505 nodes / 434 edges to 186 nodes / 117 edges, proving how noisy extraction inflates topology.",
-      "zh": "后续 OCR 与实体消歧清洗将图谱从 505 节点 / 434 边收敛至 186 节点 / 117 边，实证噪音抽取对网络拓扑的系统性膨胀。"
+      "en": "Follow-up OCR and entity-resolution cleanup reduced the graph from 505 nodes / 434 edges to 186 nodes / 117 edges, showing how noisy extraction inflates network size.",
+      "zh": "经过 OCR 和实体消歧清洗后，图谱从 505 节点 / 434 边收敛到 186 节点 / 117 边，说明抽取噪音会明显放大网络规模。"
     },
     {
-      "en": "Published open methodological preprint (DOI: 10.5281/zenodo.23962378) targeting Social Network Analysis and Mining (SNAM) with an interactive D3.js force-directed explorer.",
-      "zh": "发表开放预印本（DOI: 10.5281/zenodo.23962378，目标期刊 SNAM）并配套 D3.js 力导向交互探索器。"
+      "en": "Published an open methodological preprint (DOI: 10.5281/zenodo.23962378) targeting Social Network Analysis and Mining (SNAM), paired with an interactive D3.js graph explorer.",
+      "zh": "发布开放预印本（DOI: 10.5281/zenodo.23962378，目标期刊 SNAM），并配套 D3.js 交互图谱页面。"
     }
   ],
   "metrics": [

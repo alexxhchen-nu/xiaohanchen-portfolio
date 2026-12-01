@@ -15,33 +15,33 @@
     "zh": "MaestrIQ — 面向日常用户的自然语言文件与多步任务编排器"
   },
   "subtitle": {
-    "en": "Turns plain-English folder requests into numbered checklists, previews every file change before touching disk, and verifies outcomes step by step with risk-tiered guardrails.",
-    "zh": "把自然语言文件整理需求转化为编号检查清单：落盘前逐项预览变更，内置分级风险护栏，并在执行后自动校验磁盘结果。"
+    "en": "Turns plain-English folder requests into numbered checklists, previews every file change before touching disk, and checks each result afterward under risk-tiered guardrails.",
+    "zh": "把自然语言文件整理需求拆成编号清单：改动文件前先展示预览，按风险分级确认，执行后再自动核对磁盘结果。"
   },
   "problem": {
-    "en": "Non-technical users want AI help organizing messy folders and running multi-step document workflows, yet black-box agents silently move, overwrite, or delete files without previewable plans or disk verification.",
-    "zh": "普通用户希望用自然语言整理凌乱文件夹并执行多步文档任务，但黑盒式智能体往往在缺乏预览与校验的情况下直接改动或误删本地文件。"
+    "en": "Non-technical users want AI help organizing messy folders and running multi-step file tasks, but black-box agents often move, overwrite, or delete files without showing a plan or checking the result.",
+    "zh": "普通用户想用自然语言整理凌乱的文件夹、批量处理文档，但黑盒智能体常常不给预览也不做校验，直接移动、覆盖甚至误删本地文件。"
   },
   "approach": {
-    "en": "Built an approachable Python CLI that compiles natural-language goals into an explicit numbered execution plan, classifies operations by risk tier, displays pre-flight diffs before writing to disk, and verifies every file state after execution.",
-    "zh": "构建面向非技术用户的 Python CLI：先将自然语言目标编译为编号执行计划，按操作风险分级拦截与确认，落盘前展示变更预览，执行后逐项核验磁盘状态。"
+    "en": "Built a Python CLI that turns natural-language requests into a numbered plan, labels each action by risk tier, shows file diffs before writing to disk, and checks the final file state after running.",
+    "zh": "写了一个面向非技术用户的 Python 命令行工具：先把自然语言需求转成编号计划，按风险分级拦截确认，修改文件前先展示变动预览，跑完后再逐项检查磁盘状态。"
   },
   "outcome": {
-    "en": "Makes multi-step local file automation transparent and reversible for everyday users, shipping with bilingual English/Chinese documentation and verified CLI workflows.",
-    "zh": "让日常本地文件多步自动化变得透明可控，配套完整中英双语文档与端到端命令行实测流程。"
+    "en": "Makes multi-step local file automation transparent and reversible for everyday users, with bilingual English/Chinese docs and verified CLI workflows.",
+    "zh": "让日常本地文件的多步自动处理变得透明可控，配有完整中英双语文档和实测过的命令行流程。"
   },
   "bullets": [
     {
-      "en": "Plain-English to numbered checklist planning so every step is legible before execution.",
-      "zh": "将自然语言指令转化为清晰的编号步骤清单，执行前一目了然。"
+      "en": "Converts plain-English requests into a numbered checklist so every step is readable before anything runs.",
+      "zh": "把自然语言指令转成编号步骤清单，执行前每一步都清楚可见。"
     },
     {
-      "en": "Risk-tiered safety guardrails with mandatory pre-flight previews before modifying files on disk.",
-      "zh": "分级安全护栏机制，修改磁盘前强制预览全部变更。"
+      "en": "Risk-tiered guardrails with required dry-run previews before changing files on disk.",
+      "zh": "分级安全护栏，改文件前必须先预览全部变动。"
     },
     {
-      "en": "Post-execution disk verification confirming expected file moves and generated reports.",
-      "zh": "执行后自动执行磁盘状态校验，确保文件归档与汇总报告准确无误。"
+      "en": "Post-run disk verification confirming that file moves and generated reports match the plan.",
+      "zh": "执行后自动核对磁盘状态，确认文件归档位置和生成的报告与计划一致。"
     }
   ],
   "metrics": [

@@ -15,33 +15,33 @@
     "zh": "AgoraIQ — 实证驱动的计算社会科学与因果反事实仿真平台"
   },
   "subtitle": {
-    "en": "Spec-driven platform unifying automated qualitative coding, discourse graph extraction, empirical agent compilation, and twin-world counterfactuals under risk-tiered safety guardrails.",
-    "zh": "面向计算社会科学的规范驱动平台：打通自动定性编码、话语图谱抽取、实证智能体编译与双世界因果反事实仿真，内置分级安全护栏。"
+    "en": "Spec-driven platform connecting automated qualitative coding, discourse graphs, empirical agent personas, and twin-world counterfactuals under risk-tiered guardrails.",
+    "zh": "面向计算社会科学的规范驱动平台：把自动定性编码、话语图谱抽取、实证智能体生成和双世界反事实仿真串成一个流程，内置分级安全护栏。"
   },
   "problem": {
-    "en": "LLM-based social simulations often drift into untethered roleplay without empirical grounding in coded corpora, making counterfactual claims impossible to audit or reproduce.",
-    "zh": "基于大模型的社会仿真常沦为缺乏语料支撑的角色扮演，既难以溯源到实证定性编码，也无法复现与审计反事实推演结论。"
+    "en": "LLM-based social simulations often drift into free-form roleplay without grounding in coded data, making counterfactual claims impossible to audit or reproduce.",
+    "zh": "基于大模型的社会仿真常常变成缺乏语料依据的自由扮演，既没法追回定性编码证据，也难以复现和审计反事实推演结果。"
   },
   "approach": {
-    "en": "Designed a Python 3.12+ spec-driven pipeline that compiles empirically coded discourse graphs into structured agent personas and executes paired twin-world counterfactual runs with explicit risk-tiered guardrails and CI checks.",
-    "zh": "构建 Python 3.12+ 规范驱动流水线，将实证编码得到的话语图谱编译为结构化智能体画像，在分级风险护栏与 CI 校验下执行双世界反事实对照仿真。"
+    "en": "Built a Python 3.12+ spec-driven pipeline that compiles coded discourse graphs into structured agent personas and runs paired twin-world counterfactuals with risk-tiered guardrails and CI checks.",
+    "zh": "搭建 Python 3.12+ 规范驱动管线，把定性编码得到的话语图谱编译成结构化智能体画像，在分级风险护栏和 CI 校验下跑双世界反事实对照实验。"
   },
   "outcome": {
-    "en": "Bridges qualitative coding and agent-based modeling in a reproducible open-source repository so social-science hypotheses can be inspected from raw corpus evidence through simulation output.",
-    "zh": "在可复现的开源工程中打通定性编码与智能体建模（ABM），让社会科学假设从原始语料证据到仿真输出全程可查可验。"
+    "en": "Connects qualitative coding and agent-based modeling in a reproducible open-source repo so social-science hypotheses can be traced from raw corpus text to simulation output.",
+    "zh": "在可复现的开源项目里连接定性编码与智能体建模（ABM），让社会科学假设从原始语料到仿真结果全程可查。"
   },
   "bullets": [
     {
-      "en": "Empirically grounded qualitative coding and discourse graph extraction prior to agent compilation.",
-      "zh": "先完成实证定性编码与话语图谱抽取，再将其编译为具备语料依据的仿真智能体。"
+      "en": "Runs qualitative coding and discourse graph extraction first, so simulated agents are built from coded corpus evidence.",
+      "zh": "先做定性编码和话语图谱抽取，再据此生成有语料依据的仿真智能体。"
     },
     {
-      "en": "Causal twin-world counterfactual runner for structured comparison of policy or framing interventions.",
-      "zh": "支持双世界因果反事实对照运行，用于结构化评估不同议题框架或政策干预的影响。"
+      "en": "Twin-world counterfactual runner for structured comparisons of policy or framing changes.",
+      "zh": "支持双世界因果反事实对照运行，方便对比不同议题框架或政策干预带来的变化。"
     },
     {
-      "en": "Risk-tiered safety guardrails, MIT licensing, and automated GitHub Actions CI + Ruff quality gates.",
-      "zh": "内置分级安全护栏、MIT 开源协议及 GitHub Actions CI + Ruff 代码质量门禁。"
+      "en": "Risk-tiered safety guardrails, MIT license, and automated GitHub Actions CI + Ruff checks.",
+      "zh": "内置分级安全护栏、MIT 开源协议，以及 GitHub Actions CI 和 Ruff 代码检查。"
     }
   ],
   "metrics": [

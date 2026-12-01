@@ -14,7 +14,7 @@
     "zh": "2025 年 7 月–2026 年 7 月"
   },
   "line": {
-    "en": "Automated a Python/Polars/DuckDB pipeline turning multi-GB confidential vendor data into Tableau-ready CSVs; compiled market data from Wind, CEIC, Capital IQ, and Euromonitor and ran OSINT company research (SpiderFoot).",
-    "zh": "编写 Python/Polars/DuckDB 自动化管线，将数 GB 级保密供应商数据清洗转化为 Tableau 就绪 CSV；整合 Wind、CEIC、Capital IQ 与 Euromonitor 市场数据并开展 SpiderFoot 开源情报调研。"
+    "en": "Built a Python, Polars, and DuckDB pipeline that turned multi-GB confidential vendor datasets into Tableau-ready CSVs; compiled market data from Wind, CEIC, Capital IQ, and Euromonitor and ran OSINT company research with SpiderFoot.",
+    "zh": "用 Python、Polars 和 DuckDB 搭建自动化管线，把数 GB 级保密供应商数据清洗成可直接导入 Tableau 的 CSV；同时整合 Wind、CEIC、Capital IQ 和 Euromonitor 市场数据，并用 SpiderFoot 做企业开源情报调研。"
   }
 }

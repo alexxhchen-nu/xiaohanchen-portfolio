@@ -23,25 +23,25 @@
     "zh": "调查记者与档案研究者阅读冗长的公开档案 PDF 时，难以梳理反复出现的人物与机构，难以逐条对照原文核实关系，也无法确保敏感文档不上云。"
   },
   "approach": {
-    "en": "Archive Séance turns public-archive PDFs into interactive, source-linked entity-and-relation networks using Firebase AI Logic hybrid inference (Gemini Nano on-device + Gemini cloud). Every extracted person, organization, and link maps back to a highlighted verbatim quote in the PDF, with uncertain entity merges surfaced as transparent ghost nodes.",
-    "zh": "Archive Séance 结合 Firebase AI Logic 端云混合推理（端侧 Gemini Nano + 云端 Gemini），将公开档案 PDF 转化为可交互、可溯源的实体关系图谱。每个人物、机构与关系都锚定到 PDF 原文引句高亮，不确定的实体合并以透明"
+    "en": "Uses Firebase AI Logic hybrid inference (Gemini Nano on-device + Gemini cloud) to turn public-archive PDFs into interactive, source-linked entity networks. Every person, organization, and relationship links back to a highlighted verbatim quote in the PDF, while uncertain entity merges appear as transparent ghost nodes.",
+    "zh": "结合 Firebase AI Logic 端云混合推理（端侧 Gemini Nano + 云端 Gemini），把公开档案 PDF 转成可交互、可溯源的实体关系图谱。每个人物、机构和关系都对应 PDF 里的原文高亮引句，不确定的实体合并会显示为半透明的幽灵节点，方便人工判断。"
   },
   "outcome": {
-    "en": "Milestones M1–M3 shipped as v0.1.0, verified in CI by 805+ Vitest unit and fast-check property tests and 71/71 Playwright real-Chrome extension E2E checks. On-device Gemini Nano evaluation metrics (docs/EVAL.md) will be added after real-device measurement.",
-    "zh": "里程碑 M1–M3 已作为 v0.1.0 交付，CI 通过 805+ 项 Vitest 单元与 fast-check 属性测试，以及 71/71 项 Playwright 真实 Chrome 扩展 E2E 检查。真机 Gemini Nano 评测指标（docs/EVAL.md）待实测后补充。"
+    "en": "Shipped milestones M1–M3 as v0.1.0, verified in CI by 805+ Vitest unit and fast-check property tests and 71/71 Playwright real-Chrome extension E2E checks. On-device Gemini Nano evaluation metrics (docs/EVAL.md) will be added after real-device measurement.",
+    "zh": "里程碑 M1–M3 已作为 v0.1.0 发布，CI 通过 805+ 项 Vitest 单元和 fast-check 属性测试，以及 71/71 项 Playwright 真实 Chrome 扩展端到端检查。真机 Gemini Nano 评测指标（docs/EVAL.md）待实测后补充。"
   },
   "bullets": [
     {
-      "en": "Hybrid privacy architecture: explicit \firebase/ai inference modes. Sensitive documents are forced to ONLY_ON_DEVICE with a runtime PrivacyInvariantError assertion against silent cloud fallback; oversized chunks and cross-page relations of public documents route to ONLY_IN_CLOUD, gated by deterministic PII redaction, in-memory pseudonymization, a verbatim consent dialog, and an outbound-metadata log.",
-      "zh": "端云混合隐私架构：使用 firebase/ai 显式推理模式。敏感文档强制 ONLY_ON_DEVICE 并配运行时 PrivacyInvariantError 断言，杜绝静默回退云端；公开文档的超额分块与跨页关系路由至 ONLY_IN_CLOUD，云端调用前经确定性 PII 脱敏、内存假名化、逐字同意弹窗及出站元数据日志把关。"
+      "en": "Explicit firebase/ai privacy routing: sensitive PDFs stay ONLY_ON_DEVICE (guarded by PrivacyInvariantError); public cloud calls require PII redaction, pseudonymization, and verbatim consent.",
+      "zh": "显式 firebase/ai 隐私路由：敏感文档强制 ONLY_ON_DEVICE（配 PrivacyInvariantError 防静默上云）；公开文档走云端前必须脱敏、假名化并弹窗确认。"
     },
     {
-      "en": "Source grounding without hallucinated offsets: the model outputs only verbatim quotes, and a binary-search spanMapper maps them to pdf.js text-layer rectangles for two-way D3 graph ↔ PDF highlighting. Gray-zone hierarchical-clustering merges render as dashed ghost nodes with a weak-link score breakdown, and confirm/split decisions persist per PDF SHA-256.",
-      "zh": "零幻觉 PDF 原文溯源：模型只输出原文逐字引句而不猜字符偏移，代码通过二分查找（spanMapper）映射至 pdf.js 文本层矩形，实现 D3 图谱 ↔ PDF 原文双向联动高亮；灰区层次聚类合并渲染为虚线幽灵节点，展示弱链打分拆解，并按 PDF SHA-256 持久化确认/拆分决策。"
+      "en": "Quote-based PDF grounding: spanMapper locates verbatim quotes on pdf.js for two-way D3 ↔ PDF highlighting; uncertain merges render as dashed ghost nodes saved per PDF SHA-256.",
+      "zh": "原文引句溯源：用 spanMapper 把模型输出的逐字引句定位到 pdf.js 实现 D3 与 PDF 双向高亮；不确定合并标为虚线幽灵节点并按 SHA-256 保存决定。"
     },
     {
-      "en": "Spec-first engineering with Kiro: 805+ Vitest and fast-check tests caught and fixed a clustering monotonicity bug and an adjacent SSN/Luhn card-number redaction idempotence bug; 71/71 Playwright E2E checks run in real Chrome.",
-      "zh": "基于 Kiro 的规范驱动开发：805+ 项 Vitest 与 fast-check 测试实际捕获并修复了聚类单调性缺陷与相邻 SSN/Luhn 银行卡脱敏幂等性缺陷；71/71 项 Playwright 检查在真实 Chrome 中运行。"
+      "en": "Spec-first testing with Kiro: 805+ Vitest/fast-check tests caught clustering and SSN/Luhn redaction bugs; 71/71 Playwright E2E checks pass in real Chrome.",
+      "zh": "Kiro 规范驱动测试：805+ 项 Vitest 与 fast-check 测试捕获并修复了聚类及 SSN / Luhn 脱敏缺陷，71/71 项 Playwright 检查在真实 Chrome 通过。"
     }
   ],
   "metrics": [

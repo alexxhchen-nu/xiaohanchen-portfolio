@@ -14,7 +14,7 @@
     "zh": "2024 年 9 月–2026 年 7 月"
   },
   "line": {
-    "en": "Contributed to dataset preparation and LoRA fine-tuning of Stable Diffusion models in a six-person interdisciplinary team, documenting experiments for review and reproducibility.",
-    "zh": "在六人跨学科团队中负责 Stable Diffusion 模型的数据集构建与 LoRA 微调实验，并沉淀可复现实验文档供团队复核。"
+    "en": "Prepared datasets and ran LoRA fine-tuning experiments on Stable Diffusion models in a six-person interdisciplinary team, documenting runs for team review and reproducibility.",
+    "zh": "在六人跨学科团队中参与 Stable Diffusion 数据集整理与 LoRA 微调实验，把实验过程写成可复现文档，方便团队复核。"
   }
 }

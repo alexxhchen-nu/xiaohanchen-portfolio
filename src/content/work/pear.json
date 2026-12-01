@@ -11,24 +11,24 @@
     "zh": "已开源 · 单文件静态二进制"
   },
   "title": {
-    "en": "pear — Local Declarative AI Model Gateway in One Static Go Binary",
-    "zh": "pear — 单文件静态 Go 二进制的本地声明式 AI 模型网关"
+    "en": "pear — Local AI Model Gateway in One Static Go Binary",
+    "zh": "pear — 单文件 Go 编写的本地 AI 模型网关"
   },
   "subtitle": {
-    "en": "Single CGO_ENABLED=0 binary at 127.0.0.1:3426 unifying OpenAI, Anthropic, and Responses protocols with declarative routing groups and quota-aware OAuth pools.",
-    "zh": "单文件零依赖静态二进制（CGO_ENABLED=0），监听 127.0.0.1:3426，统一兼容 OpenAI / Anthropic / Responses 协议，支持声明式路由组与配额感知 OAuth 池。"
+    "en": "Single static Go binary on localhost that routes OpenAI, Anthropic, and Responses APIs across quota-aware OAuth pools.",
+    "zh": "单文件 Go 本地网关，统一转发 OpenAI、Anthropic 和 Responses 协议，并按配额自动切换 OAuth 账号池。"
   },
   "problem": {
-    "en": "Developers juggling Claude Code, Codex, Cursor, and custom scripts face fragmented API protocols, manual key switching, and sudden rate-limit interruptions across multiple model providers.",
-    "zh": "同时使用 Claude Code、Codex、Cursor 与自研脚本的开发者常面临协议割裂、手动切 Key 与多账号限流中断等痛点。"
+    "en": "Developers switching between Claude Code, Codex, Cursor, and custom scripts deal with incompatible API formats, manual key rotation, and sudden rate limits across providers.",
+    "zh": "同时使用 Claude Code、Codex、Cursor 和自写脚本的开发者，经常遇到接口协议不统一、需要手动切换 Key、以及多账号触发限流中断的问题。"
   },
   "approach": {
-    "en": "Engineered a lightweight Go gateway compiled with CGO_ENABLED=0 and installable via mise. Reads declarative ~/.pear/pear.json routing groups to translate and forward OpenAI, Anthropic, and Responses requests across quota-aware OAuth account pools.",
-    "zh": "使用 Go 语言打造单文件本地网关（支持 mise 一键安装），通过声明式 ~/.pear/pear.json 配置路由组，在配额感知 OAuth 池之间自动转发并兼容 OpenAI、Anthropic 与 Responses 协议。"
+    "en": "Built a Go gateway compiled with CGO_ENABLED=0 and installable via mise. It reads routing groups from ~/.pear/pear.json to translate and forward OpenAI, Anthropic, and Responses requests across quota-aware OAuth account pools.",
+    "zh": "用 Go 写了一个单文件本地网关（支持 mise 安装），通过 ~/.pear/pear.json 里的路由组配置，在按配额调度的 OAuth 账号池之间自动转换并转发 OpenAI、Anthropic 和 Responses 请求。"
   },
   "outcome": {
-    "en": "Provides a zero-runtime-dependency local endpoint for multi-client AI tooling with trilingual documentation (English, Simplified Chinese, Traditional Chinese) and GitHub Releases.",
-    "zh": "为各类 AI 编程与研究客户端提供零运行时依赖的本地统一入口，附带简繁英三语文档与 GitHub Releases 发行版。"
+    "en": "Gives local AI coding and research tools a single zero-dependency endpoint, shipped with GitHub Releases and trilingual docs (English, Simplified Chinese, Traditional Chinese).",
+    "zh": "为各类本地 AI 编程与研究工具提供一个零运行时依赖的统一入口，配套 GitHub Releases 发行版和简繁英三语文档。"
   },
   "bullets": [
     {
@@ -37,11 +37,11 @@
     },
     {
       "en": "Supports OpenAI, Anthropic, and Responses API protocols from one declarative ~/.pear/pear.json config.",
-      "zh": "通过一份声明式 ~/.pear/pear.json 配置统一支持 OpenAI、Anthropic 与 Responses 协议。"
+      "zh": "一份 ~/.pear/pear.json 配置即可同时支持 OpenAI、Anthropic 和 Responses 三种协议。"
     },
     {
-      "en": "Routing groups with quota-aware OAuth pools to absorb rate limits transparently across coding agents.",
-      "zh": "内置路由组与配额感知 OAuth 池，为多端 AI 编程工具平滑吸收限流波动。"
+      "en": "Routing groups with quota-aware OAuth pools help coding agents switch accounts smoothly when hitting rate limits.",
+      "zh": "内置路由组和配额感知 OAuth 池，遇到限流时自动切换账号，减少编程工具中断。"
     }
   ],
   "metrics": [

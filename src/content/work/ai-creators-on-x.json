@@ -15,33 +15,33 @@
     "zh": "AI Creators on X — 20 位中文 AI 创作者 1,145 条实战帖提炼手册"
   },
   "subtitle": {
-    "en": "Systematic corpus distillation of 1,145 high-signal technical posts from 20 leading Chinese AI practitioners on X into 6 callable RIA++ agent playbooks.",
-    "zh": "对 X 平台 20 位中文头部 AI 创作者的 1,145 条高密度技术实战帖进行结构化语料提炼，沉淀为 6 套可直接调用的 RIA++ 智能体能力手册。"
+    "en": "Distilled 1,145 technical posts from 20 Chinese AI builders on X into an open corpus and 6 callable RIA++ agent playbooks.",
+    "zh": "整理 X 平台 20 位中文 AI 开发者的 1,145 条技术实战帖，提炼成 6 套可直接调用的 RIA++ 智能体手册。"
   },
   "problem": {
-    "en": "High-signal engineering workflows shared by Chinese AI builders on X are scattered across ephemeral threads, making it hard to synthesize recurring patterns or invoke them programmatically.",
-    "zh": "中文 AI 开发者在 X 上分享的一线工程实践分散在大量零碎帖文中，既难以系统归纳共性方法，也无法直接被编程智能体检索调用。"
+    "en": "Practical engineering workflows shared by Chinese AI builders on X are scattered across short-lived threads, making it hard to spot recurring patterns or call them from coding agents.",
+    "zh": "中文 AI 开发者在 X 上分享的一线工程经验分散在大量零碎帖文里，既不好系统归类，也没法直接让编程智能体检索调用。"
   },
   "approach": {
-    "en": "Collected and audited 1,145 technical posts across 20 creators, clustering empirical workflows into structured TypeScript-backed playbooks with traceable source provenance.",
-    "zh": "系统采集并筛选 20 位创作者的 1,145 条技术帖，按工程场景聚类去噪，封装为带出处溯源与结构化触发条件的 TypeScript 可调用能力卡。"
+    "en": "Collected and reviewed 1,145 technical posts across 20 creators, grouped recurring engineering workflows by task, and packaged them into TypeScript playbooks with traceable source links.",
+    "zh": "收集并筛选 20 位创作者的 1,145 条技术帖，按工程场景归类去噪，整理成带出处链接和触发条件的 TypeScript 可调用手册。"
   },
   "outcome": {
-    "en": "Transforms social-media practitioner knowledge into an open, inspectable corpus and 6 reusable playbooks ready for agent workflows.",
-    "zh": "将社交媒体一线实战经验转化为公开可核查的知识语料与 6 套可复用智能体工作流手册。"
+    "en": "Turns scattered practitioner threads into an open, inspectable corpus and 6 reusable playbooks for agent workflows.",
+    "zh": "把社交媒体上零散的一线实战经验整理成公开可查的语料库和 6 套可复用的智能体工作流手册。"
   },
   "bullets": [
     {
-      "en": "Empirical corpus spanning 20 Chinese AI creators and 1,145 technical posts.",
-      "zh": "覆盖 20 位中文 AI 创作者、累计 1,145 条高信号技术帖的实证语料库。"
+      "en": "Covers 20 Chinese AI builders and 1,145 reviewed technical posts.",
+      "zh": "覆盖 20 位中文 AI 开发者，共整理 1,145 条技术帖。"
     },
     {
-      "en": "Distilled into 6 structured, callable RIA++ agent playbooks rather than raw link dumps.",
-      "zh": "提炼为 6 套结构化、可直接调用的 RIA++ 智能体手册，而非简单书签堆砌。"
+      "en": "Packaged as 6 structured, callable RIA++ agent playbooks with explicit trigger conditions.",
+      "zh": "整理为 6 套带明确触发条件的 RIA++ 智能体手册，方便直接调用。"
     },
     {
-      "en": "Open-science style visual documentation with clear provenance and taxonomy.",
-      "zh": "采用开放科学风格的视觉文档体系，分类与出处清晰可追溯。"
+      "en": "Documented with clear source links and a consistent taxonomy so every pattern can be checked against original posts.",
+      "zh": "配有清晰的分类和原帖出处链接，每条方法都能回到原文核对。"
     }
   ],
   "metrics": [

@@ -15,20 +15,20 @@
     "zh": "古典唐诗情感微调与历史地理空间图谱（Chinese Poetry Sentiment Map）"
   },
   "subtitle": {
-    "en": "Audited SnowNLP and off-the-shelf RoBERTa across six classical poetry collections (exposing strong positive review bias), fine-tuned bert-base-chinese on 337 labels (65% val accuracy), and mapped 190 Tang poems across 13 place names in Leaflet.",
-    "zh": "在六部古典诗集上实测 SnowNLP 与现成 RoBERTa（揭示电商评论预训练导致的强正向偏差），基于《全唐诗》标签映射 337 条样本微调 bert-base-chinese（65% 验证准确率），并用 Leaflet 映射 190 首唐诗、13 处历史地名。"
+    "en": "Fine-tuned bert-base-chinese (65% val accuracy) to fix e-commerce sentiment bias, and mapped 190 Tang poems across 13 historical sites.",
+    "zh": "微调 bert-base-chinese（65% 验证准确率）修正古诗情感误判，并用 Leaflet 画出 190 首唐诗、13 处地名的情感地图。"
   },
   "problem": {
-    "en": "Off-the-shelf Chinese sentiment models (SnowNLP, review-trained RoBERTa) misclassify classical poetic melancholia and frontier desolation as overwhelmingly positive due to domain shift from modern e-commerce reviews.",
-    "zh": "现有中文情感模型（SnowNLP、电商评论微调 RoBERTa）因语域错配，往往将古典诗词中的边塞苍凉与羁旅哀思严重误判为正向情感。"
+    "en": "Off-the-shelf Chinese sentiment models (SnowNLP and review-trained RoBERTa) are trained on modern e-commerce reviews, so they often label classical melancholy and frontier desolation as positive.",
+    "zh": "现有的中文情感模型（SnowNLP、电商评论微调的 RoBERTa）大多在现代商品评论上训练，遇到古典诗词里的边塞苍凉和羁旅哀思时，往往会误判成正面情感。"
   },
   "approach": {
-    "en": "Evaluated baseline domain bias across 6 classical collections, fine-tuned bert-base-chinese as a 3-class sentiment classifier on 337 labels mapped from Complete Tang Poems tags, and rendered spatial sentiment across 13 historical place names in 190 Tang poems via Leaflet.",
-    "zh": "在六部古诗语料上量化基线正向偏差，基于《全唐诗》标签构造 337 条三分类标注微调 bert-base-chinese，并将 190 首唐诗中 13 处历史地名的情感分布渲染为交互式 Leaflet 地图。"
+    "en": "Measured baseline bias across 6 classical poetry collections, fine-tuned bert-base-chinese as a 3-class classifier on 337 labels mapped from Complete Tang Poems tags, and plotted sentiment across 13 historical place names in 190 Tang poems using Leaflet.",
+    "zh": "先在六部古诗语料上测量基线模型的正向偏差，再依据《全唐诗》标签整理 337 条三分类标注微调 bert-base-chinese，最后用 Leaflet 把 190 首唐诗涉及的 13 处历史地名渲染成交互地图。"
   },
   "outcome": {
-    "en": "Achieved 65% 3-class validation accuracy on classical poetry and delivered an interactive spatial humanities map connecting domain-adapted NLP with historical geography.",
-    "zh": "在古诗三分类任务上取得 65% 验证准确率，交付兼具领域自适应 NLP 与历史地理可视化的空间人文交互图谱。"
+    "en": "Reached 65% 3-class validation accuracy on classical poetry and built an interactive map linking domain-adapted sentiment classification with historical geography.",
+    "zh": "在古诗三分类任务上达到 65% 验证准确率，做成一个把微调模型和历史地理结合起来的交互地图。"
   },
   "bullets": [],
   "metrics": [

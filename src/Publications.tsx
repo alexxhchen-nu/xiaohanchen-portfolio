@@ -41,7 +41,7 @@ export default function Publications() {
               </div>
               {p.link && (
                 <a href={p.link} target="_blank" rel="noopener noreferrer" className="pub-link">
-                  {en ? 'Inspect Record / Live Endpoint' : '查看记录 / 在线端点'} <span aria-hidden="true">→</span>
+                  {en ? 'View record / live API' : '查看记录 / 在线接口'} <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>

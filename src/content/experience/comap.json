@@ -14,7 +14,7 @@
     "zh": "2026 年 10 月至今"
   },
   "line": {
-    "en": "Built and maintain trending-topic data pipelines across Douyin, Weibo, and Bilibili (Modal cron → SQLite time-series → Hugging Face): 3,035 unique Douyin videos / 33,278 snapshots and ~1,500 items every 5 min on Weibo & Bilibili in a 22-column codebook.",
-    "zh": "负责搭建并维护抖音、微博、B 站热榜采集管线（Modal 定时任务 → SQLite 时序库 → Hugging Face 归档）：抖音基线采集 3,035 条视频与 33,278 条榜单快照，微博与 B 站每 5 分钟约 1,500 条并按 22 字段编码表输出。"
+    "en": "Build and maintain trending-topic data pipelines across Douyin, Weibo, and Bilibili (Modal cron → SQLite → Hugging Face), capturing 3,035 unique Douyin videos (33,278 snapshots) and ~1,500 Weibo and Bilibili items every 5 minutes under a 22-column codebook.",
+    "zh": "搭建并维护抖音、微博和 B 站热榜采集管线（Modal 定时任务 → SQLite 时序库 → Hugging Face 归档）：抖音已采集 3,035 条视频与 33,278 条榜单快照，微博和 B 站每 5 分钟抓取约 1,500 条，按 22 个字段的编码表输出。"
   }
 }

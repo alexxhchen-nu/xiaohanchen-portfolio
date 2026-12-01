@@ -15,33 +15,33 @@
     "zh": "Andrej Karpathy 工程思维与编码框架 — 实战化大模型工程手册"
   },
   "subtitle": {
-    "en": "Practical, non-roleplay reference distilling Andrej Karpathy's neural-network training recipes, march-of-nines reliability framing, minimal-implementation philosophy, and LLM/agent coding patterns.",
-    "zh": "纯实用向、非角色扮演的工程参考工具箱：系统整理 Andrej Karpathy 的神经网络训练配方、“九的进军”可靠性框架、极简实现哲学与 LLM/Agent 编码范式。"
+    "en": "Practical, non-roleplay reference of Andrej Karpathy's ML training checklists, reliability targets, and LLM/agent coding patterns.",
+    "zh": "不做角色扮演的工程参考手册：整理 Andrej Karpathy 的训练清单、可靠性目标和 LLM / Agent 编码模式。"
   },
   "problem": {
-    "en": "Valuable ML engineering heuristics from lectures, essays, and code walkthroughs are scattered across hours of video and posts—while many online summaries turn them into gimmicky persona prompts.",
-    "zh": "大量高价值的机器学习工程经验散落在长达数十小时的讲座、博客与代码演示中，而网上常见整理往往流于华而不实的角色扮演提示词。"
+    "en": "Useful ML engineering practices from lectures, essays, and code walkthroughs are scattered across hours of video and posts, while many online summaries turn them into persona prompts.",
+    "zh": "很多实用的机器学习工程经验散落在数十小时的讲座、博客和代码演示里，而网上常见的整理大多写成了角色扮演式提示词。"
   },
   "approach": {
-    "en": "Extracted and verified core engineering recipes—training debugging checklists, march-of-nines reliability targets, minimal-baseline-first discipline, and practical agent loops—into a structured bilingual MIT toolkit.",
-    "zh": "以纯工程视角核查并提炼核心方法：训练调试清单、可靠性量级拆解、最小基线优先原则及实用 Agent 协作回路，整理为结构化中英双语 MIT 工具集。"
+    "en": "Extracted and checked the core engineering practices—training debugging checklists, march-of-nines reliability targets, minimal-baseline-first habits, and practical agent loops—into a bilingual MIT reference.",
+    "zh": "从工程角度核对并整理核心方法，包括训练调试清单、可靠性量级拆解、从最小基线起步的做法，以及实用的 Agent 协作回路，以中英双语和 MIT 协议开源。"
   },
   "outcome": {
-    "en": "Serves as a concise, verified engineering reference that developers and coding agents can consult directly during model training and system design.",
-    "zh": "成为开发者与编程智能体在模型训练及系统设计时可直接查阅的精炼工程参考库。"
+    "en": "Gives developers and coding agents a concise engineering reference to consult during model training and system design.",
+    "zh": "供开发者和编程智能体在模型训练与系统设计时直接查阅。"
   },
   "bullets": [
     {
-      "en": "Purely practical engineering distillation—explicitly avoids persona roleplay in favor of verifiable checklists.",
-      "zh": "坚持纯实用工程导向，拒绝角色扮演，只沉淀可落地的核查清单与模式。"
+      "en": "Focused strictly on verifiable checklists and engineering patterns rather than persona roleplay.",
+      "zh": "只整理可直接核对的工程清单与实践模式，不做角色扮演。"
     },
     {
-      "en": "Covers training recipes, march-of-nines reliability framing, minimal-implementation discipline, and LLM/agent workflows.",
-      "zh": "完整覆盖训练配方、可靠性进军框架、极简实现哲学与 LLM/Agent 实用模式。"
+      "en": "Covers training recipes, march-of-nines reliability targets, minimal-baseline discipline, and LLM/agent workflows.",
+      "zh": "覆盖训练配方、可靠性目标拆解、最小基线原则和 LLM / Agent 实用工作流。"
     },
     {
-      "en": "Bilingual English/Chinese reference packaged under MIT license.",
-      "zh": "中英双语编写，MIT 协议开源维护。"
+      "en": "Bilingual English/Chinese reference released under the MIT license.",
+      "zh": "中英双语编写，采用 MIT 开源协议。"
     }
   ],
   "metrics": [

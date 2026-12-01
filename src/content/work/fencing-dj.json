@@ -15,20 +15,20 @@
     "zh": "Data Journalism in Fencing（击剑数据新闻专栏）"
   },
   "subtitle": {
-    "en": "Founded an independent data-journalism publication analyzing international sabre/fencing bout telemetry, touch-tempo distributions, and Olympic/NCAA qualification trends across 5 channels.",
-    "zh": "创立专注于击剑赛事表现与技战术量化分析的数据新闻专栏，自建回合级数据集与可视化图表，跨 5 大内容平台分发并获 13,900+ 阅读。"
+    "en": "Independent data-journalism publication analyzing international sabre and fencing bout data, touch-tempo patterns, and Olympic/NCAA qualification trends across 5 platforms.",
+    "zh": "独立创办的击剑数据新闻专栏，自建回合级数据集与可视化图表，分析赛事技战术和晋级趋势，在 5 个平台同步发布并获得 13,900+ 阅读。"
   },
   "problem": {
-    "en": "Competitive fencing analytics rarely move beyond final bout scores, leaving tempo shifts, score-state risk profiles, and referee/pistoning patterns invisible to athletes and fans.",
-    "zh": "传统击剑报道大多停留在终盘比分，缺乏对交锋节奏、关键分风险决策与国际裁判判罚趋势的颗粒度数据拆解。"
+    "en": "Most fencing coverage stops at final bout scores, leaving tempo shifts, score-state risk choices, and refereeing patterns invisible to athletes and fans.",
+    "zh": "常见的击剑报道大多停留在最终比分，很少用数据拆解交锋节奏、关键分决策和国际裁判的判罚趋势。"
   },
   "approach": {
-    "en": "Combined domain expertise as a former Canadian national sabre team member and 3-year Northwestern NCAA D1 athlete with custom bout-tagging schemas (action, distance, tempo, score state) and multi-platform visual storytelling.",
-    "zh": "结合自身前加拿大国家佩剑队队员与西北大学 NCAA D1 三年校队经历，设计回合标注框架（动作、距离、节奏、比分状态），并以数据叙事在 Substack、X、Instagram、Threads 与 Bluesky 同步分发。"
+    "en": "Paired my background as a former Canadian national sabre team member and 3-year Northwestern NCAA D1 fencer with custom bout-tagging schemas (action, distance, tempo, score state) and visual stories across Substack, X, Instagram, Threads, and Bluesky.",
+    "zh": "结合自己前加拿大国家佩剑队队员和西北大学 NCAA D1 三年校队经历，设计回合标注框架（动作、距离、节奏、比分状态），在 Substack、X、Instagram、Threads 和 Bluesky 上持续发布数据报道。"
   },
   "outcome": {
-    "en": "Surpassed 13,900+ cumulative reads and achieved +280% follower growth within a two-week cross-channel distribution experiment.",
-    "zh": "累计突破 13,900+ 次深度阅读，并在为期两周的多平台分发与版式实验中实现关注者 +280% 增长。"
+    "en": "Passed 13,900+ total reads and grew Instagram followers by +280% during a two-week cross-platform distribution experiment.",
+    "zh": "累计阅读超过 13,900 次，并在为期两周的多平台分发与版式测试中实现关注者增长 +280%。"
   },
   "bullets": [],
   "metrics": [
@@ -43,14 +43,14 @@
       "value": "+280%",
       "label": {
         "en": "2-Week Audience Growth",
-        "zh": "两周受众增长率"
+        "zh": "两周受众增长"
       }
     },
     {
       "value": "5 Channels",
       "label": {
         "en": "Substack · IG · X · Threads · Bsky",
-        "zh": "五端同步分发矩阵"
+        "zh": "5 个平台同步发布"
       }
     }
   ],

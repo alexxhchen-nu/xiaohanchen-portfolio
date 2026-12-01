@@ -12,36 +12,36 @@
   },
   "title": {
     "en": "Design & Engineering Studio Suite — Isolated Multi-Agent Plugin",
-    "zh": "Design & Engineering Studio Suite — 隔离式多智能体设计工程插件"
+    "zh": "Design & Engineering Studio Suite — 独立上下文的多智能体设计工程插件"
   },
   "subtitle": {
-    "en": "Registers 4 isolated specialist subagents, 1 thin orchestrator skill, and 3 on-demand routing rules to unify multi-source UI inspiration and blind design/code critique without bloating main context.",
-    "zh": "一键注册 4 个隔离专职子代理、1 套轻量总控技能与 3 条按需路由规则，在不污染主上下文的前提下打通多源设计灵感与盲测评审流程。"
+    "en": "Plugin with 4 isolated specialist subagents and 3 on-demand routing rules for blind UI critique and code review.",
+    "zh": "含 4 个独立上下文子代理和 3 条按需路由规则的插件，把设计收集与盲测评审和主对话隔开。"
   },
   "problem": {
-    "en": "Loading large design libraries, visual critique rubrics, and code-review checklists directly into a single agent session rapidly exhausts context windows and biases self-review.",
-    "zh": "在单个智能体会话中同时塞入大量设计素材库、视觉审查规则与代码评审清单，会迅速耗尽上下文窗口并导致严重的自评偏差。"
+    "en": "Loading design libraries, visual critique rubrics, and code-review checklists into one agent session quickly fills the context window and biases self-review.",
+    "zh": "把大量设计素材库、视觉审查规则和代码评审清单塞进同一个对话里，很快就会耗尽上下文窗口，也会让模型在自评时产生偏差。"
   },
   "approach": {
-    "en": "Architected a lightweight plugin that delegates UX probing, visual critique, and code review to 4 isolated specialist subagents governed by 3 on-demand routing rules and 1 thin orchestrator.",
-    "zh": "设计轻量插件架构，通过 1 套薄总控与 3 条按需触发规则，将 UX 探针、视觉盲评与代码审计分派给 4 个独立上下文的专职子代理执行。"
+    "en": "Built a lightweight plugin that routes UX checks, visual critique, and code review to 4 isolated specialist subagents using 3 on-demand rules and 1 thin orchestrator.",
+    "zh": "设计了一套轻量插件，用 1 个薄总控和 3 条按需触发规则，把 UX 检查、视觉盲评和代码审查分派给 4 个上下文彼此隔离的专职子代理。"
   },
   "outcome": {
-    "en": "Installs in under 60 seconds with bilingual English/Chinese documentation, keeping main engineering sessions fast while preserving strict blind-review separation.",
-    "zh": "60 秒内完成安装并附带中英双语说明，在保持主开发会话轻快的同时确保严格的盲测隔离。"
+    "en": "Installs in under 60 seconds with bilingual English/Chinese docs, keeping main engineering sessions lean while preserving strict blind-review separation.",
+    "zh": "不到 60 秒就能完成安装，带中英双语文档，既保持主开发会话轻快，又保证评审时的盲测隔离。"
   },
   "bullets": [
     {
-      "en": "4 permanently registered isolated specialist subagents preventing context bloat and self-review bias.",
-      "zh": "永久注册 4 个独立上下文的专职子代理，避免上下文膨胀与自审偏差。"
+      "en": "4 permanently registered specialist subagents with separate contexts to prevent context bloat and self-review bias.",
+      "zh": "永久注册 4 个上下文独立的专职子代理，避免上下文膨胀和自审偏差。"
     },
     {
-      "en": "1 thin orchestrator skill + 3 on-demand routing rules activating inspiration and critique only when needed.",
-      "zh": "1 套轻量编排技能搭配 3 条按需路由规则，仅在需要时拉起素材与评审模块。"
+      "en": "1 thin orchestrator skill plus 3 on-demand routing rules that load inspiration and critique modules only when needed.",
+      "zh": "1 套轻量编排技能配合 3 条按需路由规则，只在需要时调用素材和评审模块。"
     },
     {
       "en": "Under-1-minute install path with full English and Simplified Chinese documentation.",
-      "zh": "一分钟内极速安装，提供完整中英双语文档。"
+      "zh": "一分钟内完成安装，提供完整中英双语文档。"
     }
   ],
   "metrics": [

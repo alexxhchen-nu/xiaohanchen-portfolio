@@ -15,33 +15,33 @@
     "zh": "SpeakEasy — 实时中英双语 AI 定性访谈与结构化洞察工作台"
   },
   "subtitle": {
-    "en": "Zero-raw-audio-retention browser voice interviewer with explicit listening → thinking → speaking turn state machine and SQLite field extraction.",
-    "zh": "零原始录音留存的浏览器实时语音访谈系统：显式监听/思考/发言状态机与 SQLite 结构化字段落库。"
+    "en": "Browser voice interviewer that saves no raw audio, controls speaking turns explicitly, and writes structured answers to SQLite.",
+    "zh": "不保存原始录音的浏览器语音访谈工具：显式控制对话轮次，只把结构化答案写入 SQLite。"
   },
   "problem": {
-    "en": "Qualitative and market researchers spend hours conducting repetitive intake interviews, yet off-the-shelf voice bots hallucinate follow-ups, leak API secrets to the browser, or store sensitive raw audio without granular consent.",
-    "zh": "定性与市场研究人员在重复性访谈上耗时巨大，而常见语音机器人容易跑题追问、在前端暴露密钥，或未经细粒度授权留存敏感原始音频。"
+    "en": "Qualitative and market researchers spend hours on repetitive intake interviews, while off-the-shelf voice bots often drift off-topic, expose API keys in the browser, or record raw audio without clear consent.",
+    "zh": "定性和市场研究人员在重复性访谈上耗时很多，但常见语音机器人容易跑题追问、在前端暴露密钥，或者在缺少明确授权的情况下保存敏感录音。"
   },
   "approach": {
-    "en": "Built a FastAPI + LiveKit Cloud WebRTC architecture where short-lived participant tokens dispatch a Python voice worker holding an isolated RESEARCH_DATA_SECRET. Session recording is disabled at the room level; only confirmed structured answers persist to local SQLite with resumable interview tokens.",
-    "zh": "采用 FastAPI + LiveKit WebRTC 架构：前端仅获取短期房间令牌，由独立 Python 语音 Worker 持有 RESEARCH_DATA_SECRET 写库；房间级禁用原始录音，仅将确认后的结构化字段写入本地 SQLite，并支持中断续访与一键导出 CSV/JSON。"
+    "en": "Built a FastAPI + LiveKit Cloud WebRTC setup where the browser receives only a short-lived room token and a separate Python voice worker holds RESEARCH_DATA_SECRET to write data. Room recording is turned off; only confirmed structured answers are saved to local SQLite with resumable session tokens.",
+    "zh": "采用 FastAPI 和 LiveKit WebRTC 架构：前端只拿短期房间令牌，由独立的 Python 语音 Worker 持有 RESEARCH_DATA_SECRET 写入数据；房间级关闭原始录音，只把确认后的结构化字段存入本地 SQLite，并支持中断续访和导出 CSV / JSON。"
   },
   "outcome": {
-    "en": "Connects research-goal setup, dynamic bilingual interview moderation, live speaker-labeled captions, and structured CSV/JSON synthesis in a single reproducible local session.",
-    "zh": "在单次会话内打通“研究目标定义 → 访谈提纲生成 → 中英实时语音追问 → 结构化洞察报告与 CSV/JSON 导出”全流程。"
+    "en": "Connects research-goal setup, bilingual voice moderation, live speaker-labeled captions, and structured CSV/JSON export in one reproducible local session.",
+    "zh": "在单次本地会话里完成研究目标设定、访谈提纲生成、中英实时语音追问，并导出结构化整理结果与 CSV / JSON。"
   },
   "bullets": [
     {
-      "en": "Explicit 3-state turn controller (listening → thinking → speaking) with real-time Interviewer / Participant transcription.",
-      "zh": "显式三态轮次状态机（Listening → Thinking → Speaking），配实时角色标注字幕流。"
+      "en": "Explicit 3-state turn controller (listening → thinking → speaking) with live Interviewer / Participant captions.",
+      "zh": "显式三态轮次控制（监听 → 思考 → 发言），附带实时角色标注字幕。"
     },
     {
-      "en": "Strict secret isolation: browser receives scoped room token only; worker writes structured fields via server-only secret.",
-      "zh": "严格密钥隔离：浏览器仅持受限房间 Token，仅后端 Worker 具备结构化答案写入权限。"
+      "en": "Secret isolation: the browser only receives a scoped room token, while the backend worker writes structured fields with a server-only secret.",
+      "zh": "密钥隔离：浏览器只持受限房间 Token，只有后端 Worker 能写入结构化答案。"
     },
     {
-      "en": "Privacy-by-default: raw audio recording disabled; supports resumable session IDs and instant JSON/CSV export.",
-      "zh": "默认隐私保护：关闭原始音频录制，支持会话断点恢复与单场 JSON/CSV 导出。"
+      "en": "Privacy by default: raw audio recording is disabled, with resumable session IDs and direct JSON/CSV export.",
+      "zh": "默认关闭原始录音，支持会话中断恢复和单场 JSON / CSV 导出。"
     }
   ],
   "metrics": [

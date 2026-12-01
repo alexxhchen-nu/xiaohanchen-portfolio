@@ -11,37 +11,37 @@
     "zh": "生产级管线 · 日均万级视频能力"
   },
   "title": {
-    "en": "Headless Short-Video & Hotlist Archival Pipeline (Douyin / Channels)",
-    "zh": "无头短视频热榜流式归档与跨平台内容计算管线"
+    "en": "Automated Short-Video & Hotlist Archival Pipeline (Douyin / Channels)",
+    "zh": "短视频热榜自动归档与跨平台内容分析管线（抖音 / 微信视频号）"
   },
   "subtitle": {
-    "en": "Zero-local-storage daily collection streaming up to 10,000 trending videos/day (50 keywords × 200 videos) directly from CDN through Cloudflare Workers into R2, plus 3,000-video comparative coding.",
-    "zh": "零本地存储占用的自动化采集管线：支持 50 关键词 × 200 条视频通过 Cloudflare Workers 直传 R2，并支撑 3,000 条微信视频号与抖音跨平台实证编码。"
+    "en": "Streams up to 10,000 trending videos/day straight into Cloudflare R2 with zero local disk use, plus a 3,000-video comparative study.",
+    "zh": "每天最多把 10,000 条热门视频直传 Cloudflare R2，不占本地硬盘，并支撑 3,000 条视频的跨平台对比。"
   },
   "problem": {
-    "en": "Short-video platforms rotate trending rankings hourly and throttle naive scrapers, while downloading hundreds of gigabytes locally exhausts lab disk space and breaks reproducibility.",
-    "zh": "短视频热榜按小时剧烈轮动且反爬严格，传统本地下载动辄占用数百 GB 磁盘与带宽，难以支撑长周期纵向计算传播学观测。"
+    "en": "Short-video platforms rotate trending lists hourly and throttle naive scrapers, while saving hundreds of gigabytes locally fills lab disks and makes long-term tracking hard to reproduce.",
+    "zh": "短视频热榜按小时轮动且反爬严格，如果把几百 GB 视频直接下载到本地，很快会占满实验室硬盘，也难以长期复现和持续观测。"
   },
   "approach": {
-    "en": "Engineered a Playwright headless orchestrator with O(1) startup R2 key deduplication and 20-way concurrent Cloudflare Edge Worker streaming straight to R2 buckets, paired with scheduled archival and transcript/visual-pace analysis.",
-    "zh": "采用 Playwright 无头编排器配合启动期 O(1) 内存级 R2 键去重，由 20 路并发 Cloudflare Edge Worker 将视频流从源 CDN 直传 R2 对象存储，实现零本地落盘与断点续传。"
+    "en": "Built a Playwright orchestrator with O(1) in-memory R2 key deduplication and 20 concurrent Cloudflare Worker streams that move video directly from source CDNs into R2 buckets, paired with scheduled manifests and transcript/pacing analysis.",
+    "zh": "用 Playwright 做后台采集编排，启动时先在内存里按 R2 键完成 O(1) 去重，再由 20 路并发 Cloudflare Worker 把视频流直接从源 CDN 转存到 R2，不占本地硬盘并支持断点续传。"
   },
   "outcome": {
-    "en": "Sustains automated longitudinal capture with full CSV manifests and powered a 3,000-video comparative study across WeChat Channels and Douyin examining pacing, transcripts, and engagement.",
-    "zh": "稳定输出结构化 CSV 元数据清单，并支撑完成覆盖 3,000 条视频的微信视频号 vs. 抖音叙事节奏、字幕话题与互动表现对比研究。"
+    "en": "Keeps automated longitudinal capture running with clean CSV manifests and supported a 3,000-video study comparing editing pace, transcripts, and engagement across WeChat Channels and Douyin.",
+    "zh": "持续输出结构化 CSV 元数据清单，并支撑完成 3,000 条视频的微信视频号与抖音对比研究，分析剪辑节奏、字幕主题和互动表现。"
   },
   "bullets": [
     {
-      "en": "20 concurrent Cloudflare Worker streams achieve zero local storage footprint (~100 GB/day capacity directly to R2).",
-      "zh": "20 路 Cloudflare Worker 边缘并发直传 R2，本地磁盘与下行带宽占用趋近于零。"
+      "en": "20 concurrent Cloudflare Worker streams handle up to ~100 GB/day directly into R2 with virtually no local disk usage.",
+      "zh": "20 路 Cloudflare Worker 边缘并发直传 R2，日均容量约 100 GB，本地磁盘和下行带宽占用接近零。"
     },
     {
-      "en": "O(1) in-memory deduplication against existing R2 keys ensures idempotent, resumable scheduled runs.",
-      "zh": "启动时单次列举 R2 键完成 O(1) 内存去重，支持定时重跑与自动跳过已归档视频。"
+      "en": "Startup O(1) deduplication against existing R2 keys makes scheduled runs idempotent and safe to resume.",
+      "zh": "启动时一次性列举 R2 键做 O(1) 内存去重，定时重跑会自动跳过已归档视频。"
     },
     {
-      "en": "Paired with a 3,000-video multimodal coding workflow analyzing editing pace, visual tone, and topic distributions.",
-      "zh": "配套 3,000 条跨平台短视频抽样、字幕提取、剪辑节奏编码与互动回归分析工作流。"
+      "en": "Paired with a 3,000-video coding workflow covering editing pace, visual tone, transcripts, and topic distributions.",
+      "zh": "配套 3,000 条跨平台视频的抽样、字幕提取、剪辑节奏编码与互动回归分析流程。"
     }
   ],
   "metrics": [

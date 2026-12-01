@@ -11,37 +11,37 @@
     "zh": "已开源 · 中英双语"
   },
   "title": {
-    "en": "README Orchestrator — Intelligent Design Router & 100-Point Auditor",
-    "zh": "README Orchestrator — 智能 README 视觉路由、蓝图库与百点审计总控台"
+    "en": "README Orchestrator — Design Router & 100-Point README Auditor",
+    "zh": "README Orchestrator — README 风格路由、模板库与 100 分审计工具"
   },
   "subtitle": {
-    "en": "Routes open-source repositories to project-native visual blueprints and audits finished READMEs across a 100-point six-dimension rubric for Agent Skills runtimes.",
-    "zh": "面向 Agent Skills 运行时的智能 README 视觉路由、组件蓝图库与 100 分六维审计总控台，帮助开源项目快速建立清晰可读的门面文档。"
+    "en": "Matches open-source repos to fitting visual layouts and scores finished READMEs on a 100-point six-dimension rubric inside Agent Skills runtimes.",
+    "zh": "面向 Agent Skills 运行时的 README 排版工具：根据仓库类型匹配视觉模板，并用 100 分六维量表检查成稿可读性。"
   },
   "problem": {
-    "en": "Technical repositories often suffer from either barren text walls or generic badge clutter, and coding agents lack a structured rubric to route visual themes and verify legibility.",
-    "zh": "大量技术仓库要么是毫无层次的纯文字墙，要么堆满千篇一律的徽章；编程智能体也缺乏结构化的视觉路由与可读性量化评估标准。"
+    "en": "Open-source repositories often end up as walls of plain text or cluttered rows of badges, and coding agents lack a structured rubric to pick layouts and check readability.",
+    "zh": "不少技术仓库的 README 要么是密密麻麻的纯文字墙，要么堆满千篇一律的徽章；编程智能体也缺少一套清晰的规则来选版式和查可读性。"
   },
   "approach": {
-    "en": "Built a Python-backed router and component blueprint library paired with a 100-point six-dimension rubric auditor that evaluates value clarity, proof placement, SVG craftsmanship, and copyable onboarding.",
-    "zh": "构建基于 Python 的视觉主题路由器、可复用组件蓝图库与 100 分六维审计器，从价值传达、首屏实证、SVG 规范与上手路径等维度给出可量化反馈。"
+    "en": "Built a Python theme router, reusable SVG and Markdown layout blueprints, and a 100-point six-dimension auditor that checks value clarity, proof placement, SVG hygiene, and copyable setup steps.",
+    "zh": "用 Python 写了视觉主题路由、可复用的 SVG 与 Markdown 组件模板，以及一套 100 分六维审计器，从价值说明、首屏证据、SVG 规范和上手步骤四个方面给出具体检查结果。"
   },
   "outcome": {
-    "en": "Ships as a reusable Agent Skill with bilingual English/Chinese documentation and attribution registry, actively used across multiple open-source repositories.",
-    "zh": "以可复用 Agent Skill 形态开源，附带中英双语文档与致谢清单，并已应用于多个公开仓库的 README 升级实践。"
+    "en": "Shipped as a reusable Agent Skill with bilingual English/Chinese docs and an attribution registry, used across multiple open-source repositories.",
+    "zh": "以可复用的 Agent Skill 形态开源，带中英双语文档和致谢清单，已用于多个公开仓库的 README 改版。"
   },
   "bullets": [
     {
-      "en": "Theme router matching repository categories (CLI, AI systems, research, design tools) to project-native visual grammars.",
-      "zh": "根据仓库类型（CLI、AI 系统、科研工具、设计资源）自动匹配原生视觉语法。"
+      "en": "Theme router that pairs repo types (CLI, AI systems, research, design tools) with fitting visual layouts.",
+      "zh": "按仓库类型（CLI、AI 系统、科研工具、设计资源）匹配对应的版式风格。"
     },
     {
-      "en": "Reusable SVG & Markdown component blueprint library designed for GitHub CSP constraints.",
-      "zh": "面向 GitHub 安全策略打造的可复用 SVG 与 Markdown 组件蓝图库。"
+      "en": "Reusable SVG and Markdown component blueprints built to work within GitHub's CSP rules.",
+      "zh": "符合 GitHub 安全策略（CSP）的可复用 SVG 与 Markdown 组件模板库。"
     },
     {
-      "en": "100-point six-dimension rubric auditor catching structural gaps before publishing.",
-      "zh": "内置 100 分六维审计器，发布前自动发现信息架构与视觉可读性短板。"
+      "en": "100-point six-dimension rubric auditor that flags structural and readability gaps before publishing.",
+      "zh": "100 分六维审计器，发布前自动标出信息结构和可读性短板。"
     }
   ],
   "metrics": [

@@ -3,12 +3,12 @@
   "nameNick": "(Alex)",
   "nameSuffix": "Chen",
   "role": {
-    "en": "Data journalist & computational builder",
-    "zh": "数据记者 / 计算型开发者"
+    "en": "Data journalist & software builder",
+    "zh": "数据记者 / 工具与数据开发者"
   },
   "lead": {
-    "en": "I build provenance-first AI tools, archival data pipelines and leakage-audited research systems, so every claim traces back to evidence.",
-    "zh": "我构建溯源优先的 AI 工具、档案数据管线与经过泄露审计的研究系统，让每一条结论都能追溯到证据。"
+    "en": "I build source-traceable AI tools, archival data pipelines, and audited research systems—so every claim leads back to evidence.",
+    "zh": "我做可溯源的 AI 工具、档案数据管线和可核验的研究系统，让每一条结论都能追回原始证据。"
   },
   "meta": {
     "en": "Northwestern University · Medill ’27 · HCI Certificate",
@@ -17,6 +17,6 @@
   "email": "alexchen2027@u.northwestern.edu",
   "contactNote": {
     "en": "Open to internships and research collaborations. View full CV at /cv.",
-    "zh": "欢迎实习与科研合作，完整简历可直接访问 /cv 查看或打印导出 PDF。"
+    "zh": "欢迎实习与科研合作，完整简历可在 /cv 查看或导出 PDF。"
   }
 }

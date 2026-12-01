@@ -15,33 +15,33 @@
     "zh": "Untangle — 考古发掘报告结构化核验与三维重建工作台"
   },
   "subtitle": {
-    "en": "Next-generation full-stack evolution of archaeo-tomb-parser: transforms Chinese excavation PDFs via MinerU into side-by-side verified tomb tables, GIS site maps, and rotatable 3D models.",
-    "zh": "archaeo-tomb-parser 的新一代全栈升级版：通过 MinerU 将中文田野考古报告（含低清扫描件）转化为逐段对照核验的墓葬表、GIS 遗址图与可旋转 3D 模型。"
+    "en": "Turns Chinese excavation PDFs (via MinerU) into source-checked tomb tables, GIS site maps, and rotatable 3D models.",
+    "zh": "用 MinerU 解析中文考古报告，输出可逐段核对原文的墓葬表、GIS 遗址图和可旋转 3D 模型。"
   },
   "problem": {
-    "en": "Archaeological dimensions and grave-goods inventories are locked inside dense Chinese monographs and degraded PDF scans; generic LLM extraction silently blurs recorded measurements with geometric guesses.",
-    "zh": "大量中国考古墓葬尺寸与随葬品数据深埋在排版复杂的发掘报告和低质量扫描 PDF 中；通用大模型抽取极易混淆“原文实测值”与“模型推断值”。"
+    "en": "Tomb measurements and grave-goods inventories are locked inside dense Chinese monographs and low-resolution PDF scans, while generic LLM extraction blurs recorded measurements with model guesses.",
+    "zh": "大量中国考古墓葬尺寸和随葬品数据分散在排版复杂的发掘报告和低清扫描 PDF 里；通用大模型抽取很容易把“原文实测值”和“模型推断值”混在一起。"
   },
   "approach": {
-    "en": "Evolved the earlier archaeo-tomb-parser (CLI, MCP server, Obsidian plugin) into Untangle—a unified Python + web workbench linking every extracted tomb field directly to source paragraphs with strict Explicit / Inferred / Unextracted provenance tags.",
-    "zh": "在早期 archaeo-tomb-parser（CLI、MCP Server、Obsidian 插件）基础上重构升级为 Untangle 一体化工作台，将每条墓葬字段与原文段落双向锚定，严格区分“原文有 / 推断待核 / 未抽取”。"
+    "en": "Rebuilt the earlier archaeo-tomb-parser (CLI, MCP server, Obsidian plugin) into Untangle, a unified Python and web workbench that links each extracted field back to its source paragraph and tags it as Explicit, Inferred, or Unextracted.",
+    "zh": "在早期 archaeo-tomb-parser（CLI、MCP Server、Obsidian 插件）基础上重构出 Untangle 一体化工作台，把每条墓葬字段和原文段落双向对应，并标明“原文有 / 推断待核 / 未抽取”。"
   },
   "outcome": {
-    "en": "Enables humanities scholars without coding backgrounds to verify extracted tomb records against original text and export GLB 3D morphology models and multi-site GIS maps in one copyright-clean open-source workflow.",
-    "zh": "让无编程背景的考古与人文学者也能边对照原文边核验数据，在严格版权合规的开源流程中一键生成三维 GLB 墓葬模型与多遗址 GIS 地图。"
+    "en": "Lets humanities scholars without coding backgrounds verify tomb records against the source text and export GLB 3D models and multi-site GIS maps in a copyright-clean open-source workflow.",
+    "zh": "让没有编程背景的考古和人文学者也能对照原文核验数据，在版权合规的开源流程里导出 GLB 三维墓葬模型和多遗址 GIS 地图。"
   },
   "bullets": [
     {
-      "en": "Successor to archaeo-tomb-parser: consolidates MinerU OCR layout recovery, side-by-side source verification, GIS mapping, and 3D tomb modelling into one cohesive workspace.",
-      "zh": "全面承接并升级 archaeo-tomb-parser：整合 MinerU OCR 版面恢复、原文逐段核验、GIS 遗址成图与三维墓葬建模。"
+      "en": "Replaces the fragmented v1 workflow by bringing MinerU OCR layout recovery, side-by-side text verification, GIS mapping, and 3D tomb modeling into one workspace.",
+      "zh": "把 MinerU OCR 版面恢复、原文逐段核验、GIS 遗址成图和三维墓葬建模整合进同一个工作台。"
     },
     {
-      "en": "Pairs cleanly with Inkstone Workspace (parallel Simplified/Traditional Chinese Obsidian starter vault) and legacy CLI / MCP surfaces.",
-      "zh": "与独立配套库 Inkstone Workspace（简繁双语 Obsidian 考古起始库）及原有 CLI / MCP 接口无缝衔接。"
+      "en": "Works alongside Inkstone Workspace (a Simplified/Traditional Chinese Obsidian starter vault) and the earlier CLI and MCP tools.",
+      "zh": "可配合独立的 Inkstone Workspace（简繁双语 Obsidian 考古模板库）以及原有 CLI、MCP 工具使用。"
     },
     {
-      "en": "Strict copyright hygiene: public repository strips third-party copyrighted book scans and ships pure extraction schemas plus synthetic demos.",
-      "zh": "严格版权合规：公开仓库剥离受版权保护的田野扫描图与原书全文，仅交付纯净解析架构与合成示例。"
+      "en": "Copyright-clean repository: copyrighted field scans and full book text are stripped out, shipping only extraction schemas and synthetic demos.",
+      "zh": "严格遵守版权边界：公开仓库不含受版权保护的扫描图和原书全文，只提供解析架构与合成示例。"
     }
   ],
   "metrics": [

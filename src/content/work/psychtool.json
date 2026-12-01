@@ -12,36 +12,36 @@
   },
   "title": {
     "en": "psychtool — Source-Traceable Clinical Background Writing Workspace",
-    "zh": "psychtool — 句级溯源与多信息源冲突保留的临床背景写作工作台"
+    "zh": "psychtool — 可逐句溯源、保留多方分歧的临床背景写作工作台"
   },
   "subtitle": {
-    "en": "Built for non-technical clinical trainees (synthetic materials only): preserves who said what, when, and with what certainty via SQLite cross-case FK isolation and atomic stale-claim cascades.",
-    "zh": "面向非技术背景临床培训生（仅限合成材料验证）：以 SQLite 复合外键阻断串案与原子级失效连锁，在起草时严格保留“谁在何时、以何种确定性说了什么”。"
+    "en": "Local clinical writing workspace (synthetic data only) with SQLite cross-case isolation and automatic re-review when sources change.",
+    "zh": "临床背景写作工作台（仅限合成材料）：用 SQLite 复合外键防串案，改证据时自动标出待核段落。"
   },
   "problem": {
-    "en": "Youth, caregiver, and teacher informants correlate only weakly-to-moderately in clinical assessments. Standard LLM summarizers flatten these discrepancies, bleed sibling history into the client, or rewrite \"not mentioned\" into \"negative.\"",
-    "zh": "青少年自述、照护者与教师报告在临床评估中往往仅呈低到中等相关；通用大模型摘要会自动抹平时间线分歧、把兄弟姐妹病史张冠李戴给受评者，或把“未提及”篡改为“阴性”。"
+    "en": "Youth, caregiver, and teacher reports correlate only weakly to moderately in clinical assessments. Standard LLM summarizers smooth over those disagreements, mix sibling history into the client's record, or turn \"not mentioned\" into \"negative.\"",
+    "zh": "青少年自述、照护者和教师报告在临床评估中往往只有低到中等相关。通用大模型做摘要时，容易抹平时间线分歧、把兄弟姐妹的病史安到受评者头上，或者把“未提及”改写成“阴性”。"
   },
   "approach": {
-    "en": "3-pane FastAPI + React/SQLite architecture (Sections | Draft | Source Cards) governed by 23 Architecture Decision Records (ADRs): loopback-only binding, session token + CSP headers, cloud-sync folder refusal, hash-chained audit_log, and transactional stale-claim cascades.",
-    "zh": "采用 FastAPI + React + 单库 SQLite 三栏工作台（章节｜草稿｜来源卡），沉淀 23 份架构决策记录（ADR）：仅绑定 Loopback、会话级 Token 与严格 CSP、拒绝云同步目录、哈希链审计日志，以及单事务内“改源即降级待核”连锁。"
+    "en": "Built a 3-pane FastAPI + React + SQLite workspace (Sections | Draft | Source Cards) guided by 23 Architecture Decision Records (ADRs): loopback-only binding, session token and CSP headers, refusal to open inside cloud-sync folders, a hash-chained audit_log, and transactional stale-claim cascades.",
+    "zh": "用 FastAPI、React 和单库 SQLite 搭建三栏工作台（章节｜草稿｜来源卡），整理了 23 份架构决策记录（ADR）：只监听本地回环、带会话 Token 和严格 CSP、拒绝打开云盘同步目录、记录哈希链审计日志，并在单个事务里实现“证据改动即退回待核”。"
   },
   "outcome": {
-    "en": "Every factual draft sentence links to active same-case evidence before prose is finalized; diagnostic and treatment sections remain strictly human-authored, verified by a Playwright E2E security suite and trilingual documentation.",
-    "zh": "草稿中每句事实陈述均绑定同案有效证据，无出处的句子自动标为 Unverified；诊断、量表解释与治疗决策强制由人工完成，配套 Playwright 安全端到端测试与简繁英三语文档。"
+    "en": "Every factual sentence in a draft links to active same-case evidence (ungrounded lines are marked Unverified), while diagnostic and treatment sections stay strictly human-authored—verified with a Playwright E2E security suite and trilingual docs.",
+    "zh": "草稿里每句事实陈述都绑定同案有效证据，没有出处的句子自动标为 Unverified；诊断、量表解释和治疗决策强制由人工撰写，并配有 Playwright 安全端到端测试和简繁英三语文档。"
   },
   "bullets": [
     {
-      "en": "Database-level cross-case isolation via composite foreign keys (claim_evidence schema v7) blocking prompt-injection bleed.",
-      "zh": "数据库层复合外键（claim_evidence v7）从结构上阻断跨个案引用与提示词注入串案。"
+      "en": "Database-level cross-case isolation via composite foreign keys (claim_evidence schema v7) blocks prompt-injection bleed across cases.",
+      "zh": "在数据库层用复合外键（claim_evidence v7）隔离不同个案，从结构上防止提示词注入导致串案。"
     },
     {
-      "en": "Atomic invalidation cascade (ADR 0018): editing a source classification resets dependent claims/paragraphs to Needs review in one SQLite transaction.",
-      "zh": "原子级更正连锁（ADR 0018）：上游证据分类变更时，同一事务内自动将下游陈述与已批段落退回 Needs review。"
+      "en": "Atomic invalidation cascade (ADR 0018): editing a source classification resets dependent claims and approved paragraphs to Needs review in one SQLite transaction.",
+      "zh": "原子级更正连锁（ADR 0018）：上游证据分类一旦改动，同一事务内自动把相关陈述和已通过段落退回 Needs review。"
     },
     {
-      "en": "Local security baseline (ADR 0011) + trilingual documentation (EN / 简体中文 / 繁體中文) scoped strictly to synthetic youth-background validation.",
-      "zh": "本地安全基线（ADR 0011）配合简繁英三语文档，明确限定仅使用合成青少年背景材料验证，不做临床诊断。"
+      "en": "Local security baseline (ADR 0011) and trilingual documentation (EN / 简体中文 / 繁體中文), scoped strictly to synthetic youth-background materials.",
+      "zh": "本地安全基线（ADR 0011）加简繁英三语文档，明确限定只用合成青少年背景材料验证，不做临床诊断。"
     }
   ],
   "metrics": [
