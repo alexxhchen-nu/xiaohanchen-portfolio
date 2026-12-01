@@ -2,6 +2,7 @@ import './CasePage.css';
 import CaseCover from './CaseCover';
 import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
+import { WorkIcon } from './ThemeIcons';
 
 export default function CasePage({ id, open }: { id: string; open: (id: string | null) => void }) {
   const { lang } = useLang();
@@ -18,6 +19,9 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
         <span aria-hidden="true">←</span> {en ? 'All work' : '全部作品'}
       </button>
       <p className="cp-kicker">
+        <span className="cp-kicker-icon" aria-hidden="true">
+          <WorkIcon id={w.id} size={16} />
+        </span>
         {w.no} · {t(w.tag, lang)}
       </p>
       <h1 className="cp-title">{t(w.title, lang)}</h1>

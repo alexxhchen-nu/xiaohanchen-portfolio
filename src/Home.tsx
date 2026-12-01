@@ -2,6 +2,7 @@ import './Home.css';
 import type { View } from './data';
 import { useContent } from './contentStore';
 import { PERSONAL_LINKS, t, useLang } from './i18n';
+import { GroupIcon, LinkIcon, SkillIcon, WorkIcon } from './ThemeIcons';
 
 const LINK_ZH: Record<string, string> = {
   Email: '邮箱',
@@ -43,11 +44,13 @@ export default function Home({
                     target={isMail ? undefined : '_blank'}
                     rel={isMail ? undefined : 'noopener noreferrer'}
                   >
+                    <LinkIcon label={l.label} size={14} className="hm-link-icon" />
                     {label} <span aria-hidden="true">↗</span>
                   </a>
                 );
               })}
               <a href="/cv">
+                <LinkIcon label="CV" size={14} className="hm-link-icon" />
                 {en ? 'CV' : '在线简历'} <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -63,6 +66,7 @@ export default function Home({
         {(['systems', 'journalism'] as const).map((g) => (
           <div key={g}>
             <h3 className="hm-group">
+              <GroupIcon group={g} size={15} className="hm-group-icon" />
               {g === 'systems'
                 ? en ? 'AI systems & data engineering' : 'AI 系统与数据工程'
                 : en ? 'Data journalism & research' : '数据新闻与研究'}
@@ -71,7 +75,12 @@ export default function Home({
               {work.filter((w) => w.group === g).map((cs) => (
                 <li key={cs.id}>
                   <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
-                    <span className="hm-row-no">{cs.no}</span>
+                    <span className="hm-row-id">
+                      <span className="hm-row-icon" aria-hidden="true">
+                        <WorkIcon id={cs.id} size={19} />
+                      </span>
+                      <span className="hm-row-no">{cs.no}</span>
+                    </span>
                     <span className="hm-row-main">
                       <strong>{t(cs.title, lang)}</strong>
                       <em>{t(cs.subtitle, lang)}</em>
@@ -155,7 +164,10 @@ export default function Home({
         <div className="hm-skills">
           {skills.map((c) => (
             <div key={c.id}>
-              <h3>{t(c.title, lang)}</h3>
+              <h3>
+                <SkillIcon id={c.id} size={16} className="hm-skill-icon" />
+                {t(c.title, lang)}
+              </h3>
               <p>{c.items.join(' · ')}</p>
             </div>
           ))}
