@@ -1,22 +1,22 @@
 {
-  "order": 61,
-  "no": "CS-07",
+  "order": 10,
+  "no": "CS-01",
   "group": "systems",
   "tag": {
     "en": "Computational Social Science · Discourse Graphs · ABM Simulation",
     "zh": "计算社会科学 · 话语图谱抽取 · 智能体社会仿真"
   },
   "status": {
-    "en": "Open-Source · MIT",
-    "zh": "已开源 · MIT"
+    "en": "Open-Source · MIT · v0.6.2 · Live Demo",
+    "zh": "已开源 · MIT · v0.6.2 · 在线演示"
   },
   "title": {
     "en": "AgoraIQ — Empirically Grounded Social Science & Counterfactual Simulation",
     "zh": "AgoraIQ — 实证驱动的计算社会科学与因果反事实仿真平台"
   },
   "subtitle": {
-    "en": "Spec-driven platform connecting automated qualitative coding, discourse graphs, empirical agent personas, and twin-world counterfactuals under risk-tiered guardrails.",
-    "zh": "面向计算社会科学的规范驱动平台：把自动定性编码、话语图谱抽取、实证智能体生成和双世界反事实仿真串成一个流程，内置分级安全护栏。"
+    "en": "Turns real interviews and public records into traceable, side-by-side baseline vs. intervention simulations; try it in the browser on 233 speaker turns from three U.S. congressional hearings on AI.",
+    "zh": "把真实访谈和公开资料变成可追溯的「基线 vs 干预」对照仿真；可在浏览器里直接体验，演示语料是三场美国国会 AI 听证会的 233 个发言轮次。"
   },
   "problem": {
     "en": "LLM-based social simulations often drift into free-form roleplay without grounding in coded data, making counterfactual claims impossible to audit or reproduce.",
@@ -32,38 +32,38 @@
   },
   "bullets": [
     {
-      "en": "Runs qualitative coding and discourse graph extraction first, so simulated agents are built from coded corpus evidence.",
-      "zh": "先做定性编码和话语图谱抽取，再据此生成有语料依据的仿真智能体。"
+      "en": "Each simulated agent is built from coded source text, and every finding links back to the exact quote.",
+      "zh": "仿真智能体由编码后的原文生成，每条发现都能链接回原话。"
     },
     {
-      "en": "Twin-world counterfactual runner for structured comparisons of policy or framing changes.",
-      "zh": "支持双世界因果反事实对照运行，方便对比不同议题框架或政策干预带来的变化。"
+      "en": "Zero-install live demo on GitHub Pages, plus a local 5-view workbench (`agora serve`) with source bundles, a provenance ledger, and human adjudication of coder disagreements followed by re-simulation.",
+      "zh": "GitHub Pages 上有零安装在线演示；另有本地 5 视图工作台（`agora serve`），包含来源包、来源追溯台账，以及对编码分歧的人工裁定和之后的重新仿真。"
     },
     {
-      "en": "Risk-tiered safety guardrails, MIT license, and automated GitHub Actions CI + Ruff checks.",
-      "zh": "内置分级安全护栏、MIT 开源协议，以及 GitHub Actions CI 和 Ruff 代码检查。"
+      "en": "Runs offline by default; optional live LLM coding and web readers use bring-your-own keys. README reports 599 tests passed on main (2026-12-06).",
+      "zh": "默认离线运行；可选的在线大模型编码和网页读取器使用自己的密钥。README 记录 main 上 599 项测试通过（2026-12-06）。"
     }
   ],
   "metrics": [
     {
-      "value": "Twin-World",
+      "value": "233",
       "label": {
-        "en": "Causal Counterfactuals",
-        "zh": "双世界因果对照"
+        "en": "Speaker Turns (Demo Corpus)",
+        "zh": "发言轮次（演示语料）"
       }
     },
     {
-      "value": "Risk-Tiered",
+      "value": "v0.6.2",
       "label": {
-        "en": "Safety Guardrails",
-        "zh": "分级安全护栏"
+        "en": "Latest Release",
+        "zh": "最新发布版本"
       }
     },
     {
-      "value": "Python 3.12+",
+      "value": "599",
       "label": {
-        "en": "CI-Verified Pipeline",
-        "zh": "CI 验证开源管线"
+        "en": "Tests Passed (README, 2026-12-06)",
+        "zh": "测试通过（README，2026-12-06）"
       }
     }
   ],
@@ -75,6 +75,13 @@
     "Ruff / CI"
   ],
   "links": [
+    {
+      "label": {
+        "en": "Live Demo (GitHub Pages)",
+        "zh": "在线演示（GitHub Pages）"
+      },
+      "url": "https://alexxhchen-nu.github.io/AgoraIQ/"
+    },
     {
       "label": {
         "en": "GitHub Repo (AgoraIQ)",

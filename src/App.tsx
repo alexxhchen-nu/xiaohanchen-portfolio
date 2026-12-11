@@ -246,8 +246,8 @@ export default function App({ initialContent }: { initialContent?: PortfolioCont
     } else {
       document.title =
         lang === 'en'
-          ? 'Xiaohan (Alex) Chen — Data Journalist & Computational Builder'
-          : '陈晓涵 (Alex Chen) — 数据记者与计算型开发者';
+          ? 'Xiaohan (Alex) Chen — Software Builder & Data Journalist'
+          : '陈晓涵 (Alex Chen) — 计算型开发者与数据记者';
     }
   }, [lang, route, content.work]);
 

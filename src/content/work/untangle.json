@@ -1,14 +1,14 @@
 {
-  "order": 30,
-  "no": "CS-03",
+  "order": 90,
+  "no": "CS-09",
   "group": "systems",
   "tag": {
     "en": "Digital Humanities · Full-Stack Workbench · 3D & GIS",
     "zh": "数字人文全栈 · 考古报告核验 · 三维与 GIS"
   },
   "status": {
-    "en": "Active Successor · Open-Source",
-    "zh": "新一代主线已开源"
+    "en": "Public Repo · Active Successor",
+    "zh": "公开仓库 · 新一代主线"
   },
   "title": {
     "en": "Untangle — Excavation Reports to Source-Verified 3D & GIS",
@@ -27,8 +27,8 @@
     "zh": "在早期 archaeo-tomb-parser（CLI、MCP Server、Obsidian 插件）基础上重构出 Untangle 一体化工作台，把每条墓葬字段和原文段落双向对应，并标明“原文有 / 推断待核 / 未抽取”。"
   },
   "outcome": {
-    "en": "Lets humanities scholars without coding backgrounds verify tomb records against the source text and export GLB 3D models and multi-site GIS maps in a copyright-clean open-source workflow.",
-    "zh": "让没有编程背景的考古和人文学者也能对照原文核验数据，在版权合规的开源流程里导出 GLB 三维墓葬模型和多遗址 GIS 地图。"
+    "en": "Lets humanities scholars without coding backgrounds verify tomb records against the source text and export GLB 3D models and multi-site GIS maps in a copyright-clean workflow.",
+    "zh": "让没有编程背景的考古和人文学者也能对照原文核验数据，在版权合规的流程里导出 GLB 三维墓葬模型和多遗址 GIS 地图。"
   },
   "bullets": [
     {

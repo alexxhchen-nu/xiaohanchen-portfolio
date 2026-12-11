@@ -3,8 +3,8 @@
   "nameNick": "(Alex)",
   "nameSuffix": "Chen",
   "role": {
-    "en": "Data journalist & software builder",
-    "zh": "数据记者 / 工具与数据开发者"
+    "en": "Software builder & data journalist",
+    "zh": "工具与数据开发者 / 数据记者"
   },
   "lead": {
     "en": "I build source-traceable AI tools, archival data pipelines, and audited research systems—so every claim leads back to evidence.",

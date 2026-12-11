@@ -1,6 +1,6 @@
 {
-  "order": 50,
-  "no": "CS-05",
+  "order": 80,
+  "no": "CS-08",
   "group": "systems",
   "tag": {
     "en": "Clinical NLP · Provenance HCI · Local-First Safety Baseline",

@@ -1,0 +1,112 @@
+{
+  "order": 140,
+  "no": "CS-14",
+  "group": "systems",
+  "tag": {
+    "en": "Agent Skills · Developer Tooling · Knowledge Distillation",
+    "zh": "Agent Skills · 开发者工具 · 知识蒸馏"
+  },
+  "status": {
+    "en": "Open-Source · 4 Repositories",
+    "zh": "已开源 · 4 个仓库"
+  },
+  "title": {
+    "en": "Agent Skills & Toolkits — README Design, Multi-Agent Review & Distilled Playbooks",
+    "zh": "Agent Skills 与工具箱 — README 设计、多智能体评审与知识蒸馏手册"
+  },
+  "subtitle": {
+    "en": "Four open-source agent skills and toolkits: a README design router and auditor, an isolated multi-agent design and review plugin, and two distilled playbook collections for agent workflows.",
+    "zh": "四个开源的 Agent Skill 与工具箱：README 设计路由与审计工具、上下文隔离的多智能体设计评审插件，以及两套面向智能体工作流的蒸馏手册。"
+  },
+  "problem": {
+    "en": "Coding agents need structured, reusable instructions: how to design and check a README, how to critique UI and review code without self-review bias, and how to draw on practitioners' engineering experience.",
+    "zh": "编程智能体需要结构化、可复用的说明：怎样设计和检查 README，怎样在避免自审偏差的情况下做 UI 评审和代码审查，以及怎样利用一线开发者的工程经验。"
+  },
+  "approach": {
+    "en": "Packaged each as an agent skill or toolkit: README Orchestrator routes repos to visual layouts and scores READMEs on a 100-point six-dimension rubric; Studio Suite routes UX checks, visual critique and code review to 4 isolated specialist subagents; AI Creators on X distills 1,145 technical posts from 20 Chinese AI builders into 6 callable RIA++ playbooks; the Karpathy toolkit collects training checklists, reliability targets and LLM/agent coding patterns.",
+    "zh": "把它们分别做成 Agent Skill 或工具箱：README Orchestrator 按仓库类型匹配视觉版式，并用 100 分六维量表给 README 打分；Studio Suite 把 UX 检查、视觉评审和代码审查分派给 4 个上下文隔离的专职子代理；AI Creators on X 把 20 位中文 AI 开发者的 1,145 条技术帖提炼成 6 套可调用的 RIA++ 手册；Karpathy 工具箱整理训练清单、可靠性目标和 LLM / Agent 编码模式。"
+  },
+  "outcome": {
+    "en": "A set of reusable, inspectable skills and references that coding agents and developers can call during documentation, design review, and engineering work, with bilingual documentation.",
+    "zh": "形成一组可复用、可核查的技能与参考资料，供编程智能体和开发者在文档、设计评审和工程工作中调用，并配有双语文档。"
+  },
+  "bullets": [
+    {
+      "en": "README Orchestrator: theme router for repo types, reusable SVG and Markdown blueprints, and a 100-point six-dimension README auditor.",
+      "zh": "README Orchestrator：按仓库类型匹配版式的主题路由、可复用的 SVG 与 Markdown 模板，以及 100 分六维 README 审计器。"
+    },
+    {
+      "en": "Studio Suite: 4 isolated specialist subagents, 1 thin orchestrator and 3 on-demand routing rules for blind UI critique and code review.",
+      "zh": "Studio Suite：4 个上下文隔离的专职子代理、1 个轻量编排技能和 3 条按需路由规则，用于盲测 UI 评审和代码审查。"
+    },
+    {
+      "en": "AI Creators on X: 1,145 technical posts from 20 Chinese AI builders distilled into an open corpus and 6 callable RIA++ agent playbooks.",
+      "zh": "AI Creators on X：把 20 位中文 AI 开发者的 1,145 条技术帖整理成公开语料和 6 套可调用的 RIA++ 智能体手册。"
+    },
+    {
+      "en": "Karpathy Engineering Thinking Toolkit: a practical, non-roleplay bilingual reference of training recipes, march-of-nines reliability targets, and LLM/agent workflows (MIT).",
+      "zh": "Karpathy 工程思维工具箱：不做角色扮演的中英双语参考手册，涵盖训练配方、march of nines 可靠性目标和 LLM / Agent 工作流（MIT）。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "4",
+      "label": {
+        "en": "Open-Source Repos",
+        "zh": "开源仓库"
+      }
+    },
+    {
+      "value": "100-Pt",
+      "label": {
+        "en": "README Rubric",
+        "zh": "README 评分量表"
+      }
+    },
+    {
+      "value": "1,145",
+      "label": {
+        "en": "Technical Posts Distilled",
+        "zh": "提炼的技术帖"
+      }
+    }
+  ],
+  "stack": [
+    "Agent Skills",
+    "Python",
+    "TypeScript",
+    "Multi-Agent Orchestration",
+    "Knowledge Distillation"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (readme-orchestrator)",
+        "zh": "GitHub 仓库 (readme-orchestrator)"
+      },
+      "url": "https://github.com/alexxhchen-nu/readme-orchestrator"
+    },
+    {
+      "label": {
+        "en": "GitHub Repo (oil-studio-suite)",
+        "zh": "GitHub 仓库 (oil-studio-suite)"
+      },
+      "url": "https://github.com/alexxhchen-nu/oil-studio-suite"
+    },
+    {
+      "label": {
+        "en": "GitHub Repo (ai-creators-on-x)",
+        "zh": "GitHub 仓库 (ai-creators-on-x)"
+      },
+      "url": "https://github.com/alexxhchen-nu/ai-creators-on-x"
+    },
+    {
+      "label": {
+        "en": "GitHub Repo (andrej-karpathy-perspective)",
+        "zh": "GitHub 仓库 (andrej-karpathy-perspective)"
+      },
+      "url": "https://github.com/alexxhchen-nu/andrej-karpathy-perspective"
+    }
+  ],
+  "coverImage": ""
+}
