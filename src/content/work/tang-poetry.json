@@ -1,6 +1,6 @@
 {
-  "order": 90,
-  "no": "DJ-03",
+  "order": 210,
+  "no": "DJ-01",
   "group": "journalism",
   "tag": {
     "en": "Cultural Analytics · Fine-Tuned BERT · Leaflet Spatial Map",

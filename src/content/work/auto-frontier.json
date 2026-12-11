@@ -1,0 +1,87 @@
+{
+  "order": 60,
+  "no": "CS-06",
+  "group": "systems",
+  "coverImage": "",
+  "tag": {
+    "en": "AI Agents · Autonomous Research · Blind Verification",
+    "zh": "AI 智能体 · 自主科研 · 盲测验证"
+  },
+  "status": {
+    "en": "Open-Source · MIT · v0.2.0",
+    "zh": "已开源 · MIT · v0.2.0"
+  },
+  "title": {
+    "en": "Auto-Frontier — Autonomous Research Agent Framework with Blind Verification",
+    "zh": "Auto-Frontier — 带盲测验证的自主科研智能体框架"
+  },
+  "subtitle": {
+    "en": "A pure-Python agent loop that proposes changes, verifies them on a hidden hold-out split, records experiment traces, and promotes or rolls back each candidate under hard stop rules; runs on Windows or isolated Colab GPUs.",
+    "zh": "纯 Python 的自主实验循环：提出改动，在隐藏的留出集上盲测验证，记录实验轨迹，按硬性停止规则决定晋级或回滚；可在 Windows 本机或隔离的 Colab GPU 上运行。"
+  },
+  "problem": {
+    "en": "Autonomous experiment loops can overfit to the score they can see (reward hacking) and drift without a record of what was tried.",
+    "zh": "自主实验循环可能对它能看到的分数过拟合（reward hacking），如果没有记录，也很难知道尝试过什么。"
+  },
+  "approach": {
+    "en": "Combines UCB1 tree search with Jaccard novelty rejection sampling, a blind verifier that runs regression and AST safety checks before scoring public and hidden out-of-distribution splits separately, dual memory (working window plus Git SHA + JSONL + SQLite traces), and an outer loop with a non-regression ratchet and four hard stop rules.",
+    "zh": "把 UCB1 树搜索与 Jaccard 新颖性拒绝采样结合；盲测验证器先跑回归检查和 AST 安全检查，再分别评估公开集和隐藏的分布外私有集；双重记忆包括工作窗口和 Git SHA + JSONL + SQLite 轨迹；外层循环带不回退棘轮和四条硬停止规则。"
+  },
+  "outcome": {
+    "en": "Includes a pre-registered benchmark, spectral_denoise, with public and hidden splits, a generalization gap limit, and round and budget caps, plus an offline deterministic check that needs no API calls.",
+    "zh": "内置预注册基准 spectral_denoise，设有公开集与隐藏集、泛化差距上限以及轮数和预算上限，并提供不需要调用 API 的离线确定性检查。"
+  },
+  "bullets": [
+    {
+      "en": "BlindVerifier: anti-reward-hacking gatekeeper that evaluates the hidden private split separately from the public split.",
+      "zh": "BlindVerifier：防 reward hacking 的守门人，把隐藏私有集与公开集分开评估。"
+    },
+    {
+      "en": "MetaHarness: GUARD non-regression ratchet; candidates that fail to beat the current best are rolled back.",
+      "zh": "MetaHarness：GUARD 不回退棘轮，没超过当前最优的候选会被回滚。"
+    },
+    {
+      "en": "ColabRunner: session-isolated remote GPU jobs with a pre-flight budget guard.",
+      "zh": "ColabRunner：会话隔离的远程 GPU 任务，运行前先做预算检查。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "6",
+      "label": {
+        "en": "Composable Modules",
+        "zh": "可组合模块"
+      }
+    },
+    {
+      "value": "4",
+      "label": {
+        "en": "Hard Stop Rules",
+        "zh": "硬停止规则"
+      }
+    },
+    {
+      "value": "Hidden Split",
+      "label": {
+        "en": "Blind Verification",
+        "zh": "盲测验证"
+      }
+    }
+  ],
+  "stack": [
+    "Python",
+    "UCB1 Search",
+    "Blind Verification",
+    "Git + JSONL + SQLite",
+    "Google Colab"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (auto-frontier)",
+        "zh": "GitHub 仓库 (auto-frontier)"
+      },
+      "url": "https://github.com/alexxhchen-nu/auto-frontier"
+    }
+  ]
+}

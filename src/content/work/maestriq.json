@@ -1,6 +1,6 @@
 {
-  "order": 63,
-  "no": "CS-09",
+  "order": 100,
+  "no": "CS-10",
   "group": "systems",
   "tag": {
     "en": "Python CLI · Risk-Tiered Guardrails · Everyday Automation",

@@ -1,0 +1,102 @@
+{
+  "order": 50,
+  "no": "CS-05",
+  "group": "systems",
+  "coverImage": "",
+  "tag": {
+    "en": "Computational Social Science · LLM Labeling · Data Storytelling",
+    "zh": "计算社会科学 · 大模型标注 · 数据叙事"
+  },
+  "status": {
+    "en": "Open-Source · MIT · PyPI · Live Studio",
+    "zh": "已开源 · MIT · PyPI · 在线 Studio"
+  },
+  "title": {
+    "en": "DanmakuCurve — Danmaku & Live Chat to Time-Aligned Emotion Curves",
+    "zh": "DanmakuCurve — 弹幕与直播评论转时间对齐情绪曲线"
+  },
+  "subtitle": {
+    "en": "Turns time-stamped danmaku and live chat (Bilibili, YouTube Live, Twitch, Niconico, CSV/JSONL) into time-aligned emotion curves and reproducible research exports, with rule-based or LLM (Qwen / OpenAI-compatible) labeling; available as an online Studio, a PyPI package and a CLI.",
+    "zh": "把弹幕和直播评论（B 站、YouTube Live、Twitch、Niconico 与 CSV/JSONL）变成时间对齐的情绪曲线和可复现的研究数据，可用规则或大模型（Qwen / OpenAI 兼容接口）标注；提供在线 Studio、PyPI 包和命令行。"
+  },
+  "problem": {
+    "en": "Audience reactions in danmaku and live chat are tied to moments in a video, but raw comment streams are hard to read as a story of how emotion changes over time.",
+    "zh": "弹幕和直播评论里的观众反应对应视频中的具体时刻，但原始评论流很难直接看出情绪随时间怎样变化。"
+  },
+  "approach": {
+    "en": "Imports platform comments, scores each one for Joy, Surprise, Moved, Anger or Neutral with a rule-and-lexicon baseline, local Qwen2.5 soft probabilities, or an OpenAI-compatible LLM API, then applies adaptive binning and peak detection.",
+    "zh": "导入各平台评论，用规则加词表的基线、本地 Qwen2.5 软概率或 OpenAI 兼容的大模型接口，把每条评论标为开心、惊讶、感动、愤怒或无感，再做自适应分箱和峰值识别。"
+  },
+  "outcome": {
+    "en": "Exports a high-DPI curve PNG, an Excel-ready CSV and a run manifest, and includes cross-genre human-annotation sampling with inter-rater agreement evaluation (Cohen's kappa / Krippendorff's alpha); the README reports 136 offline tests.",
+    "zh": "导出高清曲线 PNG、Excel 可直接打开的 CSV 和运行清单，并提供跨垂类人工标注抽样与标注一致性评估（Cohen's kappa / Krippendorff's alpha）；README 记录 136 项离线测试。"
+  },
+  "bullets": [
+    {
+      "en": "Online Studio on Cloudflare Pages works with built-in samples and zero backend setup.",
+      "zh": "Cloudflare Pages 上的在线 Studio 可用内置样例，无需配置后端。"
+    },
+    {
+      "en": "Installable from PyPI (`pip install danmakucurve`) with batch runs, SQLite cache and checkpoint resume.",
+      "zh": "可从 PyPI 安装（`pip install danmakucurve`），支持批量运行、SQLite 缓存和断点续跑。"
+    },
+    {
+      "en": "Scoped to non-political videos; rule mode can miss sarcasm, so LLM labeling is recommended for higher accuracy.",
+      "zh": "仅适用于非政治类视频；规则模式容易漏判反讽，追求更高准确率时建议使用大模型标注。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "5",
+      "label": {
+        "en": "Emotion Labels",
+        "zh": "情绪类别"
+      }
+    },
+    {
+      "value": "3",
+      "label": {
+        "en": "Ways to Use: Studio · CLI · Python",
+        "zh": "三种用法：Studio · 命令行 · Python"
+      }
+    },
+    {
+      "value": "136",
+      "label": {
+        "en": "Offline Tests (README)",
+        "zh": "离线测试（README）"
+      }
+    }
+  ],
+  "stack": [
+    "Python",
+    "Qwen2.5",
+    "FastAPI",
+    "React + ECharts",
+    "Cloudflare Pages",
+    "PyPI"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (danmakucurve)",
+        "zh": "GitHub 仓库 (danmakucurve)"
+      },
+      "url": "https://github.com/alexxhchen-nu/danmakucurve"
+    },
+    {
+      "label": {
+        "en": "Online Studio",
+        "zh": "在线 Studio"
+      },
+      "url": "https://danmakucurve-studio.pages.dev"
+    },
+    {
+      "label": {
+        "en": "PyPI Package",
+        "zh": "PyPI 包"
+      },
+      "url": "https://pypi.org/project/danmakucurve/"
+    }
+  ]
+}

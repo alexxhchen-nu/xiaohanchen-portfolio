@@ -1,18 +1,18 @@
 {
-  "order": 40,
-  "no": "CS-04",
+  "order": 120,
+  "no": "CS-12",
   "group": "systems",
   "tag": {
     "en": "Data Engineering · Edge Streaming · Cloudflare R2 & Cron",
     "zh": "大规模数据工程 · 边缘流式采集 · Cloudflare R2 定时管线"
   },
   "status": {
-    "en": "Production Pipeline · 10K Videos/Day",
-    "zh": "生产级管线 · 日均万级视频能力"
+    "en": "Open-Source Pipeline · MIT",
+    "zh": "开源管线 · MIT"
   },
   "title": {
-    "en": "Automated Short-Video & Hotlist Archival Pipeline (Douyin / Channels)",
-    "zh": "短视频热榜自动归档与跨平台内容分析管线（抖音 / 微信视频号）"
+    "en": "Automated Short-Video & Hotlist Archival Pipeline (Douyin)",
+    "zh": "短视频热榜自动归档与内容分析管线（抖音）"
   },
   "subtitle": {
     "en": "Streams up to 10,000 trending videos/day straight into Cloudflare R2 with zero local disk use, plus a 3,000-video comparative study.",
@@ -27,8 +27,8 @@
     "zh": "用 Playwright 做后台采集编排，启动时先在内存里按 R2 键完成 O(1) 去重，再由 20 路并发 Cloudflare Worker 把视频流直接从源 CDN 转存到 R2，不占本地硬盘并支持断点续传。"
   },
   "outcome": {
-    "en": "Keeps automated longitudinal capture running with clean CSV manifests and supported a 3,000-video study comparing editing pace, transcripts, and engagement across WeChat Channels and Douyin.",
-    "zh": "持续输出结构化 CSV 元数据清单，并支撑完成 3,000 条视频的微信视频号与抖音对比研究，分析剪辑节奏、字幕主题和互动表现。"
+    "en": "Keeps automated longitudinal capture running with clean CSV manifests and supported a 3,000-video study covering editing pace, transcripts, and engagement.",
+    "zh": "持续输出结构化 CSV 元数据清单，并支撑完成 3,000 条视频的对比研究，分析剪辑节奏、字幕主题和互动表现。"
   },
   "bullets": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "en": "Paired with a 3,000-video coding workflow covering editing pace, visual tone, transcripts, and topic distributions.",
-      "zh": "配套 3,000 条跨平台视频的抽样、字幕提取、剪辑节奏编码与互动回归分析流程。"
+      "zh": "配套 3,000 条视频的抽样、字幕提取、剪辑节奏编码与互动回归分析流程。"
     }
   ],
   "metrics": [
@@ -63,7 +63,7 @@
       "value": "3,000",
       "label": {
         "en": "Videos Coded (Comparative)",
-        "zh": "跨平台精编样本量"
+        "zh": "精编样本量"
       }
     }
   ],

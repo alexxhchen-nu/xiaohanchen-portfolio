@@ -1,0 +1,95 @@
+{
+  "order": 20,
+  "no": "CS-02",
+  "group": "systems",
+  "coverImage": "",
+  "tag": {
+    "en": "Applied AI · Multimodal Embeddings · Desktop Plugins",
+    "zh": "应用 AI · 多模态嵌入 · 桌面插件"
+  },
+  "status": {
+    "en": "Open-Source · MIT · Releases",
+    "zh": "已开源 · MIT · 已发布"
+  },
+  "title": {
+    "en": "eagle-embed — Semantic Image Search for Your Eagle Library",
+    "zh": "eagle-embed — Eagle 资料库语义搜图"
+  },
+  "subtitle": {
+    "en": "Search an Eagle image library by describing the picture in any language or by picking a similar image; Gemini or Jina embeddings, an Eagle plugin, a Flow Launcher plugin and a CLI share one local engine.",
+    "zh": "用任意语言描述画面，或选一张图找相似图，就能在 Eagle 资料库里找到图片；Gemini 或 Jina 嵌入，Eagle 插件、Flow Launcher 插件和命令行共用一个本地引擎。"
+  },
+  "problem": {
+    "en": "Finding an image in a large Eagle library usually means remembering its file name or tags, even when you only remember what it looks like.",
+    "zh": "在大型 Eagle 资料库里找图，通常得记得文件名或标签，可你往往只记得它长什么样。"
+  },
+  "approach": {
+    "en": "Indexes library thumbnails once with Gemini Embedding 2 (default) or Jina embeddings using your own API key, stores the vectors in a local SQLite file, and answers text or similar-image queries with exact dot-product search through a local service that listens only on 127.0.0.1.",
+    "zh": "用你自己的 API 密钥，通过 Gemini Embedding 2（默认）或 Jina 嵌入为资料库缩略图建一次索引，把向量存在本地 SQLite 文件里；本地服务只监听 127.0.0.1，用精确点积计算回答文字或相似图查询。"
+  },
+  "outcome": {
+    "en": "Ships an Eagle plugin, a Flow Launcher plugin (Windows) and a CLI on top of the same engine, with releases on GitHub; it only reads the library and never modifies, renames or moves anything in it.",
+    "zh": "在同一个引擎之上提供 Eagle 插件、Flow Launcher 插件（Windows）和命令行，并在 GitHub 发布版本；它只读取资料库，不会修改、重命名或移动其中任何内容。"
+  },
+  "bullets": [
+    {
+      "en": "Three ways to search: inside Eagle, from Flow Launcher anywhere on Windows, or from the terminal or an AI assistant via the CLI.",
+      "zh": "三种用法：在 Eagle 里、在 Windows 任意位置通过 Flow Launcher，或在终端 / AI 助手里用命令行。"
+    },
+    {
+      "en": "Only a thumbnail (1024 px on the long edge) is sent to the chosen embedding provider, once, at index time; the original image never leaves your computer.",
+      "zh": "建索引时每张图只发送一次缩略图（长边 1024 像素）给所选的嵌入服务商，原图永远不会离开你的电脑。"
+    },
+    {
+      "en": "Gemini Embedding 2 is fully tested; the Jina adapter is written and unit-tested but has not yet been run against the live API.",
+      "zh": "Gemini Embedding 2 已完整测试；Jina 适配器已写好并通过单元测试，但还没有在真实接口上跑过。"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "3",
+      "label": {
+        "en": "Front Ends, One Engine",
+        "zh": "三个入口，同一个引擎"
+      }
+    },
+    {
+      "value": "2",
+      "label": {
+        "en": "Embedding Providers (Gemini / Jina)",
+        "zh": "嵌入服务商（Gemini / Jina）"
+      }
+    },
+    {
+      "value": "Read-Only",
+      "label": {
+        "en": "Never Modifies the Library",
+        "zh": "只读，不改资料库"
+      }
+    }
+  ],
+  "stack": [
+    "TypeScript / React",
+    "Python (uv)",
+    "Go",
+    "Gemini Embedding 2",
+    "SQLite",
+    "Eagle & Flow Launcher Plugins"
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "GitHub Repo (eagle-embed)",
+        "zh": "GitHub 仓库 (eagle-embed)"
+      },
+      "url": "https://github.com/alexxhchen-nu/eagle-embed"
+    },
+    {
+      "label": {
+        "en": "Releases",
+        "zh": "发布版本"
+      },
+      "url": "https://github.com/alexxhchen-nu/eagle-embed/releases/latest"
+    }
+  ]
+}

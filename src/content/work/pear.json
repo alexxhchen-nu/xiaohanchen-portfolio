@@ -1,6 +1,6 @@
 {
-  "order": 64,
-  "no": "CS-10",
+  "order": 70,
+  "no": "CS-07",
   "group": "systems",
   "tag": {
     "en": "Go Systems · Local LLM Gateway · Quota-Aware OAuth Router",
