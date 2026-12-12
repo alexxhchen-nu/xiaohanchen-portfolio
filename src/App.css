@@ -110,7 +110,7 @@ p, li { text-wrap: pretty; }
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .page-back-btn:hover { transform: translateY(-1px); box-shadow: var(--glass-shadow-hover); }
-.page-no { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.page-no { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .page-title { font-family: var(--serif); font-size: clamp(40px, 6vw, 82px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; margin-top: 12px; }
 .page-blurb { font-family: var(--sans); font-size: 16px; color: var(--mute); margin-top: 16px; line-height: 1.6; max-width: 720px; }
 .page-body { margin-top: clamp(28px, 4vw, 48px); min-height: 40vh; }
