@@ -100,8 +100,8 @@ export const HERO_COPY = {
     zh: '西北大学 Medill 数据新闻 ’27 · 人机交互（HCI）证书 · 伊利诺伊州埃文斯顿',
   },
   bio: {
-    en: 'Data journalist & computational builder at Northwestern University (B.S. in Journalism, Data Journalism specialization; HCI certificate in progress; GPA 3.73). Former 3-year NCAA D1 student-athlete & Canadian national sabre fencing team member (multi-time national champion). I build provenance-first AI workbenches, automated archival & social-data pipelines, and leakage-audited research systems where every claim traces back to verifiable evidence.',
-    zh: '西北大学 Medill 新闻学院数据新闻专业本科生（主修数据新闻，修读 HCI 人机交互证书，GPA 3.73），前 NCAA D1 校队三年成员、加拿大国家佩剑队队员及多届全加冠军。专注于构建溯源优先（Provenance-First）的 AI 工作台、自动化档案与社媒数据管线，以及经过严格数据泄露审计的计算社会科学系统。',
+    en: 'AI Builder & Data Journalist at Northwestern University (B.S. in Journalism, Data Journalism specialization; HCI certificate in progress; GPA 3.73). Former 3-year NCAA D1 student-athlete and Canadian national sabre fencing team member (multi-time national champion). I build provenance-first AI workbenches, automated archival and social-data pipelines, and leakage-audited research systems where every claim traces back to verifiable evidence.',
+    zh: 'AI Builder & Data Journalist，西北大学 Medill 新闻学院数据新闻专业本科生（主修数据新闻，修读 HCI 人机交互证书，GPA 3.73），前 NCAA D1 校队三年成员、加拿大国家佩剑队队员及多届全加冠军。专注于构建溯源优先（Provenance-First）的 AI 工作台、自动化档案与社媒数据管线，以及经过严格数据泄露审计的计算社会科学系统。',
   },
   lensHeading: {
     en: 'TARGET ROLE LENS',

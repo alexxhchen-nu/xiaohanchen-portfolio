@@ -215,3 +215,85 @@
   .hd-toggle { display: inline-flex; min-width: 62px; }
   .hd-drawer { display: flex; }
 }
+
+/* ===== PREVIEW: Unseen Studio direction + Glisse Liquid Glass (local preview only) ===== */
+:root {
+  --bg: #f3eff2;
+  --unseen-ink: #1b1720;
+}
+
+body { background-color: var(--bg); }
+
+/* Header: floats over the hero art */
+.hd {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 16px 0 0;
+  margin-bottom: -68px;
+  pointer-events: none;
+}
+.hd-inner { pointer-events: none; }
+.hd-toolbar { pointer-events: auto; width: 100%; font-family: var(--sans); }
+.hd-toolbar .lg-toolbar-item { cursor: pointer; font-family: var(--sans); font-size: 13.5px; letter-spacing: 0.01em; }
+.hd-toolbar > .lg-toolbar-group:first-child .lg-toolbar-item {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+.hd-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.2vw, 18px);
+  pointer-events: auto;
+}
+.hd-nav-link {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--unseen-ink);
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+.hd-nav-link:hover { background: rgba(255, 255, 255, 0.42); }
+.hd-lang { pointer-events: auto; --lg-tab-width: 44px; }
+.hd-lang .lg-tab, .hd-lang .lg-tab-copy { font-family: var(--sans); font-size: 12.5px; }
+
+.hd-drawer {
+  pointer-events: auto;
+  display: none;
+  margin-top: 10px;
+  padding: 8px 18px;
+}
+.hd-drawer nav { display: flex; flex-direction: column; }
+.hd-drawer button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  text-align: start;
+  min-height: 48px;
+  padding: 12px 4px;
+  font-family: var(--serif);
+  font-size: 21px;
+  border-top: 1px solid var(--line);
+}
+.hd-drawer button:first-child { border-top: 0; }
+.hd-drawer button span { font-family: var(--mono); font-size: 12px; color: var(--blue); }
+
+/* Sub-pages (case studies, publications) have no hero art: keep the header in flow. */
+.hd--sub { margin-bottom: 0; }
+
+/* Desktop: no Menu button */
+@media (min-width: 861px) {
+  .hd-toolbar > .lg-toolbar-group:last-child { display: none; }
+}
+@media (max-width: 860px) {
+  .hd { padding: 10px 0 0; margin-bottom: -56px; }
+  .hd.hd--sub { margin-bottom: 0; }
+  .hd-nav { display: none; }
+  .hd-drawer { display: block; }
+}
+

@@ -1,6 +1,7 @@
 ---
 import { loadPortfolioContent } from '../lib/loadContent';
 import cv from '../content/site/cv.json';
+import { kubaiSvgString } from '../KubaiIcons';
 
 export const prerender = true;
 
@@ -345,11 +346,11 @@ const { hero, experience, publications, work, skills } = content;
   <body>
     <nav class="cv-topbar" aria-label="CV actions">
       <div class="cv-topbar-left">
-        <a class="cv-btn" href="/">← Portfolio</a>
+        <a class="cv-btn" href="/"><Fragment set:html={kubaiSvgString('arrow-left')} /> Portfolio</a>
         <span class="cv-stamp">Curriculum Vitae · {cv.updatedLabel}</span>
       </div>
       <button type="button" class="cv-btn cv-btn-primary" onclick="window.print()">
-        Print / Save PDF ↗
+        Print / Save PDF <Fragment set:html={kubaiSvgString('arrow-up-right')} />
       </button>
     </nav>
 
@@ -429,7 +430,7 @@ const { hero, experience, publications, work, skills } = content;
               {pub.venue} · {pub.status}
               {pub.link && (
                 <>
-                  {' '}· <a href={pub.link} target="_blank" rel="noopener noreferrer">View Artifact ↗</a>
+                  {' '}· <a href={pub.link} target="_blank" rel="noopener noreferrer">View Artifact <Fragment set:html={kubaiSvgString('arrow-up-right', 12)} /></a>
                 </>
               )}
             </p>
@@ -453,7 +454,7 @@ const { hero, experience, publications, work, skills } = content;
                 <span class="cv-proj-no">{cs.no}</span>
                 <strong>{cs.title.en}</strong>
                 {primaryLink && primaryLink.startsWith('http') && (
-                  <> (<a href={primaryLink} target="_blank" rel="noopener noreferrer">Link ↗</a>)</>
+                  <> (<a href={primaryLink} target="_blank" rel="noopener noreferrer">Link <Fragment set:html={kubaiSvgString('arrow-up-right', 12)} /></a>)</>
                 )}
                 : {cs.subtitle.en}
               </li>

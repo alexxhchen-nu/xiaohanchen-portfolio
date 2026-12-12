@@ -11,9 +11,14 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/react": "^7.1.9",
+    "@fontsource/cal-sans": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "@ui-sdk/react": "0.1.0-beta.23",
     "astro": "^7.4.13",
+    "glisse": "1.0.2",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

@@ -1,14 +1,26 @@
 import './Home.css';
 import type { View } from './data';
 import { useContent } from './contentStore';
-import { PERSONAL_LINKS, t, useLang } from './i18n';
-import { GroupIcon, LinkIcon, SkillIcon, WorkIcon } from './ThemeIcons';
+import { t, useLang } from './i18n';
+import { GroupIcon, SkillIcon, WorkIcon } from './ThemeIcons';
+import { KubaiIcon } from './KubaiIcons';
+import { GlassLink } from './GlassLink';
+import { Button, Glass } from 'glisse';
+import { useReveal } from './motion';
+import DotsField from './DotsField';
 
-const LINK_ZH: Record<string, string> = {
-  Email: '邮箱',
-  'Zenodo Preprint': 'Zenodo 预印本',
-  'Dev Blog': '技术博客',
-};
+/** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
+function keepTogether(text: string) {
+  return text.split(/([（(]Provenance-First[）)]|Provenance-First|student-athlete|以及)/).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="hm-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
 
 export default function Home({
   go,
@@ -21,44 +33,43 @@ export default function Home({
   const { content } = useContent();
   const en = lang === 'en';
   const { hero, work, experience, publications, skills } = content;
+  const rootRef = useReveal<HTMLElement>();
 
   return (
-    <main id="main-content" className="hm" tabIndex={-1}>
+    <main id="main-content" className="hm" tabIndex={-1} ref={rootRef}>
       <section className="hm-hero">
-        <p className="hm-kicker">{t(hero.role, lang)}</p>
-        <h1 className="hm-name">
-          {hero.namePrefix} <span>{hero.nameNick}</span> {hero.nameSuffix}
-        </h1>
-        <div className="hm-hero-row">
-          <p className="hm-lead">{t(hero.lead, lang)}</p>
-          <div className="hm-hero-side">
-            <p className="hm-meta">{t(hero.meta, lang)}</p>
-            <div className="hm-links">
-              {PERSONAL_LINKS.map((l) => {
-                const isMail = l.url.startsWith('mailto:');
-                const label = en ? l.label : LINK_ZH[l.label] ?? l.label;
-                return (
-                  <a
-                    key={l.label}
-                    href={isMail ? `mailto:${hero.email}` : l.url}
-                    target={isMail ? undefined : '_blank'}
-                    rel={isMail ? undefined : 'noopener noreferrer'}
-                  >
-                    <LinkIcon label={l.label} size={16} className="hm-link-icon" />
-                    {label} <span aria-hidden="true">↗</span>
-                  </a>
-                );
-              })}
-              <a href="/cv">
-                <LinkIcon label="CV" size={16} className="hm-link-icon" />
-                {en ? 'CV' : '在线简历'} <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
+        {(['warm', 'cool'] as const).map((p) => (
+          <img
+            key={p}
+            className={`hm-hero-art hm-hero-art--${p}`}
+            data-glisse-backdrop=""
+            src={`/assets/hero-${p}.svg`}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          />
+        ))}
+        <DotsField className="hm-hero-dots" pattern="plasma" />
+        <div className="hm-hero-copy">
+          <p className="hm-kicker">{t(hero.role, lang)}</p>
+          <h1 className="hm-name">
+            {hero.namePrefix} <span>{hero.nameNick}</span> {hero.nameSuffix}
+          </h1>
+          <p className="hm-lead">{keepTogether(t(hero.lead, lang))}</p>
+          <p className="hm-meta">
+            {t(hero.meta, lang)
+              .split(' · ')
+              .map((part, i, arr) => (
+                <span key={i} className={i === arr.length - 1 && arr.length > 3 ? 'hm-meta-part hm-meta-part--last' : 'hm-meta-part'}>
+                  {part}
+                  {i < arr.length - 1 && <span className="hm-meta-sep"> · </span>}
+                </span>
+              ))}
+          </p>
         </div>
       </section>
 
-      <section className="hm-sec" id="work">
+      <section className="hm-sec" id="work" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">01</span>
           <h2>{en ? 'Selected Work' : '精选作品'}</h2>
@@ -73,7 +84,7 @@ export default function Home({
             </h3>
             <ol className="hm-work">
               {work.filter((w) => w.group === g).map((cs) => (
-                <li key={cs.id}>
+                <li key={cs.id} data-reveal>
                   <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
                     <span className="hm-row-id">
                       <span className="hm-row-icon" aria-hidden="true">
@@ -82,15 +93,15 @@ export default function Home({
                       <span className="hm-row-no">{cs.no}</span>
                     </span>
                     <span className="hm-row-main">
+                      <span className="hm-row-tag">{t(cs.tag, lang)}</span>
                       <strong>{t(cs.title, lang)}</strong>
                       <em>{t(cs.subtitle, lang)}</em>
                     </span>
-                    <span className="hm-row-tag">{t(cs.tag, lang)}</span>
                     <span className="hm-row-metric">
                       <b>{cs.metrics[0]?.value}</b>
                       <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
                     </span>
-                    <span className="hm-row-arrow" aria-hidden="true">→</span>
+                    <span className="hm-row-arrow" aria-hidden="true"><KubaiIcon name="arrow-right" size={18} /></span>
                   </button>
                 </li>
               ))}
@@ -99,7 +110,7 @@ export default function Home({
         ))}
       </section>
 
-      <section className="hm-sec" id="experience">
+      <section className="hm-sec" id="experience" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">02</span>
           <h2>{en ? 'Experience' : '经历'}</h2>
@@ -128,13 +139,13 @@ export default function Home({
         </div>
       </section>
 
-      <section className="hm-sec" id="publications">
+      <section className="hm-sec" id="publications" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">03</span>
           <h2>{en ? 'Publications' : '学术发表'}</h2>
-          <button type="button" onClick={() => go('publications')}>
-            {en ? 'All' : '全部'} <span aria-hidden="true">→</span>
-          </button>
+          <Button type="button" size="md" className="hm-all" onClick={() => go('publications')}>
+            {en ? 'All' : '全部'} <KubaiIcon name="arrow-right" size={15} />
+          </Button>
         </header>
         <div className="hm-table">
           {publications.slice(0, 3).map((p) => (
@@ -145,9 +156,9 @@ export default function Home({
                 <em>{p.venue}</em>
               </span>
               {p.link ? (
-                <a className="hm-td-link" href={p.link} target="_blank" rel="noopener noreferrer">
-                  DOI <span aria-hidden="true">↗</span>
-                </a>
+                <GlassLink className="hm-td-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                  DOI <KubaiIcon name="arrow-up-right" size={14} />
+                </GlassLink>
               ) : (
                 <span />
               )}
@@ -156,7 +167,7 @@ export default function Home({
         </div>
       </section>
 
-      <section className="hm-sec" id="skills">
+      <section className="hm-sec" id="skills" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">04</span>
           <h2>{en ? 'Skills' : '技能'}</h2>
@@ -174,14 +185,17 @@ export default function Home({
         </div>
       </section>
 
-      <section className="hm-sec hm-contact" id="contact">
+      <section className="hm-sec hm-contact" id="contact" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">05</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
-        <a className="hm-mail" href={`mailto:${hero.email}`}>
-          {hero.email}
-        </a>
+        <Glass className="hm-mail-glass" style={{ borderRadius: 24 }}>
+          <a className="hm-mail" href={`mailto:${hero.email}`}>
+            <KubaiIcon name="mail" size={22} className="hm-mail-icon" />
+            {hero.email}
+          </a>
+        </Glass>
         <p>{t(hero.contactNote, lang)}</p>
       </section>
     </main>
