@@ -1,0 +1,894 @@
+/* ===== PREVIEW v2: Glisse + Kubai icons + oil-ui-pro motion + palettes + Dots Engine (local preview only) ===== */
+
+/* ---------- Palettes: cool (default) and warm. Switch in the header, ?palette=warm|cool, saved in localStorage ---------- */
+html[data-palette='warm'] {
+  --bg: #f8f1e7;
+  --unseen-ink: #241a14;
+  --hero-ink-2: #2c201a;
+  --hero-ink-3: #46352b;
+  --accent: #8f3f1c;          /* burnt apricot */
+  --wash-1: rgba(244, 169, 126, 0.36);
+  --wash-2: rgba(239, 201, 143, 0.40);
+  --wash-3: rgba(233, 178, 122, 0.30);
+  --dots-color: #9a5226;
+  --dots-opacity: 0.32;
+}
+:root,
+html[data-palette='cool'] {
+  --bg: #eef4f2;
+  --unseen-ink: #12201e;
+  --hero-ink-2: #182825;
+  --hero-ink-3: #2c403c;
+  --accent: #1f5f6b;          /* deep teal */
+  --wash-1: rgba(143, 208, 191, 0.40);
+  --wash-2: rgba(132, 182, 220, 0.36);
+  --wash-3: rgba(159, 180, 223, 0.30);
+  --dots-color: #2f6f78;
+  --dots-opacity: 0.32;
+}
+
+body { background-color: var(--bg); }
+.kb-icon { display: inline-block; flex: none; vertical-align: -0.14em; }
+
+/* Coloured wash behind the page so glass below the hero still has something to bend and frost. */
+.app { position: relative; isolation: isolate; }
+.app::before {
+  content: '';
+  position: absolute;
+  inset: 100vh 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 22% at 8% 6%, var(--wash-1), transparent 70%),
+    radial-gradient(44% 20% at 94% 22%, var(--wash-2), transparent 70%),
+    radial-gradient(50% 18% at 20% 48%, var(--wash-3), transparent 70%),
+    radial-gradient(46% 18% at 88% 66%, var(--wash-1), transparent 70%),
+    radial-gradient(50% 16% at 30% 88%, var(--wash-2), transparent 70%);
+}
+
+/* Palette-aware hero art: cool is the default (unless warm is set). */
+.hm-hero-art--warm { display: none; }
+html[data-palette='warm'] .hm-hero-art--warm { display: block; }
+html[data-palette='warm'] .hm-hero-art--cool { display: none; }
+
+.hm-hero .hm-lead { color: var(--hero-ink-2); }
+.hm-hero .hm-meta { color: var(--hero-ink-3); }
+
+/* ---------- Dots Engine fields ---------- */
+.dots-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--dots-color);
+}
+.dots-field output {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: var(--dots-opacity);
+}
+.hm-hero-dots {
+  /* fade the dots out behind the centred copy and toward the bottom edge */
+  -webkit-mask-image:
+    radial-gradient(ellipse 58% 52% at 50% 50%, transparent 0%, transparent 42%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 58% 52% at 50% 50%, transparent 0%, transparent 42%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+.hm-dots-band {
+  inset: 0 0 auto 0;
+  height: 120px;
+  z-index: 0;
+  --dots-opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
+}
+#experience { position: relative; }
+
+/* ---------- Glisse glass links ---------- */
+.gl-link { display: inline-flex; vertical-align: middle; }
+.gl-link > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: inherit;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+.hm-hero .hm-links { gap: 10px; }
+.hm-hero .hm-links .gl-link > a {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--unseen-ink);
+}
+.hm-hero .hm-links .gl-link > a:hover { background: none; color: var(--accent); }
+.hm-link-icon { color: var(--accent); }
+.hm-ext { opacity: 0.7; transition: translate 180ms ease, opacity 180ms ease; }
+.gl-link:hover .hm-ext, .gl-link:hover .kb-icon.hm-ext { translate: 2px -2px; opacity: 1; }
+.gl-link { transition: translate 220ms cubic-bezier(.2,.8,.2,1), scale 120ms ease; }
+.gl-link:hover { translate: 0 -2px; }
+.gl-link:active { scale: 0.97; transition-duration: 80ms; }
+
+.hm-td-link.gl-link > a {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--accent);
+  background: none;
+  border: 0;
+}
+.hm-td-link { background: none; border: 0; padding: 0; }
+
+/* Selected Work cue: Glisse Button */
+.hm-scroll.lg-button {
+  position: absolute;
+  bottom: clamp(22px, 4vh, 40px);
+  left: 50%;
+  translate: -50% 0;
+  transform: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--unseen-ink);
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+.hm-scroll-icon { transition: translate 220ms ease; }
+.hm-scroll:hover .hm-scroll-icon { translate: 0 3px; }
+
+/* "All" publications: Glisse Button */
+.hm-sec-head .hm-all.lg-button {
+  margin-left: auto;
+  gap: 6px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* Work rows: arrow sits in a small glass lens that lights on hover */
+.hm-row-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--accent);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 3px rgba(40, 30, 50, 0.08);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
+  backdrop-filter: blur(6px) saturate(150%);
+  transition: background 200ms ease, translate 220ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms ease;
+}
+.hm-row-arrow .kb-icon { opacity: 0.9; transition: opacity 180ms ease; }
+.hm-row:hover .hm-row-arrow, .hm-row:focus-visible .hm-row-arrow {
+  transform: none;
+  translate: 4px 0;
+  background: rgba(255, 255, 255, 0.78);
+}
+.hm-row:hover .hm-row-arrow .kb-icon, .hm-row:focus-visible .hm-row-arrow .kb-icon { opacity: 1; }
+.hm-row:hover .hm-row-main strong, .hm-row:focus-visible .hm-row-main strong { color: var(--accent); }
+.hm-row-no, .hm-skills h3, .cp-body h2 { color: var(--accent); }
+.hm-row:active { scale: 0.995; }
+
+/* Contact mail on glass */
+.hm-mail-glass { display: inline-block; margin-top: 12px; max-width: 100%; }
+.hm-mail-glass .hm-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hm-mail-icon { color: var(--accent); width: 0.6em; height: 0.6em; }
+
+/* Accent overrides for links that used the old blue */
+.hm-td-link, .ft-contact a { color: var(--accent); }
+
+/* ---------- Header ---------- */
+.hd-back-label, .hd-menu-label { display: inline-flex; align-items: center; gap: 6px; }
+.hd-menu-icon { display: inline-flex; transition: rotate 240ms cubic-bezier(.2,.8,.2,1); }
+.hd-menu-icon[data-open] { rotate: 90deg; }
+.hd--scrolled .hd-toolbar .lg-toolbar-group,
+.hd--scrolled .hd-lang { --lg-glass: rgb(255 255 255 / 0.55); }
+.hd-nav-link { transition: background 180ms ease, color 180ms ease; }
+.hd-nav-link:hover { color: var(--accent); }
+
+.hd-drawer {
+  opacity: 0;
+  translate: 0 -8px;
+  scale: 0.98;
+  transform-origin: top right;
+  transition: opacity 200ms cubic-bezier(.2,.8,.2,1), translate 260ms cubic-bezier(.2,.8,.2,1), scale 260ms cubic-bezier(.2,.8,.2,1);
+}
+.hd-drawer.is-open { opacity: 1; translate: 0 0; scale: 1; }
+.hd-drawer:not(.is-open) { transition-duration: 140ms, 160ms, 160ms; transition-timing-function: ease-in; }
+.hd-drawer button { transition: color 160ms ease, padding-inline-start 200ms ease; }
+.hd-drawer button:hover { color: var(--accent); }
+.hd-drawer button span { color: var(--accent); }
+
+/* ---------- Case / section pages ---------- */
+.cp-back.lg-button, .page-back-btn.lg-button {
+  gap: 6px;
+  border-radius: 999px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+.page-back-btn.lg-button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.cp-links .gl-link > a {
+  min-height: 36px;
+  padding: 0 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+.cp-next-glass { display: block; margin-top: 28px; cursor: pointer; transition: translate 220ms cubic-bezier(.2,.8,.2,1); }
+.cp-next-glass:hover { translate: 0 -2px; }
+.cp-next-glass .cp-next {
+  margin-top: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  width: 100%;
+}
+.cp-next strong .kb-icon { color: var(--accent); vertical-align: -0.08em; transition: translate 200ms ease; }
+.cp-next-glass:hover .cp-next strong .kb-icon { translate: 4px 0; }
+.cp-next-glass:hover .cp-next strong { color: var(--accent); }
+.pub-link .kb-icon, .pub-link { color: var(--accent); }
+
+/* Footer glass */
+.ft-inner.lg-glass {
+  background-image: var(--lg-rim, none);
+  border: 0;
+}
+.ft-contact a { display: inline-flex; align-items: center; gap: 5px; }
+.ft-contact a .kb-icon { opacity: 0.85; }
+
+/* ---------- Motion (oil-ui-pro) ---------- */
+/* Hero entrance: kicker, name, lead, meta, links in reading order, 60ms apart, once, on first paint only. */
+@keyframes pv-rise {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hm-hero-copy > * {
+    animation: pv-rise 620ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hm-hero-copy > :nth-child(1) { animation-delay: 40ms; }
+  .hm-hero-copy > :nth-child(2) { animation-delay: 100ms; }
+  .hm-hero-copy > :nth-child(3) { animation-delay: 170ms; }
+  .hm-hero-copy > :nth-child(4) { animation-delay: 230ms; }
+  .hm-hero-copy > :nth-child(5) { animation-delay: 290ms; }
+  .hm-hero .hm-links > * { animation: pv-rise 520ms cubic-bezier(.2,.7,.2,1) both; }
+  .hm-hero .hm-links > :nth-child(1) { animation-delay: 300ms; }
+  .hm-hero .hm-links > :nth-child(2) { animation-delay: 350ms; }
+  .hm-hero .hm-links > :nth-child(3) { animation-delay: 400ms; }
+  .hm-hero .hm-links > :nth-child(4) { animation-delay: 450ms; }
+  .hm-hero .hm-links > :nth-child(5) { animation-delay: 500ms; }
+  .hm-hero .hm-links > :nth-child(6) { animation-delay: 550ms; }
+  .hm-hero .hm-links > :nth-child(7) { animation-delay: 600ms; }
+  .hm-hero-art { animation: pv-fade 900ms ease both; }
+  .hm-scroll { animation: pv-fade 600ms ease 700ms both; }
+  .hd { animation: pv-fade 500ms ease both; }
+
+  /* Scroll reveal */
+  .rv-pending { opacity: 0; translate: 0 18px; }
+  .rv-in {
+    animation: pv-rise 560ms cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: var(--rv-delay, 0ms);
+  }
+}
+
+/* Press feedback on plain controls */
+.hd-nav-link:active, .hd-drawer button:active, .ft nav button:active { scale: 0.97; }
+
+@media (max-width: 860px) {
+  .hm-hero-dots {
+    -webkit-mask-image:
+      radial-gradient(ellipse 90% 46% at 50% 50%, transparent 0%, transparent 50%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+    mask-image:
+      radial-gradient(ellipse 90% 46% at 50% 50%, transparent 0%, transparent 50%, #000 100%),
+      linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  }
+  .hm-row-arrow { width: 30px; height: 30px; }
+  .hm-mail-glass .hm-mail { gap: 10px; }
+}
+
+/* Sub-pages have no hero, so start the wash at the top. */
+.app:has(.hd--sub)::before { inset: 0; }
+
+/* Scrolled header: content passes underneath, so frost it more to keep nav text legible. */
+.hd--scrolled .lg-toolbar-group,
+.hd--scrolled .lg-tab-bar-glass { --lg-glass: rgb(255 255 255 / 0.62); --lg-blur: 14px; }
+
+/* Soft scrim behind the floating header once content scrolls beneath it. */
+.hd::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -28px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 97%, transparent) 0%, color-mix(in srgb, var(--bg) 94%, transparent) 70%, transparent 100%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.hd--scrolled::before { opacity: 1; }
+
+/* Section divider: a short centred Dots Engine band, faded at both ends. */
+.hm-dots-band {
+  inset: -6px auto auto 50%;
+  translate: -50% 0;
+  width: min(420px, 70%);
+  height: 64px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  mask-composite: intersect;
+}
+
+
+/* ===== PREVIEW v3: self-hosted fonts (Instrument Serif + Cal Sans, both SIL OFL 1.1) + palette switch ===== */
+
+/* Metric-matched fallbacks: when the web font swaps in, line boxes and widths stay put (no layout shift). */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 82.1%;
+  ascent-override: 120.6%;
+  descent-override: 37.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman Italic'), local('Liberation Serif Italic'), local('Times Italic');
+  font-style: italic;
+  size-adjust: 88.1%;
+  ascent-override: 112.4%;
+  descent-override: 35.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cal Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 100.6%;
+  ascent-override: 99.4%;
+  descent-override: 29.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cal Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cal-sans-latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Display serif: hero name, big page/case titles. CJK falls through to Song/serif faces. */
+  --serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
+  /* UI face: section headings, nav, buttons, controls. CJK falls through to PingFang/Noto Sans SC. */
+  --ui: 'Cal Sans', 'Cal Sans Fallback', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Display: Instrument Serif (italic where it already reads well: the hero name). */
+.hm-name, .hm-hero .hm-name, .page-title, .cp-title, .cp-next strong, .hm-mail { font-family: var(--serif); font-weight: 400; }
+.hm-hero .hm-name { letter-spacing: -0.01em; }
+
+/* Section headings, nav, buttons: Cal Sans (single weight 400; no synthetic bold). */
+.hm-sec-head h2,
+.hm .hm-sec-head h2,
+.hd-nav-link,
+.hd-toolbar .lg-toolbar-item,
+.hd-lang .lg-tab, .hd-lang .lg-tab-copy,
+.hd-menu-label,
+.hd-drawer button,
+.gl-link a,
+.hm-hero .lg-button, .hm-sec .lg-button, .lg-button,
+.ft nav button, .ft a,
+.cp-back, .back-link,
+.hm-sec-head .hm-all.lg-button,
+.cp-back.lg-button, .page-back-btn.lg-button {
+  font-family: var(--ui);
+  font-weight: 400;
+}
+.hm-sec-head h2 { letter-spacing: 0; }
+.hd-toolbar > .lg-toolbar-group:first-child .lg-toolbar-item { font-family: var(--ui); letter-spacing: 0.04em; }
+.hd-nav-link { font-size: 14.5px; }
+
+/* Palette switch (Glisse SegmentedControl in the header; also in the mobile drawer). */
+.hd-palette { pointer-events: auto; --lg-tab-width: auto; }
+.hd-palette .lg-tab, .hd-palette .lg-tab-copy { font-family: var(--ui); font-size: 13px; padding-inline: 10px; }
+.hd-palette-opt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.hd-swatch {
+  width: 11px; height: 11px; border-radius: 999px; flex: none;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+.hd-swatch--warm { background: linear-gradient(135deg, #f4a97e, #efc98f); }
+.hd-swatch--cool { background: linear-gradient(135deg, #8fd0bf, #84b6dc); }
+.hd-drawer-palette {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 4px 8px; border-top: 1px solid var(--line);
+}
+.hd-drawer-palette-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+@media (max-width: 860px) {
+  /* Mobile header is tight: the palette switch lives in the Menu drawer instead. */
+  .hd-toolbar .hd-palette:not(.hd-palette--drawer) { display: none; }
+}
+
+
+/* ===== PREVIEW v3e: hero spacing polish (oil-ui-pro iterate) =====
+   Tighter, grouped composition: kicker+name / lead+meta / links, then the Selected Work cue in normal flow.
+   Lead set wider so the bio takes fewer lines. Content untouched. */
+.hm-hero {
+  --hero-gap-cue: clamp(36px, 5vh, 52px);
+  min-height: 0;
+  padding: clamp(112px, 15vh, 148px) var(--pad) clamp(44px, 6vh, 64px);
+  justify-content: flex-start;
+}
+.hm-hero .hm-name { margin-top: 14px; }
+.hm-hero .hm-lead {
+  margin-top: clamp(18px, 2.4vw, 26px);
+  max-width: 980px;
+  font-size: clamp(17px, 1.35vw, 19.5px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.hm-hero .hm-meta { margin-top: 10px; }
+.hm-hero .hm-links { margin-top: 22px; gap: 8px 10px; }
+
+/* Selected Work cue joins the flow under the links instead of being pinned to the hero's bottom edge. */
+.hm-hero .hm-scroll.lg-button,
+.hm-hero .hm-scroll {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  translate: none;
+  transform: none;
+  margin-top: var(--hero-gap-cue);
+}
+
+/* Dots clear the wider lead too. */
+.hm-hero-dots {
+  -webkit-mask-image:
+    radial-gradient(ellipse 66% 50% at 50% 48%, transparent 0%, transparent 46%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 66% 50% at 50% 48%, transparent 0%, transparent 46%, #000 100%),
+    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+/* ZH sets denser, so a slightly narrower measure keeps its last line from dropping to 「系统。」 alone. */
+@media (min-width: 1360px) {
+  html[lang^='zh'] .hm-hero .hm-lead { max-width: 860px; }
+}
+
+@media (max-width: 860px) {
+  .hm-hero {
+    --hero-gap-cue: 32px;
+    padding: 84px 20px 36px;
+  }
+  .hm-hero .hm-name { margin-top: 12px; }
+  .hm-hero .hm-lead { margin-top: 18px; max-width: 100%; line-height: 1.5; }
+  .hm-hero .hm-links { margin-top: 20px; }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .hm-hero { padding-top: 72px; padding-bottom: 28px; }
+  .hm-hero .hm-lead { margin-top: 14px; }
+}
+
+/* ===== PREVIEW v3f: polish the block under the name (oil-ui-pro iterate + ui-self-check) =====
+   Bio split into a short statement (what she builds) + a quieter credentials line; meta, pills and the
+   Selected Work cue brought into one rhythm and one pill system. Text content unchanged, only split. */
+
+/* 1. Statement: the one readable sentence under the name. Darkest secondary ink, larger, balanced lines. */
+.hm-hero .hm-lead {
+  margin-top: clamp(22px, 2.8vw, 30px);
+  max-width: 760px;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.42;
+  letter-spacing: -0.008em;
+  color: var(--unseen-ink);
+  text-wrap: balance;
+}
+html[lang^='zh'] .hm-hero .hm-lead {
+  max-width: 720px;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* 2. Credentials: quieter, smaller, narrower measure than the statement so the two read as different levels. */
+.hm-hero .hm-lead-detail {
+  margin-top: 14px;
+  max-width: 660px;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.65;
+  color: var(--hero-ink-3);
+  text-wrap: pretty;
+}
+html[lang^='zh'] .hm-hero .hm-lead-detail { max-width: 640px; line-height: 1.8; }
+
+/* 3. Meta: same group as the credentials, one clear step down but no longer tiny. */
+.hm-hero .hm-meta {
+  margin-top: 12px;
+  font-family: var(--ui);
+  font-size: 14.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--hero-ink-3);
+}
+
+/* 4. Link pills: one size up, roomier gaps. Group gap (credentials -> links) larger than in-group gaps. */
+.hm-hero .hm-links { margin-top: 28px; gap: 10px 12px; }
+.hm-hero .hm-links .gl-link > a {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+
+/* 5. Selected Work cue: same pill height and type size as the link pills; secondary (no glass fill),
+      set apart from the links by more space than the links have between rows. */
+.hm-hero .hm-scroll.lg-button,
+.hm-hero .hm-scroll {
+  --hero-gap-cue: clamp(26px, 3.4vh, 34px);
+  min-height: 42px;
+  padding: 0 18px;
+  font-family: var(--ui);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  margin-top: var(--hero-gap-cue);
+}
+
+@media (max-width: 860px) {
+  .hm-hero .hm-lead { margin-top: 20px; max-width: 100%; font-size: 19.5px; line-height: 1.42; }
+  html[lang^='zh'] .hm-hero .hm-lead { max-width: 100%; font-size: 19px; }
+  .hm-hero .hm-lead-detail { margin-top: 12px; max-width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .hm-hero .hm-meta { margin-top: 12px; font-size: 14px; }
+  .hm-hero .hm-links { margin-top: 24px; gap: 10px; }
+  .hm-hero .hm-links .gl-link > a { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
+  .hm-hero .hm-scroll.lg-button, .hm-hero .hm-scroll { --hero-gap-cue: 24px; }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .hm-hero .hm-lead { margin-top: 16px; }
+}
+
+/* v3f round 2: 2-line statement on desktop, ZH links on one row, no split compounds, tighter vertical rhythm. */
+.hm-nowrap { white-space: nowrap; }
+@media (min-width: 861px) {
+  .hm-hero { padding-top: clamp(104px, 13vh, 132px); padding-bottom: clamp(32px, 4.5vh, 48px); }
+  .hm-hero-copy { max-width: 1120px; }
+  .hm-hero .hm-lead { max-width: 900px; }
+  html[lang^='zh'] .hm-hero .hm-lead { max-width: 880px; }
+  .hm-hero .hm-lead-detail { max-width: 780px; }
+  html[lang^='zh'] .hm-hero .hm-lead-detail { max-width: 800px; }
+  .hm-hero .hm-links .gl-link > a { min-height: 40px; padding: 0 16px; font-size: 14px; }
+  .hm-hero .hm-scroll.lg-button, .hm-hero .hm-scroll { min-height: 40px; --hero-gap-cue: clamp(20px, 2.8vh, 28px); }
+}
+.hm-hero .hm-lead-detail { color: var(--hero-ink-2); }
+html[lang^='zh'] .hm-hero .hm-lead-detail,
+html[lang^='zh'] .hm-hero .hm-lead { line-break: strict; }
+
+/* v3f round 3: ZH breaks only at punctuation/spaces (no split words); balance the credentials lines. */
+html[lang^='zh'] .hm-hero .hm-lead,
+html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
+.hm-hero .hm-lead-detail { text-wrap: balance; }
+
+
+/* v3f round 5: phones keep normal ZH breaking (keep-all would push unbreakable clauses past the screen edge). */
+@media (max-width: 860px) {
+  html[lang^='zh'] .hm-hero .hm-lead,
+  html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: normal; }
+}
+
+/* v3f round 6: ZH phones size the statement so 「专注于构建溯源优先（Provenance-First）」 fits on its first line
+   (otherwise the line would start with 「（」). */
+@media (max-width: 860px) {
+  html[lang^='zh'] .hm-hero .hm-lead { font-size: 18px; }
+}
+@media (max-width: 374px) {
+  html[lang^='zh'] .hm-hero .hm-lead { font-size: 16.5px; }
+}
+
+/* ===== PREVIEW v3h ===== */
+/* 1. Credentials line removed from the hero; the athlete fact moves into the meta line.
+      Regroup: statement + meta read as one block (small gap), then a larger gap to the link pills. */
+.hm-hero .hm-meta { margin-top: 16px; }
+.hm-hero .hm-links { margin-top: 30px; }
+@media (max-width: 860px) {
+  .hm-hero .hm-meta { margin-top: 14px; }
+  .hm-hero .hm-links { margin-top: 26px; }
+}
+
+/* 2. Nav icons: Kubai 16px, currentColor, icon + label. */
+.hd-nav-link { display: inline-flex; align-items: center; gap: 6px; }
+.hd-nav-icon { flex: none; opacity: 0.8; translate: 0 0.5px; transition: opacity 180ms ease; }
+.hd-nav-link:hover .hd-nav-icon, .hd-nav-link.on .hd-nav-icon { opacity: 1; }
+.hd-drawer button { align-items: center; }
+.hd-drawer-icon { flex: none; color: var(--accent); margin-inline-end: -4px; }
+
+/* v3h round 2: meta wraps only between its · segments; on phones the athlete fact gets its own line
+   instead of leaving a trailing · or splitting 国家. */
+.hm-hero .hm-meta-part { white-space: nowrap; }
+.hm-hero .hm-meta-sep { white-space: pre; }
+@media (max-width: 860px) {
+  .hm-hero .hm-meta-part--last { display: block; margin-top: 2px; }
+  .hm-hero .hm-meta-part:has(+ .hm-meta-part--last) .hm-meta-sep { display: none; }
+}
+
+
+/* ===== PREVIEW v3j: annotated-hero round (oil-ui-pro iterate) =====
+   4. Palette switch removed (desktop header + mobile drawer); site locked to cool.
+   1. The seven hero links move into ONE header capsule with the EN/中 switch (desktop, icon-only) and into the
+      Menu drawer (phones). "Selected Work ↓" cue removed; hero bottom spacing rebalanced.
+   3. Selected Work restyled: grouped panels, hairline rows, concentric radii (see below). */
+
+/* ---- 1. Header actions capsule: 7 icon buttons + divider + EN/中, one container, one control height (34), one radius ---- */
+.hd-actions { pointer-events: auto; }
+.hd-links { display: inline-flex; align-items: center; gap: 0; }
+@media (min-width: 861px) {
+  .hd-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--lg-glass, rgb(255 255 255 / 0.42));
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 3px rgb(20 40 40 / 0.06);
+  }
+  .hd--scrolled .hd-actions { background: rgb(255 255 255 / 0.62); }
+  .hd-actions-sep { width: 1px; height: 18px; margin: 0 2px; background: rgb(18 32 30 / 0.14); flex: none; }
+  .hd-actions .hd-lang { height: 34px; min-height: 34px; --lg-tab-width: 44px; }
+  .hd-actions .hd-lang .lg-tab, .hd-actions .hd-lang .lg-tab-copy { font-size: 12.5px; }
+}
+.hd-link {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, scale 120ms ease;
+}
+.hd-link .kb-icon { opacity: 0.82; transition: opacity 180ms ease; }
+.hd-link:hover, .hd-link:focus-visible { background: rgb(255 255 255 / 0.7); color: var(--accent); }
+.hd-link:hover .kb-icon, .hd-link:focus-visible .kb-icon { opacity: 1; }
+.hd-link:active { scale: 0.94; }
+.hd-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Tooltip with the link name (native title stays as fallback for touch/AT). */
+.hd-link::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  translate: -50% -4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgb(18 32 30 / 0.9);
+  color: #f3f8f7;
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, translate 160ms ease;
+  z-index: 5;
+}
+.hd-link:hover::after, .hd-link:focus-visible::after { opacity: 1; translate: -50% 0; }
+@media (max-width: 860px) {
+  .hd-actions { display: contents; }
+  .hd-links, .hd-actions-sep { display: none; }
+}
+
+/* ---- 1. Drawer profile links (phones) ---- */
+.hd-drawer-links { padding: 14px 4px 10px; border-top: 1px solid var(--line); }
+.hd-drawer-links-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+.hd-drawer-links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hd-drawer a.hd-drawer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-top: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.85);
+  font-family: var(--ui);
+  font-size: 14.5px;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hd-drawer a.hd-drawer-link .kb-icon { color: var(--accent); flex: none; }
+.hd-drawer a.hd-drawer-link:hover { color: var(--accent); }
+
+/* ---- 1. Hero bottom spacing after removing the pills and the cue ---- */
+@media (min-width: 861px) { .hm-hero { padding-bottom: clamp(40px, 6vh, 60px); } }
+@media (max-width: 860px) { .hm-hero { padding-bottom: 32px; } }
+@media (max-width: 860px) and (max-height: 760px) { .hm-hero { padding-bottom: 28px; } }
+
+/* ---- 2. Alignment: desktop ZH bio broke only at punctuation (keep-all): 609px first line over 840px second.
+      Normal CJK breaks let text-wrap: balance even the two lines (729 / 720); no compound is split. ---- */
+@media (min-width: 861px) { html[lang^='zh'] .hm-hero .hm-lead { word-break: normal; } }
+
+
+/* ---- 3. Selected Work: grouped panels (beUI: border-only, concentric radii, rows inside a panel; Bencho: one panel
+      per list with a quiet label above; Obsidian: flat rows, hairline dividers, hover tint). Content unchanged. ---- */
+#work .hm-sec-head { margin-bottom: 8px; }
+
+/* Group header: icon sits in the "01" column, label text starts where the section title starts, hairline runs out to the edge. */
+#work .hm-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 30px 0 12px 6px;
+  font-family: var(--ui);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--unseen-ink);
+}
+#work .hm-sec > div + div > .hm-group { margin-top: 44px; }
+#work .hm-group::after { content: ''; flex: 1; height: 1px; margin-left: 8px; background: rgb(18 32 30 / 0.1); }
+#work .hm-group-icon { color: var(--accent); }
+
+/* One panel per group: border-only, no per-row shadow. Radius 24 = row radius 18 + panel padding 6. */
+#work .hm-work {
+  display: block;
+  gap: 0;
+  padding: 6px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(18 32 30 / 0.09);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+#work .hm-work > li { position: relative; }
+#work .hm-work > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 20px; right: 20px;
+  height: 1px;
+  background: rgb(18 32 30 / 0.08);
+  transition: opacity 160ms ease;
+}
+#work .hm-work > li:hover::before,
+#work .hm-work > li:hover + li::before,
+#work .hm-work > li:focus-within::before,
+#work .hm-work > li:focus-within + li::before { opacity: 0; }
+
+#work .hm-row {
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 18px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+#work .hm-row:hover, #work .hm-row:focus-visible {
+  transform: none;
+  background: rgb(31 95 107 / 0.065);
+  border-color: rgb(31 95 107 / 0.14);
+  box-shadow: none;
+}
+#work .hm-row:active { scale: 0.998; }
+#work .hm-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#work .hm-row-arrow {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(18 32 30 / 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: 0.8;
+  transition: background 160ms ease, box-shadow 160ms ease, translate 220ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease;
+}
+#work .hm-row:hover .hm-row-arrow, #work .hm-row:focus-visible .hm-row-arrow {
+  opacity: 1;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(31 95 107 / 0.35);
+}
+
+/* Category eyebrow above each title, one text column, metric column on the right. */
+#work .hm-row-main .hm-row-tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  color: var(--accent);
+  opacity: 0.9;
+  margin: 0 0 7px;
+}
+@media (min-width: 861px) {
+  #work .hm-row {
+    grid-template-columns: 92px minmax(0, 1fr) minmax(150px, 0.3fr) 34px;
+    column-gap: 24px;
+    padding: 20px 22px 20px 20px;
+    align-items: center;
+  }
+  #work .hm-row-main strong { font-size: clamp(20px, 1.85vw, 24px); line-height: 1.24; letter-spacing: -0.018em; }
+  #work .hm-row-main em { margin-top: 7px; max-width: 68ch; }
+  #work .hm-row-metric { padding-left: 24px; border-left: 1px solid rgb(18 32 30 / 0.08); align-self: center; }
+}
+@media (max-width: 860px) {
+  #work .hm-work { padding: 4px; border-radius: 20px; }
+  #work .hm-row { border-radius: 16px; padding: 16px 16px; }
+  #work .hm-work > li + li::before { left: 16px; right: 16px; }
+  #work .hm-row-main .hm-row-tag { margin: 0 0 6px; font-size: 11px; }
+  #work .hm-group { margin-top: 26px; font-size: 15.5px; }
+}
+
+/* ---- 1. Header fit: the seven link icons + EN/中 need room, so between 861 and 1179px the five section links go
+      icon-only (label stays for screen readers + tooltip). Above 1180px nothing changes. ---- */
+@media (min-width: 861px) and (max-width: 1179px) {
+  .hd-nav-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hd-nav-link { padding: 9px 11px; }
+  .hd-nav { gap: 2px; }
+  .hd-nav-icon { width: 18px; height: 18px; }
+}

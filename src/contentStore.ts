@@ -36,16 +36,16 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     nameNick: '(Alex)',
     nameSuffix: 'Chen',
     role: {
-      en: 'Data journalist & computational builder',
-      zh: '数据记者 / 计算型开发者',
+      en: 'AI Builder & Data Journalist',
+      zh: 'AI Builder & Data Journalist',
     },
     lead: {
-      en: 'I build provenance-first AI tools, archival data pipelines and leakage-audited research systems, so every claim traces back to evidence.',
-      zh: '我构建溯源优先的 AI 工具、档案数据管线与经过泄露审计的研究系统，让每一条结论都能追溯到证据。',
+      en: 'I build provenance-first AI workbenches, automated archival and social-data pipelines, and leakage-audited research systems where every claim traces back to verifiable evidence.',
+      zh: '专注于构建溯源优先（Provenance-First）的 AI 工作台、自动化档案与社媒数据管线，以及经过严格数据泄露审计的计算社会科学系统。',
     },
     meta: {
-      en: 'Northwestern University · Medill ’27 · HCI Certificate · Ex-NCAA D1 & Canadian national sabre fencer',
-      zh: '西北大学 · Medill ’27 · HCI 证书 · 前 NCAA D1 与加拿大国家队佩剑运动员',
+      en: 'Northwestern University · Medill ’27 · HCI Certificate',
+      zh: '西北大学 · Medill ’27 · HCI 证书',
     },
     email: 'alexchen2027@u.northwestern.edu',
     contactNote: {

@@ -1,6 +1,7 @@
 import './Publications.css';
 import { useContent } from './contentStore';
 import { useLang } from './i18n';
+import { KubaiIcon } from './KubaiIcons';
 
 export default function Publications() {
   const { lang } = useLang();
@@ -41,7 +42,7 @@ export default function Publications() {
               </div>
               {p.link && (
                 <a href={p.link} target="_blank" rel="noopener noreferrer" className="pub-link">
-                  {en ? 'View record / live API' : '查看记录 / 在线接口'} <span aria-hidden="true">→</span>
+                  {en ? 'View record / live API' : '查看记录 / 在线接口'} <KubaiIcon name="arrow-right" size={14} />
                 </a>
               )}
             </div>

@@ -3,6 +3,9 @@ import CaseCover from './CaseCover';
 import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
 import { WorkIcon } from './ThemeIcons';
+import { KubaiIcon } from './KubaiIcons';
+import { Button, Glass } from 'glisse';
+import { GlassLink } from './GlassLink';
 
 export default function CasePage({ id, open }: { id: string; open: (id: string | null) => void }) {
   const { lang } = useLang();
@@ -15,9 +18,9 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
 
   return (
     <main id="main-content" className="cp" tabIndex={-1}>
-      <button type="button" className="cp-back" onClick={() => open(null)}>
-        <span aria-hidden="true">←</span> {en ? 'All work' : '全部作品'}
-      </button>
+      <Button type="button" className="cp-back" onClick={() => open(null)}>
+        <KubaiIcon name="arrow-left" size={15} /> {en ? 'All work' : '全部作品'}
+      </Button>
       <p className="cp-kicker">
         <span className="cp-kicker-icon" aria-hidden="true">
           <WorkIcon id={w.id} size={20} />
@@ -78,14 +81,15 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
               {w.links.map((l) => {
                 const isMail = l.url.startsWith('mailto:');
                 return (
-                  <a
+                  <GlassLink
                     key={l.url}
+                    className="cp-link"
                     href={l.url}
                     target={isMail ? undefined : '_blank'}
                     rel={isMail ? undefined : 'noopener noreferrer'}
                   >
-                    {t(l.label, lang)} <span aria-hidden="true">↗</span>
-                  </a>
+                    {t(l.label, lang)} <KubaiIcon name="arrow-up-right" size={14} />
+                  </GlassLink>
                 );
               })}
             </p>
@@ -93,12 +97,20 @@ export default function CasePage({ id, open }: { id: string; open: (id: string |
         )}
       </div>
 
-      <button type="button" className="cp-next" onClick={() => open(next.id)}>
-        <span>{en ? 'Next project' : '下一个项目'}</span>
-        <strong>
-          {t(next.title, lang)} <span aria-hidden="true">→</span>
-        </strong>
-      </button>
+      <Glass
+        className="cp-next-glass"
+        variant="regular"
+        interactive
+        style={{ borderRadius: 24 }}
+        onClick={() => open(next.id)}
+      >
+        <button type="button" className="cp-next" onClick={(e) => { e.stopPropagation(); open(next.id); }}>
+          <span>{en ? 'Next project' : '下一个项目'}</span>
+          <strong>
+            {t(next.title, lang)} <KubaiIcon name="arrow-right" size={26} className="cp-next-arrow" />
+          </strong>
+        </button>
+      </Glass>
     </main>
   );
 }

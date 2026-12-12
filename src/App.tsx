@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
+import { Button } from 'glisse';
+import { KubaiIcon } from './KubaiIcons';
 import Header from './Header';
+
 import Home from './Home';
 import CasePage from './CasePage';
 import Publications from './Publications';
 import Footer from './Footer';
+import './preview.css';
 import { SECTIONS, type SectionKey, type View } from './data';
 import { type BiText, type Lang, LangContext, type RoleLens, t, useLang } from './i18n';
 import { ContentContext, DEFAULT_CONTENT, type PortfolioContent } from './contentStore';
@@ -87,9 +91,9 @@ function Page({ k, onHome }: { k: SectionKey; onHome: () => void }) {
   const copy = SECTION_COPY[k];
   return (
     <main id="main-content" className="page" tabIndex={-1}>
-      <button type="button" className="page-back-btn" onClick={onHome}>
-        <span aria-hidden="true">←</span> {lang === 'en' ? 'Back to Portfolio Overview' : '返回作品集总览'}
-      </button>
+      <Button type="button" className="page-back-btn" onClick={onHome}>
+        <KubaiIcon name="arrow-left" size={15} /> {lang === 'en' ? 'Back to Portfolio Overview' : '返回作品集总览'}
+      </Button>
       <p className="page-no">
         {s.no} / {t(copy.title, lang)}
       </p>
@@ -107,9 +111,9 @@ function NotFoundWork({ id, onHome }: { id: string; onHome: () => void }) {
   const en = lang === 'en';
   return (
     <main id="main-content" className="page" tabIndex={-1}>
-      <button type="button" className="page-back-btn" onClick={onHome}>
-        <span aria-hidden="true">←</span> {en ? 'Back to Portfolio Overview' : '返回作品集总览'}
-      </button>
+      <Button type="button" className="page-back-btn" onClick={onHome}>
+        <KubaiIcon name="arrow-left" size={15} /> {en ? 'Back to Portfolio Overview' : '返回作品集总览'}
+      </Button>
       <p className="page-no">404 / {en ? 'Project not found' : '未找到项目'}</p>
       <h1 className="page-title">{en ? 'Case study not found' : '未找到该案例'}</h1>
       <p className="page-blurb">
@@ -246,8 +250,8 @@ export default function App({ initialContent }: { initialContent?: PortfolioCont
     } else {
       document.title =
         lang === 'en'
-          ? 'Xiaohan (Alex) Chen — Software Builder & Data Journalist'
-          : '陈晓涵 (Alex Chen) — 计算型开发者与数据记者';
+          ? 'Xiaohan (Alex) Chen — AI Builder & Data Journalist'
+          : '陈晓涵 (Alex Chen) — AI Builder & Data Journalist';
     }
   }, [lang, route, content.work]);
 
