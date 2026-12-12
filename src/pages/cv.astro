@@ -8,9 +8,16 @@ export const prerender = true;
 
 const content = loadPortfolioContent();
 const { hero, experience, publications, work, skills } = content;
+const navItems = [
+  { anchor: 'work', label: 'Work', icon: 'blocks' },
+  { anchor: 'experience', label: 'Experience', icon: 'briefcase' },
+  { anchor: 'publications', label: 'Publications', icon: 'newspaper' },
+  { anchor: 'skills', label: 'Skills', icon: 'brain' },
+  { anchor: 'contact', label: 'Contact', icon: 'mail' },
+] as const;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-palette="cool">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,15 +26,19 @@ const { hero, experience, publications, work, skills } = content;
       name="description"
       content={`Curriculum Vitae of ${hero.namePrefix} ${hero.nameNick} ${hero.nameSuffix} — ${hero.meta.en}`}
     />
-    <meta name="theme-color" content="#eceef2" />
+    <meta name="theme-color" content="#eef4f2" />
     <link rel="canonical" href="https://dev.xiaohanchen.cc/cv" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
+    <!-- Same self-hosted OFL fonts as the home page (see public/fonts/LICENSE-*.txt). -->
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       :root {
         --bg: #eceef2;
@@ -209,7 +220,7 @@ const { hero, experience, publications, work, skills } = content;
       .cv-sec-no {
         font-family: var(--mono);
         font-size: 11px;
-        color: var(--red);
+        color: var(--accent);
         letter-spacing: 0.08em;
       }
 
@@ -420,16 +431,342 @@ const { hero, experience, publications, work, skills } = content;
         .cv-entry { break-inside: avoid; margin-bottom: 10px; }
         a { color: var(--ink) !important; border-bottom: 0 !important; }
       }
+
+      /* ============================================================================
+         PREVIEW v8: CV restyled to match the home site. Cool palette, accent #1f5f6b,
+         Instrument Serif + Cal Sans, hero art + colour wash, glass top bar and footer
+         capsule, home section headers (mono number + Cal Sans title), glass panels.
+         Content, order and EN-only stay as they are.
+         ============================================================================ */
+      @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+      @font-face { font-family: 'Cal Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/cal-sans-latin-400-normal.woff2') format('woff2'); }
+
+      :root {
+        --bg: #eef4f2;
+        --ink: #12201e;
+        --ink-soft: #2c403c;
+        --mute: #52665f;
+        --line: rgb(18 32 30 / 0.1);
+        --accent: #1f5f6b;
+        --blue: #1f5f6b;
+        --red: #e11d48;
+        --wash-1: rgba(143, 208, 191, 0.40);
+        --wash-2: rgba(132, 182, 220, 0.36);
+        --wash-3: rgba(159, 180, 223, 0.30);
+        --serif: 'Instrument Serif', 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+        --ui: 'Cal Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+        --sans: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-ui: 14px; --fs-body: 15px; --fs-title: 17px;
+        --fs-row: clamp(19px, 1.55vw, 22px);
+        --fs-h2: clamp(30px, 3.4vw, 44px);
+        --glass: rgb(255 255 255 / 0.62);
+        --cv-w: 1040px;
+      }
+
+      body {
+        position: relative;
+        isolation: isolate;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: var(--fs-body);
+        line-height: 1.62;
+        padding: 14px clamp(12px, 3vw, 32px) 0;
+      }
+      /* Colour wash behind the page, same as the home page below its hero. */
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 520px 0 0 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(46% 22% at 8% 6%, var(--wash-1), transparent 70%),
+          radial-gradient(44% 20% at 94% 22%, var(--wash-2), transparent 70%),
+          radial-gradient(50% 18% at 20% 48%, var(--wash-3), transparent 70%),
+          radial-gradient(46% 18% at 88% 66%, var(--wash-1), transparent 70%),
+          radial-gradient(50% 16% at 30% 88%, var(--wash-2), transparent 70%);
+      }
+      /* Hero art band, the same artwork as the home hero, fading into the page. */
+      .cv-hero-art {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 560px;
+        z-index: -1;
+        pointer-events: none;
+        background: url('/assets/hero-cool.svg') center top / cover no-repeat;
+        -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+        mask-image: linear-gradient(#000 55%, transparent 100%);
+      }
+
+      /* Top bar = home header capsule: glass pill, brand mark, nav links with Kubai icons. */
+      .cv-topbar {
+        max-width: var(--cv-w);
+        margin: 0 auto;
+        padding: 5px 6px 5px 6px;
+        background: rgb(255 255 255 / 0.62);
+        border: 0;
+        box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 3px rgb(20 40 40 / 0.06);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        top: 14px;
+        gap: 10px;
+      }
+      .cv-topbar-left { gap: 10px; min-width: 0; }
+      .cv-brand {
+        display: inline-grid;
+        place-items: center;
+        width: 40px; height: 40px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.7);
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9);
+        font-family: var(--ui);
+        font-size: 16px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .cv-topbar-nav { display: flex; align-items: center; gap: 2px; }
+      .cv-nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 999px;
+        font-family: var(--ui);
+        font-size: var(--fs-ui);
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .18s ease;
+      }
+      .cv-nav-link .kb-icon { color: var(--accent); }
+      .cv-nav-link:hover { background: rgb(255 255 255 / 0.5); }
+
+      .cv-btn {
+        white-space: nowrap;
+        flex: none;
+        height: 38px;
+        padding: 0 16px;
+        font-family: var(--ui);
+        font-size: var(--fs-ui);
+        font-weight: 400;
+        border: 0;
+        background: rgb(255 255 255 / 0.66);
+        box-shadow: inset 0 0 0 1px rgb(18 32 30 / 0.08);
+        color: var(--ink);
+      }
+      .cv-btn .kb-icon { color: var(--accent); }
+      .cv-btn:hover { border-color: transparent; color: var(--accent); background: rgb(255 255 255 / 0.9); transform: none; }
+      .cv-btn-primary { background: var(--ink); color: #f3f8f7; box-shadow: none; }
+      .cv-btn-primary .kb-icon { color: #f3f8f7; }
+      .cv-btn-primary:hover { background: var(--accent); border-color: transparent; color: #fff; }
+      .cv-stamp { font-family: var(--sans); font-size: var(--fs-sm); color: var(--mute); letter-spacing: 0; white-space: nowrap; }
+
+      /* The sheet is no longer a white card: content sits on the page like the home sections. */
+      .cv-sheet {
+        max-width: var(--cv-w);
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0 clamp(4px, 1vw, 12px);
+      }
+
+      .cv-header {
+        padding: clamp(56px, 8vw, 96px) 0 clamp(36px, 5vw, 56px);
+        border-bottom: 0;
+        text-align: center;
+      }
+      .cv-kicker {
+        font-family: var(--sans);
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: #2a2330;
+        margin-bottom: 14px;
+      }
+      .cv-kicker::before { display: none; }
+      .cv-name {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(52px, 7.4vw, 104px);
+        letter-spacing: -0.01em;
+        line-height: 1.02;
+        color: var(--ink);
+      }
+      .cv-name em { font-style: italic; font-weight: 400; color: inherit; }
+      .cv-meta-row { justify-content: center; gap: 8px 18px; margin-top: 20px; font-size: var(--fs-ui); color: var(--hero-ink-3, #2c403c); }
+      .cv-meta-row a { color: var(--ink-soft); border-bottom: 1px solid rgb(31 95 107 / 0.3); }
+      .cv-meta-row a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+      /* Section headers = home: mono number + large Cal Sans title over a hairline. */
+      .cv-sec { margin-top: clamp(44px, 5.5vw, 72px); }
+      .cv-sec-title {
+        align-items: baseline;
+        gap: 14px;
+        padding: 0 6px 14px;
+        margin: 0 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .cv-sec-no { font-size: var(--fs-xs); font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+      .cv-sec-title h2 {
+        font-family: var(--ui);
+        font-size: var(--fs-h2);
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        line-height: 1.12;
+        color: var(--ink);
+      }
+
+      .cv-summary { font-size: var(--fs-body); line-height: 1.68; color: var(--ink-soft); padding: 0 6px; }
+
+      /* Entry surfaces: the home glass panel language. */
+      .cv-sec > .cv-entry,
+      .cv-skills-grid,
+      .cv-sec > .cv-list {
+        background: rgb(255 255 255 / 0.4);
+        border: 1px solid rgb(18 32 30 / 0.09);
+        border-radius: 24px;
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+      }
+      .cv-sec > .cv-entry { padding: 22px 26px; margin-bottom: 12px; }
+      .cv-sec > .cv-entry:last-child { margin-bottom: 0; }
+      .cv-skills-grid { padding: 22px 26px; gap: 10px; }
+      .cv-sec > .cv-list { list-style: none; margin: 0; padding: 14px 26px; }
+      .cv-sec > .cv-list > li { padding: 12px 0; margin: 0; border-top: 1px solid rgb(18 32 30 / 0.08); }
+      .cv-sec > .cv-list > li:first-child { border-top: 0; }
+
+      /* Experience panel, same as the home Experience list. */
+      .cv-sec:has(> .cv-entry--logo) {
+        /* no extra container: each entry is a row inside one panel, built with borders below */
+      }
+      .cv-sec > .cv-entry--logo {
+        border-radius: 0;
+        border-top: 0;
+        border-bottom: 0;
+        margin: 0;
+        padding: 22px 22px;
+        position: relative;
+        background: rgb(255 255 255 / 0.46);
+      }
+      .cv-sec > .cv-entry--logo:first-of-type { border-radius: 24px 24px 0 0; border-top: 1px solid rgb(18 32 30 / 0.09); padding-top: 26px; }
+      .cv-sec > .cv-entry--logo:last-of-type { border-radius: 0 0 24px 24px; border-bottom: 1px solid rgb(18 32 30 / 0.09); padding-bottom: 26px; }
+      .cv-sec > .cv-entry--logo + .cv-entry--logo::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 22px; right: 22px;
+        height: 1px;
+        background: rgb(18 32 30 / 0.08);
+      }
+
+      .cv-entry-head h3 { font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+      .cv-entry-org { color: var(--ink-soft); }
+      .cv-date { font-family: var(--sans); font-size: var(--fs-ui); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .cv-date svg, .cv-props svg { color: var(--accent); opacity: 0.85; }
+      .cv-sub { font-size: var(--fs-ui); color: var(--mute); }
+      .cv-props { font-size: var(--fs-ui); color: var(--ink-soft); }
+      .cv-company { color: var(--accent); font-size: var(--fs-body); }
+      .cv-aff { color: var(--mute); }
+      .cv-list { color: var(--ink-soft); font-size: var(--fs-ui); line-height: 1.62; }
+      .cv-list a, .cv-entry a { color: var(--accent); }
+      .cv-proj-no { color: var(--accent); font-size: var(--fs-xs); }
+      .cv-skill-row { font-size: var(--fs-body); color: var(--ink-soft); }
+      .cv-skill-row strong { color: var(--ink); }
+      .cv-logo-img { background: var(--accent); }
+
+      /* Footer = home footer capsule. */
+      .cv-footer { max-width: var(--cv-w); margin: clamp(48px, 6vw, 80px) auto 28px; }
+      .cv-footer-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        min-height: 50px;
+        padding: 5px 6px 5px 22px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.62);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 3px rgb(20 40 40 / 0.06);
+      }
+      .cv-footer-name { font-family: var(--ui); font-size: var(--fs-ui); color: var(--ink); white-space: nowrap; }
+      .cv-footer-nav { display: flex; align-items: center; justify-content: center; gap: 2px; }
+      .cv-footer .cv-btn-back { justify-self: end; }
+
+      @media (max-width: 1023px) {
+        .cv-topbar-nav { display: none; }
+      }
+      @media (max-width: 860px) {
+        .cv-footer-inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 10px 10px 10px 22px; border-radius: 28px; }
+        .cv-footer-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; margin-left: -10px; }
+      }
+      @media (max-width: 640px) {
+        body { padding: 10px 10px 0; }
+        .cv-topbar { padding: 5px; }
+        .cv-brand { width: 36px; height: 36px; }
+        .cv-btn { height: 36px; padding: 0 13px; font-size: var(--fs-sm); }
+        .cv-btn-back { height: 36px; }
+        .cv-stamp { display: none; }
+        .cv-header { padding: 44px 0 32px; }
+        .cv-sheet { padding: 0 2px; }
+        .cv-sec > .cv-entry, .cv-skills-grid { padding: 18px 18px; border-radius: 20px; }
+        .cv-sec > .cv-list { padding: 8px 18px; border-radius: 20px; }
+        .cv-sec > .cv-entry--logo { padding: 18px 14px; }
+        .cv-sec-title h2 { font-size: clamp(28px, 8vw, 34px); }
+        .cv-footer-inner { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 12px 18px; }
+        .cv-footer .cv-btn-back { display: inline-flex; justify-self: start; }
+        .cv-footer-nav { grid-row: auto; grid-column: auto; }
+      }
+      @media (max-width: 400px) {
+        .cv-stamp { display: none; }
+      }
+
+      @media print {
+        body { background: #fff; padding: 0; font-size: 10pt; line-height: 1.42; color: #111; }
+        body::before, .cv-hero-art, .cv-topbar, .cv-footer { display: none !important; }
+        .cv-sheet { background: #fff; padding: 0; }
+        .cv-header { padding: 0 0 12px; text-align: left; border-bottom: 1px solid #ccc; }
+        .cv-kicker { color: #333; }
+        .cv-name { font-size: 30pt; color: #111; }
+        .cv-meta-row { justify-content: flex-start; color: #333; }
+        .cv-sec { margin-top: 14px; }
+        .cv-sec-title { padding: 0 0 4px; margin-bottom: 8px; border-bottom-color: #bbb; }
+        .cv-sec-title h2 { font-size: 16pt; color: #111; }
+        .cv-sec-no { color: #333; }
+        .cv-summary { padding: 0; }
+        .cv-sec > .cv-entry, .cv-skills-grid, .cv-sec > .cv-list,
+        .cv-sec > .cv-entry--logo, .cv-sec > .cv-entry--logo:first-of-type, .cv-sec > .cv-entry--logo:last-of-type {
+          background: transparent; border: 0; border-radius: 0; padding: 0; margin-bottom: 10px;
+          -webkit-backdrop-filter: none; backdrop-filter: none;
+        }
+        .cv-sec > .cv-list { padding-left: 18px; list-style: disc; }
+        .cv-sec > .cv-list > li { padding: 0; border: 0; margin-bottom: 4px; }
+        .cv-sec > .cv-entry--logo + .cv-entry--logo::before { display: none; }
+        .cv-entry { break-inside: avoid; }
+        .cv-company, .cv-list a, .cv-entry a, .cv-proj-no { color: #111 !important; }
+        .cv-logo-img { background: #111; opacity: 1; }
+        a { color: #111 !important; border-bottom: 0 !important; }
+      }
     </style>
   </head>
   <body>
+    <div class="cv-hero-art" aria-hidden="true"></div>
     <nav class="cv-topbar" aria-label="CV actions">
       <div class="cv-topbar-left">
-        <a class="cv-btn" href="/"><Fragment set:html={kubaiSvgString('arrow-left')} /> Portfolio</a>
+        <a class="cv-brand" href="/" aria-label="Portfolio home">xc</a>
+        <a class="cv-btn cv-btn-back" href="/"><Fragment set:html={kubaiSvgString('arrow-left')} /> Portfolio</a>
         <span class="cv-stamp">Curriculum Vitae · {cv.updatedLabel}</span>
       </div>
+      <div class="cv-topbar-nav" aria-label="Portfolio sections">
+        {navItems.map((n) => (
+          <a class="cv-nav-link" href={'/#' + n.anchor}><Fragment set:html={kubaiSvgString(n.icon, 16)} /><span>{n.label}</span></a>
+        ))}
+      </div>
       <button type="button" class="cv-btn cv-btn-primary" onclick="window.print()">
-        Print / Save PDF <Fragment set:html={kubaiSvgString('arrow-up-right')} />
+        <Fragment set:html={kubaiSvgString('printer', 16)} /> Print / Save PDF
       </button>
     </nav>
 
@@ -445,7 +782,6 @@ const { hero, experience, publications, work, skills } = content;
           <a href="https://orcid.org/0009-0003-7124-5208" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-7124-5208</a>
           <a href="https://dev.xiaohanchen.cc">dev.xiaohanchen.cc</a>
           <a href="https://github.com/alexxhchen-nu" target="_blank" rel="noopener noreferrer">GitHub: alexxhchen-nu</a>
-          <a href="https://huggingface.co/alexxhchen" target="_blank" rel="noopener noreferrer">Hugging Face: alexxhchen</a>
           <a href="https://www.linkedin.com/in/xiaohan-chen-530631293" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </header>
@@ -604,5 +940,17 @@ const { hero, experience, publications, work, skills } = content;
         </div>
       </section>
     </main>
+
+    <footer class="cv-footer">
+      <div class="cv-footer-inner">
+        <span class="cv-footer-name">Xiaohan (Alex) Chen</span>
+        <nav class="cv-footer-nav" aria-label="Footer navigation">
+          {navItems.map((n) => (
+            <a class="cv-nav-link" href={'/#' + n.anchor}><Fragment set:html={kubaiSvgString(n.icon, 16)} /><span>{n.label}</span></a>
+          ))}
+        </nav>
+        <a class="cv-btn cv-btn-back" href="/"><Fragment set:html={kubaiSvgString('arrow-left')} /> Portfolio</a>
+      </div>
+    </footer>
   </body>
 </html>
