@@ -2,6 +2,7 @@
 import { loadPortfolioContent } from '../lib/loadContent';
 import cv from '../content/site/cv.json';
 import { kubaiSvgString } from '../KubaiIcons';
+import { parseEntry, ORG_LOGOS } from '../experienceFields';
 
 export const prerender = true;
 
@@ -264,6 +265,84 @@ const { hero, experience, publications, work, skills } = content;
         white-space: nowrap;
       }
 
+      .cv-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Experience entries: role is the title, company under it, then icon properties (location, work mode). */
+      .cv-props {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px 16px;
+        margin: 3px 0 4px;
+        font-size: 13.5px;
+        color: var(--mute);
+      }
+
+      .cv-company {
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+
+      .cv-aff {
+        font-weight: 400;
+        color: var(--mute);
+      }
+
+      .cv-prop {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .cv-props svg,
+      .cv-date svg {
+        flex: none;
+        color: var(--blue);
+        opacity: 0.8;
+      }
+
+      /* PREVIEW v7: organisation logo at the left of each experience entry, one cool tone via CSS mask. */
+      .cv-entry--logo {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        column-gap: 18px;
+        align-items: start;
+      }
+
+      .cv-logo {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 44px;
+        margin-top: -2px;
+      }
+
+      .cv-logo-img {
+        display: block;
+        height: clamp(18px, calc(26px * pow(2 / var(--logo-ratio, 3), 0.5)), 32px);
+        aspect-ratio: var(--logo-ratio, 3);
+        max-width: 100px;
+        background: var(--blue);
+        opacity: 0.9;
+        -webkit-mask: var(--logo) center / contain no-repeat;
+        mask: var(--logo) center / contain no-repeat;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      @media (max-width: 640px) {
+        .cv-entry--logo {
+          grid-template-columns: 72px minmax(0, 1fr);
+          column-gap: 12px;
+        }
+        .cv-logo { width: 72px; height: 34px; }
+        .cv-logo-img { height: clamp(13px, calc(19px * pow(2 / var(--logo-ratio, 3), 0.5)), 24px); max-width: 72px; }
+      }
+
       .cv-sub {
         margin: 3px 0 6px;
         font-size: 13.5px;
@@ -402,17 +481,33 @@ const { hero, experience, publications, work, skills } = content;
           <span class="cv-sec-no">03</span>
           <h2>Research &amp; Professional Experience</h2>
         </div>
-        {experience.map((item) => (
-          <div class="cv-entry">
-            <div class="cv-entry-head">
-              <h3>{item.role.en} <span class="cv-entry-org">— {item.org.en}</span></h3>
-              <span class="cv-date">{item.period.en}</span>
+        {experience.map((item) => {
+          const f = parseEntry(item, 'en');
+          const logo = ORG_LOGOS[item.id];
+          return (
+            <div class={'cv-entry' + (logo ? ' cv-entry--logo' : '')}>
+              {logo && (
+                <span class="cv-logo" aria-hidden="true">
+                  <span class="cv-logo-img" style={'--logo: url(' + logo.src + '); --logo-ratio: ' + logo.ratio} />
+                </span>
+              )}
+              <div class="cv-entry-body">
+              <div class="cv-entry-head">
+                <h3>{f.role}</h3>
+                <span class="cv-date"><Fragment set:html={kubaiSvgString('calendar', 13)} />{f.dates}</span>
+              </div>
+              <p class="cv-props">
+                <span class="cv-company">{f.company}{f.affiliation && <span class="cv-aff"> · {f.affiliation}</span>}</span>
+                {f.location && <span class="cv-prop"><Fragment set:html={kubaiSvgString('map-pin', 13)} />{f.location}</span>}
+                {f.mode && <span class="cv-prop"><Fragment set:html={kubaiSvgString('laptop', 13)} />{f.mode}</span>}
+              </p>
+              <ul class="cv-list">
+                <li>{item.line.en}</li>
+              </ul>
+              </div>
             </div>
-            <ul class="cv-list">
-              <li>{item.line.en}</li>
-            </ul>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       <section class="cv-sec">
