@@ -1052,20 +1052,18 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
 @media (prefers-reduced-motion: reduce) { .ct-row-arrow, .ct-btn { transition: none; } }
 
 /* ============================================================================
-   PREVIEW v5: Experience = internships first and heavier, research/lab second, one shared time axis.
-   Same panel language as Selected Work (hairline panel, hairline rows); v4 type scale; cool palette.
+   PREVIEW v6: Experience = profile-entry pattern. Internships first and heavier; research/lab second.
+   Role is the title, company sits under it, dates / location / work mode are icon property lines.
+   No timeline bars. Same panel language as Selected Work; v4 type scale; cool palette.
    ============================================================================ */
-.xp { --xp-time: 264px; --xp-edge: 30px; margin-top: 4px; }
+.xp { --xp-props: 232px; margin-top: 4px; }
 .xp-block + .xp-block { margin-top: 40px; }
 
-/* Group header: label + count on the left, year axis on the right (same width as the time column below). */
-.xp-ghead { display: flex; align-items: flex-end; gap: 24px; margin: 22px var(--xp-edge) 10px 6px; }
 .xp-group {
-  flex: 1 1 auto;
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 0;
+  margin: 22px 6px 10px;
   font-family: var(--ui);
   font-size: var(--fs-title);
   font-weight: 400;
@@ -1087,20 +1085,7 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
   font-weight: 500;
   color: var(--accent);
 }
-.xp-axis { position: relative; flex: none; width: var(--xp-time); height: 16px; }
-.xp-axis span {
-  position: absolute;
-  top: 0;
-  padding-left: 6px;
-  border-left: 1px solid rgb(18 32 30 / 0.22);
-  font-family: var(--mono);
-  font-size: var(--fs-2xs);
-  line-height: 16px;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
 
-/* Panels */
 .xp-list {
   list-style: none;
   margin: 0;
@@ -1116,18 +1101,16 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
   border-color: rgb(31 95 107 / 0.22);
 }
 
-/* Rows */
 .xp-row {
   --xp-py: 20px;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) var(--xp-time);
-  grid-template-areas: 'main line time';
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) var(--xp-props);
+  grid-template-areas: 'main line props';
   column-gap: 32px;
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: 18px;
-  transition: background 160ms ease;
 }
 .xp-block--intern .xp-row { --xp-py: 26px; }
 .xp-row + .xp-row::before {
@@ -1136,84 +1119,78 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
   top: 0; left: 20px; right: 20px;
   height: 1px;
   background: rgb(18 32 30 / 0.08);
-  transition: opacity 160ms ease;
 }
 .xp-block--intern .xp-row + .xp-row::before { background: rgb(31 95 107 / 0.14); }
-.xp-row.is-hl, .xp-row.is-hl + .xp-row::before, .xp-row:hover { background-color: rgb(31 95 107 / 0.055); }
-.xp-row.is-hl::before, .xp-row.is-hl + .xp-row::before { opacity: 0; }
 
+/* Title = role; company underneath (LinkedIn / Uxcel order). */
 .xp-main { grid-area: main; padding-block: var(--xp-py); min-width: 0; overflow-wrap: anywhere; }
 .xp-main strong { display: block; font-family: var(--sans); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--unseen-ink); }
-.xp-main em { display: block; margin-top: 6px; font-style: normal; font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
+.xp-company { display: block; margin-top: 6px; font-size: var(--fs-ui); line-height: 1.5; font-weight: 500; color: var(--ink-soft); }
+.xp-aff { font-weight: 400; color: var(--mute); }
 .xp-block--intern .xp-main strong { font-size: var(--fs-row); line-height: 1.24; letter-spacing: -0.018em; }
-.xp-block--intern .xp-main em { margin-top: 7px; font-size: var(--fs-ui); font-weight: 500; color: var(--accent); }
+.xp-block--intern .xp-company { margin-top: 7px; font-size: var(--fs-body); color: var(--accent); }
 .xp-line { grid-area: line; margin: 0; padding-block: var(--xp-py); font-size: var(--fs-ui); line-height: 1.6; color: var(--ink-soft); }
 html[lang^='zh'] .xp-line { line-height: 1.72; }
 
-/* Time column: period text, the span on the shared axis, and who ran alongside. */
-.xp-time { grid-area: time; position: relative; padding-block: var(--xp-py); min-width: 0; }
-.xp-period { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); line-height: 1.4; color: var(--unseen-ink); }
-.xp-block--intern .xp-period { font-weight: 500; color: var(--accent); }
-.xp-track {
-  position: relative;
-  display: block;
-  height: 8px;
-  margin-top: 10px;
-  border-radius: 999px;
-  background-color: rgb(18 32 30 / 0.06);
-  /* year ticks, one per axis label */
-  background-image: linear-gradient(90deg, rgb(18 32 30 / 0.2) 1px, transparent 1px);
-  background-size: calc(100% / var(--xp-years)) 100%;
-  background-repeat: repeat-x;
-}
-.xp-bar {
-  position: absolute;
-  top: 0; bottom: 0;
-  min-width: 8px;
-  border-radius: 999px;
-  background: rgb(31 95 107 / 0.3);
-  box-shadow: inset 0 0 0 1px rgb(31 95 107 / 0.55);
-  transition: opacity 180ms ease, box-shadow 180ms ease;
-}
-.xp-block--intern .xp-bar { background: var(--accent); box-shadow: none; }
-.xp-block--intern .xp-track { height: 12px; }
-.xp-bar.is-open { -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
-.xp-with { display: block; margin-top: 10px; font-size: var(--fs-xs); line-height: 1.5; color: var(--mute); }
-.xp-with span { margin-right: 7px; font-family: var(--mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-html[lang^='zh'] .xp-with span { font-family: var(--sans); letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-xs); }
-
-/* Hover a row: its months are shaded in every row, rows that overlap keep their bars, the rest fade. */
-.xp-band {
-  position: absolute;
-  top: 0; bottom: 0;
-  min-width: 8px;
-  border-radius: 6px;
-  background: rgb(31 95 107 / 0.09);
-  box-shadow: inset 1px 0 0 rgb(31 95 107 / 0.28), inset -1px 0 0 rgb(31 95 107 / 0.28);
-  pointer-events: none;
-}
-.xp.is-hover .xp-row:not(.is-hl):not(.is-with) .xp-bar { opacity: 0.28; }
-.xp-row.is-with .xp-bar, .xp-row.is-hl .xp-bar { box-shadow: 0 0 0 2px rgb(31 95 107 / 0.22); }
+/* Property lines: icon + value, one per line. The label is kept for screen readers. */
+.xp-props { grid-area: props; margin: 0; padding-block: var(--xp-py); padding-top: calc(var(--xp-py) + 3px); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.xp-props > div { display: block; }
+.xp-props dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.xp-props dd { display: flex; align-items: flex-start; gap: 9px; margin: 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.xp-props dd .kb-icon { flex: none; margin-top: 0.12em; color: var(--accent); opacity: 0.85; }
+.xp-block--intern .xp-props dd { color: var(--unseen-ink); }
 
 @media (max-width: 1023px) {
-  .xp { --xp-time: 240px; }
-  .xp-row { grid-template-columns: minmax(0, 1fr) var(--xp-time); grid-template-areas: 'main time' 'line line'; column-gap: 28px; }
-  .xp-main { padding-bottom: 8px; }
-  .xp-time { padding-bottom: 8px; }
+  .xp { --xp-props: 220px; }
+  .xp-row { grid-template-columns: minmax(0, 1fr) var(--xp-props); grid-template-areas: 'main props' 'line line'; column-gap: 28px; }
+  .xp-main, .xp-props { padding-bottom: 10px; }
   .xp-line { padding-top: 0; }
 }
 @media (max-width: 640px) {
-  .xp { --xp-time: 100%; --xp-edge: 0px; }
   .xp-block + .xp-block { margin-top: 30px; }
-  .xp-ghead { flex-wrap: wrap; row-gap: 10px; margin: 20px 0 8px 4px; }
-  .xp-group { flex: 1 1 100%; }
-  .xp-axis { width: calc(100% - 40px); margin-left: 18px; }
+  .xp-group { margin: 20px 4px 8px; }
   .xp-list { padding: 4px; border-radius: 20px; }
-  .xp-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'time' 'line'; padding: 0 16px; border-radius: 16px; --xp-py: 18px; }
+  .xp-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'props' 'line'; padding: 0 16px; border-radius: 16px; --xp-py: 18px; }
   .xp-block--intern .xp-row { --xp-py: 20px; }
   .xp-row + .xp-row::before { left: 14px; right: 14px; }
   .xp-main { padding-bottom: 12px; }
-  .xp-time { padding-block: 0 14px; }
+  .xp-props { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; padding-block: 0 14px; }
   .xp-line { padding-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .xp-row, .xp-bar { transition: none; } }
+
+/* ============================================================================
+   PREVIEW v7: organisation logos. Each logo is drawn as a CSS mask filled with one
+   cool tone (--accent), so every mark shares the Kubai icon colour. All logos sit in
+   the same box at the left of the row, optically sized by aspect ratio, no tile.
+   ============================================================================ */
+.xp { --xp-logo-w: 124px; --xp-logo-h: 52px; }
+.xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr) minmax(0, 1.45fr) var(--xp-props); grid-template-areas: 'logo main line props'; column-gap: 26px; }
+.xp-logo {
+  grid-area: logo;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: var(--xp-logo-w);
+  height: var(--xp-logo-h);
+  margin-top: calc(var(--xp-py) - 12px);
+}
+.xp-logo-img {
+  display: block;
+  height: clamp(20px, calc(30px * pow(2 / var(--logo-ratio, 3), 0.5)), 38px);
+  aspect-ratio: var(--logo-ratio, 3);
+  max-width: calc(var(--xp-logo-w) - 8px);
+  background: var(--accent);
+  opacity: 0.9;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+@media (max-width: 1023px) {
+  .xp { --xp-logo-w: 104px; --xp-logo-h: 46px; }
+  .xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr) var(--xp-props); grid-template-areas: 'logo main props' '. line line'; column-gap: 22px; }
+}
+@media (max-width: 640px) {
+  .xp { --xp-logo-w: 76px; --xp-logo-h: 36px; }
+  .xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr); grid-template-areas: 'logo main' 'props props' 'line line'; column-gap: 14px; }
+  .xp-logo { margin-top: calc(var(--xp-py) - 7px); }
+  .xp-logo-img { height: clamp(14px, calc(21px * pow(2 / var(--logo-ratio, 3), 0.5)), 27px); max-width: var(--xp-logo-w); }
+}
