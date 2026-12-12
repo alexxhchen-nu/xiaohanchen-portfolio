@@ -1,13 +1,15 @@
+import { useState } from 'react';
 import './Home.css';
 import type { View } from './data';
 import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
-import { GroupIcon, SkillIcon, WorkIcon } from './ThemeIcons';
+import { GroupIcon, LinkIcon, SkillIcon, WorkIcon } from './ThemeIcons';
 import { KubaiIcon } from './KubaiIcons';
 import { GlassLink } from './GlassLink';
 import { Button, Glass } from 'glisse';
 import { useReveal } from './motion';
 import DotsField from './DotsField';
+import { PROFILE_LINKS, profileLabel, isExternal } from './profile';
 
 /** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
 function keepTogether(text: string) {
@@ -19,6 +21,30 @@ function keepTogether(text: string) {
     ) : (
       part
     ),
+  );
+}
+
+/** Visible handle/ID next to each contact label; every value below comes from an existing site link or Alex's own message. */
+const CONTACT_VALUE: Record<string, string> = {
+  GitHub: 'alexxhchen-nu',
+  LinkedIn: 'in/xiaohan-chen-530631293',
+  X: '@_axchen_',
+  ORCID: '0009-0003-7124-5208',
+  'Zenodo Preprint': 'doi 10.5281/zenodo.23962378',
+  'Dev Blog': 'dev.xiaohanchen.cc',
+  CV: '/cv',
+};
+
+/** Turns the literal "/cv" in the availability note into a link; the note text itself is unchanged. */
+function renderNote(note: string) {
+  const parts = note.split('/cv');
+  if (parts.length !== 2) return note;
+  return (
+    <>
+      {parts[0]}
+      <a href="/cv">/cv</a>
+      {parts[1]}
+    </>
   );
 }
 
@@ -34,6 +60,24 @@ export default function Home({
   const en = lang === 'en';
   const { hero, work, experience, publications, skills } = content;
   const rootRef = useReveal<HTMLElement>();
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(hero.email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = hero.email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch { /* clipboard unavailable: the mailto link still works */ }
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <main id="main-content" className="hm" tabIndex={-1} ref={rootRef}>
@@ -90,7 +134,6 @@ export default function Home({
                       <span className="hm-row-icon" aria-hidden="true">
                         <WorkIcon id={cs.id} size={26} />
                       </span>
-                      <span className="hm-row-no">{cs.no}</span>
                     </span>
                     <span className="hm-row-main">
                       <span className="hm-row-tag">{t(cs.tag, lang)}</span>
@@ -190,13 +233,42 @@ export default function Home({
           <span aria-hidden="true">05</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
-        <Glass className="hm-mail-glass" style={{ borderRadius: 24 }}>
-          <a className="hm-mail" href={`mailto:${hero.email}`}>
-            <KubaiIcon name="mail" size={22} className="hm-mail-icon" />
-            {hero.email}
-          </a>
-        </Glass>
-        <p>{t(hero.contactNote, lang)}</p>
+        <div className="ct">
+          <div className="ct-main">
+            <p className="ct-status">
+              <span className="ct-dot" aria-hidden="true" />
+              <span>{renderNote(t(hero.contactNote, lang))}</span>
+            </p>
+            <a className="ct-email" href={`mailto:${hero.email}`}>{hero.email}</a>
+            <div className="ct-actions">
+              <button type="button" className="ct-btn ct-btn--primary" onClick={copyEmail}>
+                <KubaiIcon name={copied ? 'check' : 'copy'} size={16} />
+                <span aria-live="polite">{copied ? (en ? 'Copied' : '已复制') : en ? 'Copy email' : '复制邮箱'}</span>
+              </button>
+              <a className="ct-btn" href={`mailto:${hero.email}`}>
+                <KubaiIcon name="mail" size={16} />
+                {en ? 'Write an email' : '写邮件'}
+              </a>
+            </div>
+          </div>
+          <ul className="ct-list">
+            {PROFILE_LINKS.filter((l) => l.label !== 'Email').map((l) => (
+              <li key={l.label}>
+                <a
+                  className="ct-row"
+                  href={l.url}
+                  target={isExternal(l) ? '_blank' : undefined}
+                  rel={isExternal(l) ? 'noopener noreferrer' : undefined}
+                >
+                  <span className="ct-row-icon" aria-hidden="true"><LinkIcon label={l.label} size={18} /></span>
+                  <span className="ct-row-label">{profileLabel(l, lang)}</span>
+                  <span className="ct-row-value">{CONTACT_VALUE[l.label]}</span>
+                  <KubaiIcon name={isExternal(l) ? 'arrow-up-right' : 'arrow-right'} size={16} className="ct-row-arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </main>
   );

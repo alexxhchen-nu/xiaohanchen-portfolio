@@ -887,8 +887,166 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
 /* ---- 1. Header fit: the seven link icons + EN/中 need room, so between 861 and 1179px the five section links go
       icon-only (label stays for screen readers + tooltip). Above 1180px nothing changes. ---- */
 @media (min-width: 861px) and (max-width: 1179px) {
-  .hd-nav-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hd-nav-link { padding: 9px 11px; }
+  .hd .hd-nav-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hd .hd-nav-link { padding: 9px 11px; }
   .hd-nav { gap: 2px; }
   .hd-nav-icon { width: 18px; height: 18px; }
 }
+
+
+/* ============================================================================
+   PREVIEW v4: case codes hidden, Contact redone, footer = header capsule, one type scale.
+   Scale (px): 11 eyebrow · 12 caption · 13 secondary · 14 UI/cards · 15 body · 17 item title · 22 row title · 24 hero lead · 30-44 section title · display name.
+   ============================================================================ */
+:root {
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-ui: 14px;
+  --fs-body: 15px;
+  --fs-title: 17px;
+  --fs-row: clamp(19px, 1.55vw, 22px);
+  --fs-h2: clamp(30px, 3.4vw, 44px);
+}
+
+/* 1. Case codes (CS-xx / DJ-xx) are no longer shown; the icon carries the row. Data/ids stay for URLs and sorting. */
+#work .hm-row-id { gap: 0; }
+@media (min-width: 861px) {
+  #work .hm-row { grid-template-columns: 48px minmax(0, 1fr) minmax(150px, 0.3fr) 34px; }
+}
+
+/* 4. One type scale. Eyebrows and numbers */
+.app .hm-hero .hm-kicker, .app .hm-sec-head > span, .app .hm-skills h3 { font-size: var(--fs-xs); }
+.app .hm-td-badge, #work .hm-row-main .hm-row-tag, .cp-body h2, .cp-next span, .pub-tag { font-size: var(--fs-2xs); }
+.app .hm-hero .hm-meta, .hd-nav-link { font-size: var(--fs-ui); }
+.app .hm .hm-sec-head h2 { font-size: var(--fs-h2); line-height: 1.12; }
+.app #work .hm-group { font-size: var(--fs-title); }
+/* Work rows */
+.app #work .hm-row-main strong { font-size: var(--fs-row); }
+.app #work .hm-row-main em { font-size: var(--fs-ui); }
+.app #work .hm-row-metric b { font-size: var(--fs-title); }
+/* Experience, publications */
+.app #experience .hm-td-main strong, .app #publications .hm-td-main strong { font-size: var(--fs-title); }
+.app #experience .hm-td-main em, .app #publications .hm-td-main em { font-size: var(--fs-sm); }
+.app #experience .hm-tr p { font-size: var(--fs-ui); }
+/* Skills */
+.app .hm-skills p { font-size: var(--fs-body); }
+/* Case + publications sub-pages */
+.cp-body p, .cp-body li { font-size: 16px; }
+.pub-summary { font-size: var(--fs-body); }
+html[lang^='zh'] .app #work .hm-row-main em,
+html[lang^='zh'] .app #experience .hm-tr p,
+html[lang^='zh'] .app .hm-skills p { line-height: 1.72; }
+
+/* 3. Footer hover matches the header nav; link buttons are the same .hd-link as the header. */
+.ft .hd-nav-link { font-size: var(--fs-ui); }
+.ft .hd-nav-link:hover { background: rgb(31 95 107 / 0.08); }
+.ft .hd-nav-link .hd-nav-icon { opacity: 0.8; }
+
+/* 2. Contact: availability + a modest email with copy on the left, labelled link rows on the right (hairline panel like Selected Work). */
+.hm-contact .ct {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4.4vw, 72px);
+  align-items: start;
+  margin-top: 22px;
+}
+.ct-main { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 8px 0 0 4px; min-width: 0; }
+.hm-contact .ct-status { margin: 0; display: flex; align-items: flex-start; gap: 10px; max-width: 40ch; font-size: var(--fs-body); line-height: 1.55; color: var(--unseen-ink); }
+.ct-status a { color: var(--accent); text-underline-offset: 3px; }
+.ct-dot { flex: none; width: 8px; height: 8px; margin-top: 0.5em; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px rgb(31 95 107 / 0.16); }
+.ct-email {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 160ms ease;
+}
+.ct-email:hover, .ct-email:focus-visible { color: var(--accent); }
+.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--ui);
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  background: rgb(255 255 255 / 0.62);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(18 32 30 / 0.1), 0 1px 3px rgb(20 40 40 / 0.06);
+  transition: background 180ms ease, color 180ms ease, scale 120ms ease;
+}
+.ct-btn:hover { background: #fff; color: var(--accent); }
+.ct-btn:active { scale: 0.97; }
+.ct-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ct-btn--primary { background: var(--unseen-ink); color: #f3f8f7; box-shadow: none; }
+.ct-btn--primary:hover { background: var(--accent); color: #fff; }
+.ct-btn .kb-icon { flex: none; }
+
+.ct-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(18 32 30 / 0.09);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+.ct-list > li { position: relative; }
+.ct-list > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 20px; right: 20px;
+  height: 1px;
+  background: rgb(18 32 30 / 0.08);
+  transition: opacity 160ms ease;
+}
+.ct-list > li:hover::before, .ct-list > li:hover + li::before,
+.ct-list > li:focus-within::before, .ct-list > li:focus-within + li::before { opacity: 0; }
+.ct-row {
+  display: grid;
+  grid-template-columns: 20px 132px minmax(0, 1fr) 16px;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  color: var(--unseen-ink);
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.ct-row:hover, .ct-row:focus-visible { background: rgb(31 95 107 / 0.065); border-color: rgb(31 95 107 / 0.14); }
+.ct-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ct-row:active { scale: 0.998; }
+.ct-row-icon { color: var(--accent); display: inline-grid; place-items: center; }
+.ct-row-label { font-family: var(--mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.ct-row-value { font-size: var(--fs-body); color: var(--unseen-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-row-arrow { color: var(--unseen-ink); opacity: 0.4; transition: opacity 160ms ease, translate 220ms cubic-bezier(.2,.8,.2,1); }
+.ct-row:hover .ct-row-arrow, .ct-row:focus-visible .ct-row-arrow { opacity: 1; translate: 2px -2px; color: var(--accent); }
+html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-xs); font-family: var(--sans); }
+
+@media (max-width: 860px) {
+  .hm-contact .ct { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ct-main { padding-left: 0; }
+  .ct-list { border-radius: 20px; padding: 4px; }
+  .ct-list > li + li::before { left: 14px; right: 14px; }
+  .ct-row { grid-template-columns: 20px minmax(0, 1fr) 16px; grid-template-areas: 'icon label arrow' 'icon value arrow'; row-gap: 2px; padding: 12px 14px; border-radius: 16px; }
+  .ct-row-icon { grid-area: icon; }
+  .ct-row-label { grid-area: label; }
+  .ct-row-value { grid-area: value; }
+  .ct-row-arrow { grid-area: arrow; }
+}
+@media (hover: none) { .ct-btn:hover { background: rgb(255 255 255 / 0.62); color: var(--unseen-ink); } .ct-btn--primary:hover { background: var(--unseen-ink); color: #f3f8f7; } }
+@media (prefers-reduced-motion: reduce) { .ct-row-arrow, .ct-btn { transition: none; } }

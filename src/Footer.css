@@ -1,3 +1,4 @@
+/* Footer = the header capsule language: one glass pill, the same 34px round link buttons, the same nav link style and type size. */
 .ft {
   max-width: var(--container);
   width: 100%;
@@ -5,28 +6,31 @@
   padding: 0 var(--pad);
 }
 .ft-inner {
-  padding: 18px 24px;
-  border-radius: 22px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  font-family: var(--sans);
-  font-size: 13px;
+  min-height: 46px;
+  padding: 3px 3px 3px 22px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 3px rgb(20 40 40 / 0.06);
 }
-.ft nav { display: flex; gap: clamp(12px, 1.8vw, 24px); flex-wrap: wrap; justify-content: center; }
-.ft nav button { display: inline-flex; align-items: center; min-height: 32px; color: var(--mute); transition: color .15s; }
-.ft nav button:hover { color: var(--blue); }
-.ft-contact { text-align: end; color: var(--mute); }
-.ft-contact a { display: inline-flex; align-items: center; min-height: 32px; color: var(--blue); text-decoration: none; }
-.ft-contact a:hover { text-decoration: underline; }
-@media (max-width: 760px) {
-  .ft-inner { grid-template-columns: minmax(0, 1fr); border-radius: 18px; padding: 18px 20px; }
-  .ft nav { justify-content: flex-start; }
-  .ft-contact { text-align: start; }
+.ft-name { font-family: var(--ui); font-size: 14px; color: var(--unseen-ink); white-space: nowrap; }
+.ft-nav { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.ft-links { display: inline-flex; align-items: center; justify-self: end; }
+/* Tooltips open upward: the footer is the last thing on the page. */
+.ft .hd-link::after { top: auto; bottom: calc(100% + 12px); translate: -50% 4px; }
+.ft .hd-link:hover::after, .ft .hd-link:focus-visible::after { translate: -50% 0; }
+
+@media (max-width: 1179px) {
+  .ft-inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 10px 10px 10px 22px; border-radius: 28px; }
+  .ft-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; margin-left: -10px; }
+}
+@media (max-width: 560px) {
+  .ft-inner { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 12px 18px; }
+  .ft-nav { grid-row: auto; grid-column: auto; margin-left: -8px; }
+  .ft-links { justify-self: start; flex-wrap: wrap; margin-left: -6px; }
 }

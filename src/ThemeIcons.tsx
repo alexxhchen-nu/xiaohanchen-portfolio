@@ -39,6 +39,7 @@ const LINK_ICONS: Record<string, KubaiName> = {
   Email: 'mail',
   GitHub: 'code', // Kubai has no GitHub brand mark
   LinkedIn: 'briefcase', // Kubai has no LinkedIn brand mark
+  X: 'message-circle', // Kubai has no X brand mark
   ORCID: 'id-badge', // Kubai has no ORCID brand mark
   'Zenodo Preprint': 'archive',
   'Dev Blog': 'rss',

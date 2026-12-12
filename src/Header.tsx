@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Glass, SegmentedControl, Toolbar, type ToolbarEntry } from 'glisse';
-import { PERSONAL_LINKS } from './i18n';
 import { LinkIcon } from './ThemeIcons';
+import { PROFILE_LINKS, ProfileIconLinks, isExternal, profileLabel } from './profile';
 import './Header.css';
 import { type BiText, t, useLang } from './i18n';
 import { KubaiIcon, type KubaiName } from './KubaiIcons';
@@ -21,15 +21,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'skills', no: '04', label: { en: 'Skills', zh: '技能' }, anchor: 'skills' , icon: 'brain' },
   { id: 'contact', no: '05', label: { en: 'Contact', zh: '联系' }, anchor: 'contact' , icon: 'mail' },
 ];
-
-const LINK_ZH: Record<string, string> = {
-  Email: '邮箱',
-  'Zenodo Preprint': 'Zenodo 预印本',
-  'Dev Blog': '技术博客',
-};
-
-/** The seven hero links (six profiles + CV), now in the header on desktop and in the Menu drawer on phones. */
-const HEADER_LINKS: { label: string; url: string }[] = [...PERSONAL_LINKS, { label: 'CV', url: '/cv' }];
 
 export default function Header({
   isSubView,
@@ -135,28 +126,8 @@ export default function Header({
     </nav>,
     'spacer',
     <div key="actions" className="hd-actions">
-      <nav className="hd-links" aria-label={lang === 'en' ? 'Profile links' : '个人链接'}>
-        {HEADER_LINKS.map((l) => {
-          const isMail = l.url.startsWith('mailto:');
-          const external = !isMail && l.url.startsWith('http');
-          const label = lang === 'en' ? l.label : LINK_ZH[l.label] ?? l.label;
-          return (
-            <a
-              key={l.label}
-              className="hd-link"
-              href={l.url}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener noreferrer' : undefined}
-              aria-label={label}
-              title={label}
-              data-tip={label}
-            >
-              <LinkIcon label={l.label} size={17} />
-            </a>
-          );
-        })}
-      </nav>
-      <span className="hd-actions-sep" aria-hidden="true" />
+      <ProfileIconLinks />
+<span className="hd-actions-sep" aria-hidden="true" />
       <SegmentedControl
         key="lang"
         className="hd-lang"
@@ -213,10 +184,9 @@ export default function Header({
             <div className="hd-drawer-links" role="group" aria-label={lang === 'en' ? 'Profile links' : '个人链接'}>
               <span className="hd-drawer-links-label">{lang === 'en' ? 'Links' : '链接'}</span>
               <div className="hd-drawer-links-grid">
-                {HEADER_LINKS.map((l) => {
-                  const isMail = l.url.startsWith('mailto:');
-                  const external = !isMail && l.url.startsWith('http');
-                  const label = lang === 'en' ? l.label : LINK_ZH[l.label] ?? l.label;
+                {PROFILE_LINKS.map((l) => {
+                  const external = isExternal(l);
+                  const label = profileLabel(l, lang);
                   return (
                     <a
                       key={l.label}
