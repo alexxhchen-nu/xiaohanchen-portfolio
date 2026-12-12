@@ -1050,3 +1050,170 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
 }
 @media (hover: none) { .ct-btn:hover { background: rgb(255 255 255 / 0.62); color: var(--unseen-ink); } .ct-btn--primary:hover { background: var(--unseen-ink); color: #f3f8f7; } }
 @media (prefers-reduced-motion: reduce) { .ct-row-arrow, .ct-btn { transition: none; } }
+
+/* ============================================================================
+   PREVIEW v5: Experience = internships first and heavier, research/lab second, one shared time axis.
+   Same panel language as Selected Work (hairline panel, hairline rows); v4 type scale; cool palette.
+   ============================================================================ */
+.xp { --xp-time: 264px; --xp-edge: 30px; margin-top: 4px; }
+.xp-block + .xp-block { margin-top: 40px; }
+
+/* Group header: label + count on the left, year axis on the right (same width as the time column below). */
+.xp-ghead { display: flex; align-items: flex-end; gap: 24px; margin: 22px var(--xp-edge) 10px 6px; }
+.xp-group {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-family: var(--ui);
+  font-size: var(--fs-title);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--unseen-ink);
+}
+.xp-group::after { content: ''; flex: 1; height: 1px; margin-left: 8px; background: rgb(18 32 30 / 0.1); }
+.xp-gicon { color: var(--accent); }
+.xp-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgb(31 95 107 / 0.1);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  color: var(--accent);
+}
+.xp-axis { position: relative; flex: none; width: var(--xp-time); height: 16px; }
+.xp-axis span {
+  position: absolute;
+  top: 0;
+  padding-left: 6px;
+  border-left: 1px solid rgb(18 32 30 / 0.22);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  line-height: 16px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panels */
+.xp-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.4);
+  border: 1px solid rgb(18 32 30 / 0.09);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+.xp-block--intern .xp-list {
+  background: linear-gradient(rgb(31 95 107 / 0.05), rgb(31 95 107 / 0.05)), rgb(255 255 255 / 0.66);
+  border-color: rgb(31 95 107 / 0.22);
+}
+
+/* Rows */
+.xp-row {
+  --xp-py: 20px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) var(--xp-time);
+  grid-template-areas: 'main line time';
+  column-gap: 32px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  transition: background 160ms ease;
+}
+.xp-block--intern .xp-row { --xp-py: 26px; }
+.xp-row + .xp-row::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 20px; right: 20px;
+  height: 1px;
+  background: rgb(18 32 30 / 0.08);
+  transition: opacity 160ms ease;
+}
+.xp-block--intern .xp-row + .xp-row::before { background: rgb(31 95 107 / 0.14); }
+.xp-row.is-hl, .xp-row.is-hl + .xp-row::before, .xp-row:hover { background-color: rgb(31 95 107 / 0.055); }
+.xp-row.is-hl::before, .xp-row.is-hl + .xp-row::before { opacity: 0; }
+
+.xp-main { grid-area: main; padding-block: var(--xp-py); min-width: 0; overflow-wrap: anywhere; }
+.xp-main strong { display: block; font-family: var(--sans); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--unseen-ink); }
+.xp-main em { display: block; margin-top: 6px; font-style: normal; font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
+.xp-block--intern .xp-main strong { font-size: var(--fs-row); line-height: 1.24; letter-spacing: -0.018em; }
+.xp-block--intern .xp-main em { margin-top: 7px; font-size: var(--fs-ui); font-weight: 500; color: var(--accent); }
+.xp-line { grid-area: line; margin: 0; padding-block: var(--xp-py); font-size: var(--fs-ui); line-height: 1.6; color: var(--ink-soft); }
+html[lang^='zh'] .xp-line { line-height: 1.72; }
+
+/* Time column: period text, the span on the shared axis, and who ran alongside. */
+.xp-time { grid-area: time; position: relative; padding-block: var(--xp-py); min-width: 0; }
+.xp-period { display: block; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); line-height: 1.4; color: var(--unseen-ink); }
+.xp-block--intern .xp-period { font-weight: 500; color: var(--accent); }
+.xp-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background-color: rgb(18 32 30 / 0.06);
+  /* year ticks, one per axis label */
+  background-image: linear-gradient(90deg, rgb(18 32 30 / 0.2) 1px, transparent 1px);
+  background-size: calc(100% / var(--xp-years)) 100%;
+  background-repeat: repeat-x;
+}
+.xp-bar {
+  position: absolute;
+  top: 0; bottom: 0;
+  min-width: 8px;
+  border-radius: 999px;
+  background: rgb(31 95 107 / 0.3);
+  box-shadow: inset 0 0 0 1px rgb(31 95 107 / 0.55);
+  transition: opacity 180ms ease, box-shadow 180ms ease;
+}
+.xp-block--intern .xp-bar { background: var(--accent); box-shadow: none; }
+.xp-block--intern .xp-track { height: 12px; }
+.xp-bar.is-open { -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+.xp-with { display: block; margin-top: 10px; font-size: var(--fs-xs); line-height: 1.5; color: var(--mute); }
+.xp-with span { margin-right: 7px; font-family: var(--mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+html[lang^='zh'] .xp-with span { font-family: var(--sans); letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-xs); }
+
+/* Hover a row: its months are shaded in every row, rows that overlap keep their bars, the rest fade. */
+.xp-band {
+  position: absolute;
+  top: 0; bottom: 0;
+  min-width: 8px;
+  border-radius: 6px;
+  background: rgb(31 95 107 / 0.09);
+  box-shadow: inset 1px 0 0 rgb(31 95 107 / 0.28), inset -1px 0 0 rgb(31 95 107 / 0.28);
+  pointer-events: none;
+}
+.xp.is-hover .xp-row:not(.is-hl):not(.is-with) .xp-bar { opacity: 0.28; }
+.xp-row.is-with .xp-bar, .xp-row.is-hl .xp-bar { box-shadow: 0 0 0 2px rgb(31 95 107 / 0.22); }
+
+@media (max-width: 1023px) {
+  .xp { --xp-time: 240px; }
+  .xp-row { grid-template-columns: minmax(0, 1fr) var(--xp-time); grid-template-areas: 'main time' 'line line'; column-gap: 28px; }
+  .xp-main { padding-bottom: 8px; }
+  .xp-time { padding-bottom: 8px; }
+  .xp-line { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .xp { --xp-time: 100%; --xp-edge: 0px; }
+  .xp-block + .xp-block { margin-top: 30px; }
+  .xp-ghead { flex-wrap: wrap; row-gap: 10px; margin: 20px 0 8px 4px; }
+  .xp-group { flex: 1 1 100%; }
+  .xp-axis { width: calc(100% - 40px); margin-left: 18px; }
+  .xp-list { padding: 4px; border-radius: 20px; }
+  .xp-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'time' 'line'; padding: 0 16px; border-radius: 16px; --xp-py: 18px; }
+  .xp-block--intern .xp-row { --xp-py: 20px; }
+  .xp-row + .xp-row::before { left: 14px; right: 14px; }
+  .xp-main { padding-bottom: 12px; }
+  .xp-time { padding-block: 0 14px; }
+  .xp-line { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-row, .xp-bar { transition: none; } }

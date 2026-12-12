@@ -9,6 +9,7 @@ import { GlassLink } from './GlassLink';
 import { Button, Glass } from 'glisse';
 import { useReveal } from './motion';
 import DotsField from './DotsField';
+import Experience from './Experience';
 import { PROFILE_LINKS, profileLabel, isExternal } from './profile';
 
 /** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
@@ -158,28 +159,7 @@ export default function Home({
           <span aria-hidden="true">02</span>
           <h2>{en ? 'Experience' : '经历'}</h2>
         </header>
-        <div className="hm-table">
-          {experience.map((x) => {
-            const isIntern =
-              x.kind === 'internship' ||
-              (!x.kind && (/\bintern\b/i.test(x.role.en) || x.role.zh.includes('实习')));
-            return (
-              <div key={x.id} className={isIntern ? 'hm-tr hm-tr--intern' : 'hm-tr'}>
-                <span className="hm-td-period">{t(x.period, lang)}</span>
-                <span className="hm-td-main">
-                  <strong>{t(x.org, lang)}</strong>
-                  <em>
-                    {t(x.role, lang)}
-                    {isIntern && (
-                      <span className="hm-td-badge">{en ? 'Internship' : '实习'}</span>
-                    )}
-                  </em>
-                </span>
-                <p>{t(x.line, lang)}</p>
-              </div>
-            );
-          })}
-        </div>
+        <Experience items={experience} />
       </section>
 
       <section className="hm-sec" id="publications" data-reveal>
