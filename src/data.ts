@@ -64,6 +64,6 @@ export const PUBLICATIONS: Publication[] = [
     orcid: '0009-0003-7124-5208',
     summary: 'Synthesizes 9 close-read empirical studies (from 35 OpenAlex candidates) on child/adolescent multi-informant correlation and AI clinical documentation errors (omission under concision, sibling attribution bleed, missing-vs-negative conflation) into a testable software specification.',
     artifacts: ['Assessment & Documentation Evidence Matrices', 'Synthetic Benchmark Fixtures (TRAIN-A / TRAIN-B)'],
-    link: 'https://github.com/alexxhchen-nu/psychtool',
+    link: 'https://github.com/alexxhchen-nu/casemoor',
   },
 ];

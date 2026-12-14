@@ -138,7 +138,7 @@ export const ROLE_LENSES: {
     label: { en: 'AI & Agent Engineering', zh: 'AI 与智能体工程' },
     hint: {
       en: 'Prioritizes real-time LiveKit state machines, provenance guardrails, and MCP/CLI/3D toolchains.',
-      zh: '优先展示 LiveKit 实时状态机、Psychtool 溯源护栏与 MCP/CLI/3D 全栈工具链。',
+      zh: '优先展示 LiveKit 实时状态机、Casemoor 溯源护栏与 MCP/CLI/3D 全栈工具链。',
     },
     order: ['psychtool', 'speakeasy', 'untangle', 'comap-pipeline', 'trauma-audit', 'legal-archive'],
   },
@@ -396,10 +396,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: 'Clinical NLP · Provenance HCI · Local-First Safety Baseline',
       zh: '临床 NLP · 句级证据溯源 · 本地优先隐私护栏',
     },
-    status: { en: 'Open-Source Prototype · 23 ADRs', zh: '开源原型 · 23 份架构决策记录' },
+    status: { en: 'Research Prototype · Local-First', zh: '研究阶段原型 · 本地优先' },
     title: {
-      en: 'psychtool — Source-Traceable Clinical Background Writing Workspace',
-      zh: 'psychtool — 句级溯源与多信息源冲突保留的临床背景写作工作台',
+      en: 'Casemoor (formerly psychtool) — Source-Traceable Clinical Background Writing Workspace',
+      zh: 'Casemoor（原名 psychtool）— 句级溯源与多信息源冲突保留的临床背景写作工作台',
     },
     subtitle: {
       en: 'Grounded in a 9-study empirical synthesis (341-study meta-analysis): enforces SQLite cross-case foreign-key isolation, atomic edit invalidation cascades, and zero diagnostic fabrication.',
@@ -410,8 +410,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       zh: '青少年自述、照护者与教师报告在临床评估中往往仅呈低到中等相关；通用大模型摘要会自动抹平时间线分歧、把兄弟姐妹病史张冠李戴给受评者，或把“未提及”篡改为“阴性”。',
     },
     architecture: {
-      en: '3-pane FastAPI + React/SQLite architecture (Sections | Draft | Source Cards) governed by 23 Architecture Decision Records (ADRs): loopback-only binding, session token + CSP headers, cloud-sync folder refusal, hash-chained audit_log, and transactional stale-claim cascades.',
-      zh: '采用 FastAPI + React + 单库 SQLite 三栏工作台（章节｜草稿｜来源卡），沉淀 23 份架构决策记录（ADR）：仅绑定 Loopback、会话级 Token 与严格 CSP、拒绝云同步目录、哈希链审计日志，以及单事务内“改源即降级待核”连锁。',
+      en: '3-pane FastAPI + React/SQLite architecture (Sections | Draft | Source Cards) governed by explicit Architecture Decision Records (ADRs): loopback-only binding, session token + CSP headers, cloud-sync folder refusal, hash-chained audit_log, and transactional stale-claim cascades.',
+      zh: '采用 FastAPI + React + 单库 SQLite 三栏工作台（章节｜草稿｜来源卡），遵循多份架构决策记录（ADR）：仅绑定 Loopback、会话级 Token 与严格 CSP、拒绝云同步目录、哈希链审计日志，以及单事务内“改源即降级待核”连锁。',
     },
     outcome: {
       en: 'Every factual draft sentence links to active same-case evidence; diagnostic sections remain strictly human-authored ("This is not a diagnosis. The diagnosis is yours."), backed by a Playwright E2E security test suite.',
@@ -427,18 +427,18 @@ export const CASE_STUDIES: CaseStudy[] = [
         zh: '原子级更正连锁（ADR 0018）：上游证据分类变更时，同一事务内自动将下游陈述与已批段落退回 Needs review。',
       },
       {
-        en: 'Local security baseline (ADR 0011): loopback-only server, cloud-folder block, X-Psychtool-Token auth, and Playwright E2E security suite.',
+        en: 'Local security baseline (ADR 0011): loopback-only server, cloud-folder block, session token auth, and Playwright E2E security suite.',
         zh: '本地安全基线（ADR 0011）：仅本地回环监听、拦截云盘同步目录、全接口令牌校验及 Playwright 安全端到端测试。',
       },
     ],
     metrics: [
-      { value: '23 ADRs', label: { en: 'Safety & UX Decisions', zh: '架构与安全决策记录' } },
-      { value: '9 Studies', label: { en: 'Empirical Synthesis Base', zh: '精读实证文献基座' } },
-      { value: '100%', label: { en: 'Same-Case FK Isolation', zh: '同案外键隔离率' } },
+      { value: 'Synthetic Only', label: { en: 'Research-Stage Materials', zh: '仅限合成或公开资料' } },
+      { value: 'Human-Review', label: { en: 'Clinician-Authored Sections', zh: '人工审阅与诊断边界' } },
+      { value: 'Preview → Approve', label: { en: 'Explicit Request Gate', zh: '先预览后单次发送' } },
     ],
     stack: ['Python', 'FastAPI', 'SQLite (Schema v7)', 'React / TypeScript', 'Playwright E2E'],
     links: [
-      { label: { en: 'GitHub Repo (psychtool)', zh: 'GitHub 仓库 (psychtool)' }, url: 'https://github.com/alexxhchen-nu/psychtool' },
+      { label: { en: 'GitHub Repo (casemoor)', zh: 'GitHub 仓库 (casemoor)' }, url: 'https://github.com/alexxhchen-nu/casemoor' },
       { label: { en: 'Jump to Live Workbench ↓', zh: '跳转下方实时工作台 ↓' }, url: '#psychtool-workbench' },
     ],
   },
