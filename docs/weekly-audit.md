@@ -19,7 +19,7 @@
 - [ ] R2 cover image coverage / 实景封面覆盖率: **1/18** (others use minimal geometric SVG covers; add R2 URLs in Keystatic anytime)
 - [ ] Active listed project / 已收录项目活跃: **[AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ)** (`CS-07`, 0d ago) — consider refreshing metrics/status
 - [ ] Active listed project / 已收录项目活跃: **[archive-seance](https://github.com/alexxhchen-nu/archive-seance)** (`CS-08`, 3d ago) — consider refreshing metrics/status
-- [ ] Active listed project / 已收录项目活跃: **[psychtool](https://github.com/alexxhchen-nu/psychtool)** (`CS-05`, 6d ago) — consider refreshing metrics/status
+- [ ] Active listed project / 已收录项目活跃: **[casemoor](https://github.com/alexxhchen-nu/casemoor)** (`CS-05`, formerly `psychtool`) — consider refreshing metrics/status
 - [ ] Active listed project / 已收录项目活跃: **[oil-studio-suite](https://github.com/alexxhchen-nu/oil-studio-suite)** (`CS-13`, 8d ago) — consider refreshing metrics/status
 - [ ] Active listed project / 已收录项目活跃: **[inkstone-workspace](https://github.com/alexxhchen-nu/inkstone-workspace)** (`CS-11`, 9d ago) — consider refreshing metrics/status
 - [ ] Active listed project / 已收录项目活跃: **[MaestrIQ](https://github.com/alexxhchen-nu/MaestrIQ)** (`CS-09`, 11d ago) — consider refreshing metrics/status
@@ -47,7 +47,7 @@ Scanned **21** non-fork public repos under `alexxhchen-nu` against `src/content/
 
 - **[AgoraIQ](https://github.com/alexxhchen-nu/AgoraIQ)** (`CS-07`): pushed 0d ago (⭐ 0)
 - **[archive-seance](https://github.com/alexxhchen-nu/archive-seance)** (`CS-08`): pushed 3d ago (⭐ 0)
-- **[psychtool](https://github.com/alexxhchen-nu/psychtool)** (`CS-05`): pushed 6d ago (⭐ 0)
+- **[casemoor](https://github.com/alexxhchen-nu/casemoor)** (`CS-05`, formerly `psychtool`): pushed 6d ago (⭐ 0)
 - **[oil-studio-suite](https://github.com/alexxhchen-nu/oil-studio-suite)** (`CS-13`): pushed 8d ago (⭐ 0)
 - **[inkstone-workspace](https://github.com/alexxhchen-nu/inkstone-workspace)** (`CS-11`): pushed 9d ago (⭐ 0)
 - **[MaestrIQ](https://github.com/alexxhchen-nu/MaestrIQ)** (`CS-09`): pushed 11d ago (⭐ 1)
