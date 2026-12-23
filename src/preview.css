@@ -451,11 +451,11 @@ html[data-palette='warm'] .hm-hero-art--cool { display: none; }
   --ui: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* Display: Instrument Serif (italic where it already reads well: the hero name). */
+/* Display: Curto Serif (italic where it already reads well: the hero name). */
 .hm-name, .hm-hero .hm-name, .page-title, .cp-title, .cp-next strong, .hm-mail { font-family: var(--serif); font-weight: 400; }
 .hm-hero .hm-name { letter-spacing: -0.01em; }
 
-/* Section headings, nav, buttons: Cal Sans (single weight 400; no synthetic bold). */
+/* Section headings, nav, buttons: Instrument Sans (single weight 400; no synthetic bold). */
 .hm-sec-head h2,
 .hm .hm-sec-head h2,
 .hd-nav-link,

@@ -14,12 +14,6 @@ importers:
       '@astrojs/react':
         specifier: ^7.1.9
         version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(vite@8.4.0(esbuild@0.28.2)(yaml@2.9.1))
-      '@fontsource/cal-sans':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/instrument-serif':
-        specifier: 5.3.1
-        version: 5.3.1
       '@keystatic/astro':
         specifier: ^6.0.0
         version: 6.0.0(@keystatic/core@0.6.10(@keystar/ui@0.10.1(react-aria@3.50.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react-dom@19.2.4(react@19.2.4))(react-stately@3.48.0(react@19.2.4))(react@19.2.4))(react-aria@3.50.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react-dom@19.2.4(react@19.2.4))(react-stately@3.48.0(react@19.2.4))(react@19.2.4))(astro@7.4.13(esbuild@0.28.2)(idb-keyval@6.3.0)(yaml@2.9.1))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -610,12 +604,6 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
-
-  '@fontsource/cal-sans@5.3.1':
-    resolution: {integrity: sha512-eJQH45M9vbROIp5PhByo4N6WBQDmmTYfPQZNUTv+W5C5HbShM4BT+nUkld1wiyt3NRiUe4xKemG0WBImh+4ZYg==}
-
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
 
   '@graphql-typed-document-node/core@3.2.0':
     resolution: {integrity: sha512-mB9oAsNCm9aM3/SOv4YtBMqZbYj10R7dkq8byBqxGY/ncFwhf2oQzMV+LCRlWoDSEBJ3COiR1yeDvMtsoOsuFQ==}
@@ -3311,10 +3299,6 @@ snapshots:
       tabbable: 6.5.2
 
   '@floating-ui/utils@0.2.12': {}
-
-  '@fontsource/cal-sans@5.3.1': {}
-
-  '@fontsource/instrument-serif@5.3.1': {}
 
   '@graphql-typed-document-node/core@3.2.0(graphql@16.15.0)':
     dependencies:
