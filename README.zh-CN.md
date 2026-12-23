@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://dev.xiaohanchen.cc">
-    <img src="./docs/readme/zh/hero.png" width="100%" alt="陈晓涵（Alex）个人作品集 — Liquid Editorial 视觉体系，基于 Astro 7、Keystatic CMS、Cloudflare Workers 与每周自动巡检">
+    <img src="./docs/readme/zh/hero.png" width="100%" alt="陈孝涵（Alex）个人作品集 — Liquid Editorial 视觉体系，基于 Astro 7、Keystatic CMS、Cloudflare Workers 与每周自动巡检">
   </a>
 </p>
 

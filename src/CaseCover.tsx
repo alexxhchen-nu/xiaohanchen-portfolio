@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-const INK = '#141413';
-const BLUE = '#1f4fe0';
-const RED = '#e11d48';
+const INK = '#1c1a17';
+const BLUE = '#23406e';
+const RED = '#7d97c4'; // second ink-blue tone (was the old oxblood accent; kept as a name to avoid churn)
 
 export default function CaseCover({
   id,
@@ -36,7 +36,7 @@ export default function CaseCover({
         return (
           <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="960" height="220" fill="#eef1f6" />
-            <circle cx="210" cy="110" r="96" fill="rgba(31,79,224,0.07)" />
+            <circle cx="210" cy="110" r="96" fill="rgba(35,64,110,0.07)" />
             <circle cx="210" cy="110" r="64" fill="rgba(255,255,255,0.72)" stroke={BLUE} strokeOpacity="0.4" strokeWidth="1.5" />
             <circle cx="210" cy="110" r="26" fill={BLUE} />
             <circle cx="210" cy="110" r="7" fill="#ffffff" />
@@ -76,7 +76,7 @@ export default function CaseCover({
             <rect width="960" height="220" fill="#eef1f6" />
             <path d="M120 184 L320 44 L640 44 L840 184 Z" fill="rgba(255,255,255,0.68)" stroke={INK} strokeOpacity="0.45" strokeWidth="1.6" />
             <path d="M220 184 L366 80 L594 80 L740 184" fill="none" stroke={BLUE} strokeWidth="2" />
-            <path d="M320 184 L412 118 L548 118 L640 184" fill="rgba(31,79,224,0.08)" stroke={INK} strokeOpacity="0.25" strokeWidth="1.4" />
+            <path d="M320 184 L412 118 L548 118 L640 184" fill="rgba(35,64,110,0.08)" stroke={INK} strokeOpacity="0.25" strokeWidth="1.4" />
             <rect x="456" y="136" width="48" height="48" rx="4" fill={INK} />
             <circle cx="480" cy="44" r="6" fill={RED} />
           </svg>
@@ -122,7 +122,7 @@ export default function CaseCover({
           <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="960" height="220" fill="#eef1f6" />
             <rect x="116" y="34" width="210" height="152" rx="18" fill="rgba(255,255,255,0.82)" stroke={INK} strokeOpacity="0.16" strokeWidth="1.4" />
-            <rect x="374" y="34" width="212" height="152" rx="18" fill="rgba(31,79,224,0.1)" stroke={BLUE} strokeOpacity="0.45" strokeWidth="1.6" />
+            <rect x="374" y="34" width="212" height="152" rx="18" fill="rgba(35,64,110,0.1)" stroke={BLUE} strokeOpacity="0.45" strokeWidth="1.6" />
             <rect x="634" y="34" width="210" height="152" rx="18" fill="rgba(255,255,255,0.82)" stroke={INK} strokeOpacity="0.16" strokeWidth="1.4" />
             <line x1="326" y1="110" x2="374" y2="110" stroke={BLUE} strokeWidth="2" />
             <line x1="586" y1="110" x2="634" y2="110" stroke={BLUE} strokeWidth="2" />
@@ -181,7 +181,7 @@ export default function CaseCover({
           <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="960" height="220" fill="#eef1f6" />
             <line x1="480" y1="24" x2="480" y2="196" stroke={INK} strokeOpacity="0.2" strokeWidth="1.5" strokeDasharray="5 5" />
-            <circle cx="290" cy="110" r="62" fill="rgba(31,79,224,0.09)" stroke={BLUE} strokeOpacity="0.45" strokeWidth="1.6" />
+            <circle cx="290" cy="110" r="62" fill="rgba(35,64,110,0.09)" stroke={BLUE} strokeOpacity="0.45" strokeWidth="1.6" />
             <circle cx="670" cy="110" r="62" fill="rgba(225,29,72,0.08)" stroke={RED} strokeOpacity="0.45" strokeWidth="1.6" />
             <line x1="290" y1="110" x2="670" y2="110" stroke={INK} strokeOpacity="0.28" strokeWidth="1.6" />
             <circle cx="290" cy="110" r="16" fill={BLUE} />

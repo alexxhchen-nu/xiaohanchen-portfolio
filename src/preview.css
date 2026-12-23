@@ -1,221 +1,31 @@
-/* ===== PREVIEW v2: Glisse + Kubai icons + oil-ui-pro motion + palettes + Dots Engine (local preview only) ===== */
+/* ===== Ledger design system: editorial paper, hairlines, no glass ===== */
 
-/* ---------- Palettes: cool (default) and warm. Switch in the header, ?palette=warm|cool, saved in localStorage ---------- */
-html[data-palette='warm'] {
-  --bg: #f8f1e7;
-  --unseen-ink: #241a14;
-  --hero-ink-2: #2c201a;
-  --hero-ink-3: #46352b;
-  --accent: #8f3f1c;          /* burnt apricot */
-  --wash-1: rgba(244, 169, 126, 0.36);
-  --wash-2: rgba(239, 201, 143, 0.40);
-  --wash-3: rgba(233, 178, 122, 0.30);
-  --dots-color: #9a5226;
-  --dots-opacity: 0.32;
+/* ---------- Palette: one editorial-paper theme, ink-blue accent (no theme switch) ---------- */
+:root {
+  --bg: #faf6ef;              /* editorial paper */
+  --unseen-ink: #1c1a17;
+  --hero-ink-2: #2a241d;
+  --hero-ink-3: #4a4137;
+  --accent: #23406e;          /* ink blue */
+  --accent-rgb: 35 64 110;
+  --blue: #23406e;
 }
-:root,
-html[data-palette='cool'] {
-  --bg: #eef4f2;
-  --unseen-ink: #12201e;
-  --hero-ink-2: #182825;
-  --hero-ink-3: #2c403c;
-  --accent: #1f5f6b;          /* deep teal */
-  --wash-1: rgba(143, 208, 191, 0.40);
-  --wash-2: rgba(132, 182, 220, 0.36);
-  --wash-3: rgba(159, 180, 223, 0.30);
-  --dots-color: #2f6f78;
-  --dots-opacity: 0.32;
-}
-
 body { background-color: var(--bg); }
 .kb-icon { display: inline-block; flex: none; vertical-align: -0.14em; }
-
-/* Coloured wash behind the page so glass below the hero still has something to bend and frost. */
+/* Kubai paths hard-code stroke-width="2" on a 24 grid, so a 13px icon reads far heavier than a
+   30px one. KubaiIcon sets the optical stroke inline on the <svg>; let the paths inherit it.
+   Mask/defs paths keep their fat strokes on purpose (they cut a hole, not draw a line). */
+.kb-icon [stroke-width]:not(defs *) { stroke-width: inherit; }
 .app { position: relative; isolation: isolate; }
-.app::before {
-  content: '';
-  position: absolute;
-  inset: 100vh 0 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 22% at 8% 6%, var(--wash-1), transparent 70%),
-    radial-gradient(44% 20% at 94% 22%, var(--wash-2), transparent 70%),
-    radial-gradient(50% 18% at 20% 48%, var(--wash-3), transparent 70%),
-    radial-gradient(46% 18% at 88% 66%, var(--wash-1), transparent 70%),
-    radial-gradient(50% 16% at 30% 88%, var(--wash-2), transparent 70%);
-}
-
-/* Palette-aware hero art: cool is the default (unless warm is set). */
-.hm-hero-art--warm { display: none; }
-html[data-palette='warm'] .hm-hero-art--warm { display: block; }
-html[data-palette='warm'] .hm-hero-art--cool { display: none; }
-
-.hm-hero .hm-lead { color: var(--hero-ink-2); }
-.hm-hero .hm-meta { color: var(--hero-ink-3); }
-
-/* ---------- Dots Engine fields ---------- */
-.dots-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  color: var(--dots-color);
-}
-.dots-field output {
-  position: absolute !important;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  opacity: var(--dots-opacity);
-}
-.hm-hero-dots {
-  /* fade the dots out behind the centred copy and toward the bottom edge */
-  -webkit-mask-image:
-    radial-gradient(ellipse 58% 52% at 50% 50%, transparent 0%, transparent 42%, #000 100%),
-    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 58% 52% at 50% 50%, transparent 0%, transparent 42%, #000 100%),
-    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
-  mask-composite: intersect;
-}
-.hm-dots-band {
-  inset: 0 0 auto 0;
-  height: 120px;
-  z-index: 0;
-  --dots-opacity: 0.42;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-}
 #experience { position: relative; }
-
-/* ---------- Glisse glass links ---------- */
-.gl-link { display: inline-flex; vertical-align: middle; }
-.gl-link > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: inherit;
-  color: var(--unseen-ink);
-  text-decoration: none;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: color 180ms ease;
-}
-.hm-hero .hm-links { gap: 10px; }
-.hm-hero .hm-links .gl-link > a {
-  background: none;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  color: var(--unseen-ink);
-}
-.hm-hero .hm-links .gl-link > a:hover { background: none; color: var(--accent); }
-.hm-link-icon { color: var(--accent); }
-.hm-ext { opacity: 0.7; transition: translate 180ms ease, opacity 180ms ease; }
-.gl-link:hover .hm-ext, .gl-link:hover .kb-icon.hm-ext { translate: 2px -2px; opacity: 1; }
-.gl-link { transition: translate 220ms cubic-bezier(.2,.8,.2,1), scale 120ms ease; }
-.gl-link:hover { translate: 0 -2px; }
-.gl-link:active { scale: 0.97; transition-duration: 80ms; }
-
-.hm-td-link.gl-link > a {
-  min-height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
-  color: var(--accent);
-  background: none;
-  border: 0;
-}
-.hm-td-link { background: none; border: 0; padding: 0; }
-
-/* Selected Work cue: Glisse Button */
-.hm-scroll.lg-button {
-  position: absolute;
-  bottom: clamp(22px, 4vh, 40px);
-  left: 50%;
-  translate: -50% 0;
-  transform: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--unseen-ink);
-  gap: 8px;
-  padding: 0 18px;
-  border-radius: 999px;
-}
-.hm-scroll-icon { transition: translate 220ms ease; }
-.hm-scroll:hover .hm-scroll-icon { translate: 0 3px; }
-
-/* "All" publications: Glisse Button */
-.hm-sec-head .hm-all.lg-button {
-  margin-left: auto;
-  gap: 6px;
-  border-radius: 999px;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--accent);
-}
-
-/* Work rows: arrow sits in a small glass lens that lights on hover */
-.hm-row-arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--accent);
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 3px rgba(40, 30, 50, 0.08);
-  -webkit-backdrop-filter: blur(6px) saturate(150%);
-  backdrop-filter: blur(6px) saturate(150%);
-  transition: background 200ms ease, translate 220ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms ease;
-}
-.hm-row-arrow .kb-icon { opacity: 0.9; transition: opacity 180ms ease; }
-.hm-row:hover .hm-row-arrow, .hm-row:focus-visible .hm-row-arrow {
-  transform: none;
-  translate: 4px 0;
-  background: rgba(255, 255, 255, 0.78);
-}
-.hm-row:hover .hm-row-arrow .kb-icon, .hm-row:focus-visible .hm-row-arrow .kb-icon { opacity: 1; }
-.hm-row:hover .hm-row-main strong, .hm-row:focus-visible .hm-row-main strong { color: var(--accent); }
-.hm-row-no, .hm-skills h3, .cp-body h2 { color: var(--accent); }
-.hm-row:active { scale: 0.995; }
-
-/* Contact mail on glass */
-.hm-mail-glass { display: inline-block; margin-top: 12px; max-width: 100%; }
-.hm-mail-glass .hm-mail {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.hm-mail-icon { color: var(--accent); width: 0.6em; height: 0.6em; }
-
-/* Accent overrides for links that used the old blue */
-.hm-td-link, .ft-contact a { color: var(--accent); }
-
+.cp-body h2 { color: var(--accent); }
+.ft-contact a { color: var(--accent); }
 /* ---------- Header ---------- */
 .hd-back-label, .hd-menu-label { display: inline-flex; align-items: center; gap: 6px; }
 .hd-menu-icon { display: inline-flex; transition: rotate 240ms cubic-bezier(.2,.8,.2,1); }
 .hd-menu-icon[data-open] { rotate: 90deg; }
-.hd--scrolled .hd-toolbar .lg-toolbar-group,
-.hd--scrolled .hd-lang { --lg-glass: rgb(255 255 255 / 0.55); }
 .hd-nav-link { transition: background 180ms ease, color 180ms ease; }
 .hd-nav-link:hover { color: var(--accent); }
-
 .hd-drawer {
   opacity: 0;
   translate: 0 -8px;
@@ -228,52 +38,13 @@ html[data-palette='warm'] .hm-hero-art--cool { display: none; }
 .hd-drawer button { transition: color 160ms ease, padding-inline-start 200ms ease; }
 .hd-drawer button:hover { color: var(--accent); }
 .hd-drawer button span { color: var(--accent); }
-
 /* ---------- Case / section pages ---------- */
-.cp-back.lg-button, .page-back-btn.lg-button {
-  gap: 6px;
-  border-radius: 999px;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-  padding: 0 16px;
-  margin-bottom: 24px;
-}
-.page-back-btn.lg-button { backdrop-filter: none; -webkit-backdrop-filter: none; }
-.cp-links .gl-link > a {
-  min-height: 36px;
-  padding: 0 14px;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
-}
-.cp-next-glass { display: block; margin-top: 28px; cursor: pointer; transition: translate 220ms cubic-bezier(.2,.8,.2,1); }
-.cp-next-glass:hover { translate: 0 -2px; }
-.cp-next-glass .cp-next {
-  margin-top: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  width: 100%;
-}
 .cp-next strong .kb-icon { color: var(--accent); vertical-align: -0.08em; transition: translate 200ms ease; }
-.cp-next-glass:hover .cp-next strong .kb-icon { translate: 4px 0; }
-.cp-next-glass:hover .cp-next strong { color: var(--accent); }
+.cp-next:hover strong .kb-icon { translate: 4px 0; }
+.cp-next:hover strong { color: var(--accent); }
 .pub-link .kb-icon, .pub-link { color: var(--accent); }
-
-/* Footer glass */
-.ft-inner.lg-glass {
-  background-image: var(--lg-rim, none);
-  border: 0;
-}
 .ft-contact a { display: inline-flex; align-items: center; gap: 5px; }
 .ft-contact a .kb-icon { opacity: 0.85; }
-
 /* ---------- Motion (oil-ui-pro) ---------- */
 /* Hero entrance: kicker, name, lead, meta, links in reading order, 60ms apart, once, on first paint only. */
 @keyframes pv-rise {
@@ -285,83 +56,84 @@ html[data-palette='warm'] .hm-hero-art--cool { display: none; }
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hm-hero-copy > * {
-    animation: pv-rise 620ms cubic-bezier(.2,.7,.2,1) both;
-  }
-  .hm-hero-copy > :nth-child(1) { animation-delay: 40ms; }
-  .hm-hero-copy > :nth-child(2) { animation-delay: 100ms; }
-  .hm-hero-copy > :nth-child(3) { animation-delay: 170ms; }
-  .hm-hero-copy > :nth-child(4) { animation-delay: 230ms; }
-  .hm-hero-copy > :nth-child(5) { animation-delay: 290ms; }
-  .hm-hero .hm-links > * { animation: pv-rise 520ms cubic-bezier(.2,.7,.2,1) both; }
-  .hm-hero .hm-links > :nth-child(1) { animation-delay: 300ms; }
-  .hm-hero .hm-links > :nth-child(2) { animation-delay: 350ms; }
-  .hm-hero .hm-links > :nth-child(3) { animation-delay: 400ms; }
-  .hm-hero .hm-links > :nth-child(4) { animation-delay: 450ms; }
-  .hm-hero .hm-links > :nth-child(5) { animation-delay: 500ms; }
-  .hm-hero .hm-links > :nth-child(6) { animation-delay: 550ms; }
-  .hm-hero .hm-links > :nth-child(7) { animation-delay: 600ms; }
-  .hm-hero-art { animation: pv-fade 900ms ease both; }
-  .hm-scroll { animation: pv-fade 600ms ease 700ms both; }
-  .hd { animation: pv-fade 500ms ease both; }
-
-  /* Scroll reveal */
+.hd { animation: pv-fade 500ms ease both; }
+/* Scroll reveal */
   .rv-pending { opacity: 0; translate: 0 18px; }
-  .rv-in {
+.rv-in {
     animation: pv-rise 560ms cubic-bezier(.2,.7,.2,1) both;
     animation-delay: var(--rv-delay, 0ms);
   }
 }
-
 /* Press feedback on plain controls */
 .hd-nav-link:active, .hd-drawer button:active, .ft nav button:active { scale: 0.97; }
-
-@media (max-width: 860px) {
-  .hm-hero-dots {
-    -webkit-mask-image:
-      radial-gradient(ellipse 90% 46% at 50% 50%, transparent 0%, transparent 50%, #000 100%),
-      linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-    mask-image:
-      radial-gradient(ellipse 90% 46% at 50% 50%, transparent 0%, transparent 50%, #000 100%),
-      linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-  }
-  .hm-row-arrow { width: 30px; height: 30px; }
-  .hm-mail-glass .hm-mail { gap: 10px; }
+/* Ledger design: the header and footer chrome are flat. glisse ships glass pills,
+   so neutralise them here rather than in the component library. The mobile drawer
+   is a solid panel, so it keeps its own background and stays out of this reset. */
+.hd .lg-glass:not(.hd-drawer), .ft .lg-glass:not(.hd-drawer),
+.hd .lg-glass[data-variant="regular"]:not(.hd-drawer), .ft .lg-glass[data-variant="regular"]:not(.hd-drawer) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
 }
-
-/* Sub-pages have no hero, so start the wash at the top. */
-.app:has(.hd--sub)::before { inset: 0; }
-
-/* Scrolled header: content passes underneath, so frost it more to keep nav text legible. */
-.hd--scrolled .lg-toolbar-group,
-.hd--scrolled .lg-tab-bar-glass { --lg-glass: rgb(255 255 255 / 0.62); --lg-blur: 14px; }
-
-/* Soft scrim behind the floating header once content scrolls beneath it. */
+.hd .lg-glass:not(.hd-drawer)::after, .ft .lg-glass:not(.hd-drawer)::after { display: none; }
+.hd .lg-toolbar-group, .ft .lg-toolbar-group { --lg-glass: transparent; --lg-rim: none; }
+/* Square chrome: pills and white hover fills belong to the glass era. */
+.hd .hd-nav-link, .hd .hd-link, .hd .lg-toolbar-item { border-radius: 0; color: var(--unseen-ink); }
+.hd .hd-nav-link { position: relative; }
+.hd .hd-link:hover, .hd .hd-link:focus-visible { background: none; }
+.hd .hd-nav-link:hover { background: none; color: var(--accent); }
+.hd .hd-nav-link::after, .hd .hd-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.hd .hd-link::before { inset-inline: 6px; bottom: 0; }
+.hd .hd-nav-link:hover::after, .hd .hd-nav-link:focus-visible::after,
+.hd .hd-link:hover::before, .hd .hd-link:focus-visible::before { opacity: 1; }
+/* Language switch: two flat labels, the active one carries a hairline. */
+.hd .hd-lang {
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.hd .hd-lang .lg-tab-bar-glass, .hd .hd-lang .lg-segmented-thumb { display: none; }
+.hd .hd-lang .lg-tab {
+  min-width: 34px;
+  padding: 0 6px;
+  border-radius: 0;
+  background: none;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  transition: color 160ms ease, box-shadow 160ms ease;
+}
+.hd .hd-lang .lg-tab:hover { color: var(--unseen-ink); }
+.hd .hd-lang .lg-tab[aria-checked='true'] { color: var(--unseen-ink); box-shadow: inset 0 -1px 0 var(--unseen-ink); }
+/* Once content scrolls beneath the sticky header it becomes a solid bar with one hairline. */
 .hd::before {
   content: '';
   position: absolute;
-  inset: 0 0 -28px 0;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 97%, transparent) 0%, color-mix(in srgb, var(--bg) 94%, transparent) 70%, transparent 100%);
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--line);
   opacity: 0;
   transition: opacity 240ms ease;
 }
 .hd--scrolled::before { opacity: 1; }
-
-/* Section divider: a short centred Dots Engine band, faded at both ends. */
-.hm-dots-band {
-  inset: -6px auto auto 50%;
-  translate: -50% 0;
-  width: min(420px, 70%);
-  height: 64px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent), linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
-  mask-composite: intersect;
-}
-
-
 /* ===== PREVIEW v4: self-hosted fonts (Curto Serif, SIL OFL 1.1) + editorial display system ===== */
 /*
  * Display serif = Curto Serif (Dev Chauhan, dqev/curto, SIL OFL 1.1), self-hosted and subset to
@@ -443,260 +215,29 @@ html[data-palette='warm'] .hm-hero-art--cool { display: none; }
   font-display: swap;
   src: url('/fonts/curto-serif-latin-700-italic.woff2') format('woff2');
 }
-
 :root {
-  /* Display serif: hero name, big page/case titles. CJK falls through to Song/serif faces. */
-  --serif: 'Curto Serif', 'Curto Serif Fallback', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
-  /* UI face: section headings, nav, buttons, controls. CJK falls through to PingFang/Noto Sans SC. */
-  --ui: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* CJK: PingFang on macOS, Microsoft YaHei on Windows. Never let Chinese fall through to Song/SimSun. */
+  --cjk: 'PingFang SC', 'Microsoft YaHei', 'Microsoft YaHei UI', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+  /* Display serif: hero name, big page/case titles. Latin only; CJK uses --cjk. */
+  --serif: 'Curto Serif', 'Curto Serif Fallback', var(--cjk), serif;
+  /* UI face: section headings, nav, buttons, controls. */
+  --ui: 'Instrument Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Instrument Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, var(--cjk), monospace;
 }
-
-/* Display: Curto Serif (italic where it already reads well: the hero name). */
-.hm-name, .hm-hero .hm-name, .page-title, .cp-title, .cp-next strong, .hm-mail { font-family: var(--serif); font-weight: 400; }
-.hm-hero .hm-name { letter-spacing: -0.01em; }
-
-/* Section headings, nav, buttons: Instrument Sans (single weight 400; no synthetic bold). */
-.hm-sec-head h2,
-.hm .hm-sec-head h2,
-.hd-nav-link,
-.hd-toolbar .lg-toolbar-item,
-.hd-lang .lg-tab, .hd-lang .lg-tab-copy,
-.hd-menu-label,
-.hd-drawer button,
-.gl-link a,
-.hm-hero .lg-button, .hm-sec .lg-button, .lg-button,
-.ft nav button, .ft a,
-.cp-back, .back-link,
-.hm-sec-head .hm-all.lg-button,
-.cp-back.lg-button, .page-back-btn.lg-button {
+.page-title, .cp-title, .cp-next strong { font-family: var(--serif); font-weight: 400; }
+.hd-nav-link, .hd-toolbar .lg-toolbar-item, .hd-lang .lg-tab, .hd-lang .lg-tab-copy, .hd-menu-label, .hd-drawer button, .ft nav button, .ft a, .cp-back, .page-back-btn {
   font-family: var(--ui);
   font-weight: 400;
 }
-.hm-sec-head h2 { letter-spacing: 0; }
 .hd-toolbar > .lg-toolbar-group:first-child .lg-toolbar-item { font-family: var(--ui); letter-spacing: 0.04em; }
 .hd-nav-link { font-size: 14.5px; }
-
-/* Palette switch (Glisse SegmentedControl in the header; also in the mobile drawer). */
-.hd-palette { pointer-events: auto; --lg-tab-width: auto; }
-.hd-palette .lg-tab, .hd-palette .lg-tab-copy { font-family: var(--ui); font-size: 13px; padding-inline: 10px; }
-.hd-palette-opt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.hd-swatch {
-  width: 11px; height: 11px; border-radius: 999px; flex: none;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(255 255 255 / 0.6);
-}
-.hd-swatch--warm { background: linear-gradient(135deg, #f4a97e, #efc98f); }
-.hd-swatch--cool { background: linear-gradient(135deg, #8fd0bf, #84b6dc); }
-.hd-drawer-palette {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 4px 8px; border-top: 1px solid var(--line);
-}
-.hd-drawer-palette-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
-@media (max-width: 860px) {
-  /* Mobile header is tight: the palette switch lives in the Menu drawer instead. */
-  .hd-toolbar .hd-palette:not(.hd-palette--drawer) { display: none; }
-}
-
-
-/* ===== PREVIEW v3e: hero spacing polish (oil-ui-pro iterate) =====
-   Tighter, grouped composition: kicker+name / lead+meta / links, then the Selected Work cue in normal flow.
-   Lead set wider so the bio takes fewer lines. Content untouched. */
-.hm-hero {
-  --hero-gap-cue: clamp(36px, 5vh, 52px);
-  min-height: 0;
-  padding: clamp(112px, 15vh, 148px) var(--pad) clamp(44px, 6vh, 64px);
-  justify-content: flex-start;
-}
-.hm-hero .hm-name { margin-top: 14px; }
-.hm-hero .hm-lead {
-  margin-top: clamp(18px, 2.4vw, 26px);
-  max-width: 980px;
-  font-size: clamp(17px, 1.35vw, 19.5px);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-.hm-hero .hm-meta { margin-top: 10px; }
-.hm-hero .hm-links { margin-top: 22px; gap: 8px 10px; }
-
-/* Selected Work cue joins the flow under the links instead of being pinned to the hero's bottom edge. */
-.hm-hero .hm-scroll.lg-button,
-.hm-hero .hm-scroll {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  translate: none;
-  transform: none;
-  margin-top: var(--hero-gap-cue);
-}
-
-/* Dots clear the wider lead too. */
-.hm-hero-dots {
-  -webkit-mask-image:
-    radial-gradient(ellipse 66% 50% at 50% 48%, transparent 0%, transparent 46%, #000 100%),
-    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
-  mask-image:
-    radial-gradient(ellipse 66% 50% at 50% 48%, transparent 0%, transparent 46%, #000 100%),
-    linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
-}
-
-/* ZH sets denser, so a slightly narrower measure keeps its last line from dropping to 「系统。」 alone. */
-@media (min-width: 1360px) {
-  html[lang^='zh'] .hm-hero .hm-lead { max-width: 860px; }
-}
-
-@media (max-width: 860px) {
-  .hm-hero {
-    --hero-gap-cue: 32px;
-    padding: 84px 20px 36px;
-  }
-  .hm-hero .hm-name { margin-top: 12px; }
-  .hm-hero .hm-lead { margin-top: 18px; max-width: 100%; line-height: 1.5; }
-  .hm-hero .hm-links { margin-top: 20px; }
-}
-@media (max-width: 860px) and (max-height: 760px) {
-  .hm-hero { padding-top: 72px; padding-bottom: 28px; }
-  .hm-hero .hm-lead { margin-top: 14px; }
-}
-
-/* ===== PREVIEW v3f: polish the block under the name (oil-ui-pro iterate + ui-self-check) =====
-   Bio split into a short statement (what she builds) + a quieter credentials line; meta, pills and the
-   Selected Work cue brought into one rhythm and one pill system. Text content unchanged, only split. */
-
-/* 1. Statement: the one readable sentence under the name. Darkest secondary ink, larger, balanced lines. */
-.hm-hero .hm-lead {
-  margin-top: clamp(22px, 2.8vw, 30px);
-  max-width: 760px;
-  font-size: clamp(20px, 1.7vw, 24px);
-  line-height: 1.42;
-  letter-spacing: -0.008em;
-  color: var(--unseen-ink);
-  text-wrap: balance;
-}
-html[lang^='zh'] .hm-hero .hm-lead {
-  max-width: 720px;
-  line-height: 1.55;
-  letter-spacing: 0;
-}
-
-/* 2. Credentials: quieter, smaller, narrower measure than the statement so the two read as different levels. */
-.hm-hero .hm-lead-detail {
-  margin-top: 14px;
-  max-width: 660px;
-  font-family: var(--sans);
-  font-size: clamp(15px, 1.1vw, 16px);
-  line-height: 1.65;
-  color: var(--hero-ink-3);
-  text-wrap: pretty;
-}
-html[lang^='zh'] .hm-hero .hm-lead-detail { max-width: 640px; line-height: 1.8; }
-
-/* 3. Meta: same group as the credentials, one clear step down but no longer tiny. */
-.hm-hero .hm-meta {
-  margin-top: 12px;
-  font-family: var(--ui);
-  font-size: 14.5px;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  color: var(--hero-ink-3);
-}
-
-/* 4. Link pills: one size up, roomier gaps. Group gap (credentials -> links) larger than in-group gaps. */
-.hm-hero .hm-links { margin-top: 28px; gap: 10px 12px; }
-.hm-hero .hm-links .gl-link > a {
-  min-height: 42px;
-  padding: 0 18px;
-  font-size: 14.5px;
-}
-
-/* 5. Selected Work cue: same pill height and type size as the link pills; secondary (no glass fill),
-      set apart from the links by more space than the links have between rows. */
-.hm-hero .hm-scroll.lg-button,
-.hm-hero .hm-scroll {
-  --hero-gap-cue: clamp(26px, 3.4vh, 34px);
-  min-height: 42px;
-  padding: 0 18px;
-  font-family: var(--ui);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  margin-top: var(--hero-gap-cue);
-}
-
-@media (max-width: 860px) {
-  .hm-hero .hm-lead { margin-top: 20px; max-width: 100%; font-size: 19.5px; line-height: 1.42; }
-  html[lang^='zh'] .hm-hero .hm-lead { max-width: 100%; font-size: 19px; }
-  .hm-hero .hm-lead-detail { margin-top: 12px; max-width: 100%; font-size: 14.5px; line-height: 1.6; }
-  .hm-hero .hm-meta { margin-top: 12px; font-size: 14px; }
-  .hm-hero .hm-links { margin-top: 24px; gap: 10px; }
-  .hm-hero .hm-links .gl-link > a { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
-  .hm-hero .hm-scroll.lg-button, .hm-hero .hm-scroll { --hero-gap-cue: 24px; }
-}
-@media (max-width: 860px) and (max-height: 760px) {
-  .hm-hero .hm-lead { margin-top: 16px; }
-}
-
-/* v3f round 2: 2-line statement on desktop, ZH links on one row, no split compounds, tighter vertical rhythm. */
-.hm-nowrap { white-space: nowrap; }
-@media (min-width: 861px) {
-  .hm-hero { padding-top: clamp(104px, 13vh, 132px); padding-bottom: clamp(32px, 4.5vh, 48px); }
-  .hm-hero-copy { max-width: 1120px; }
-  .hm-hero .hm-lead { max-width: 900px; }
-  html[lang^='zh'] .hm-hero .hm-lead { max-width: 880px; }
-  .hm-hero .hm-lead-detail { max-width: 780px; }
-  html[lang^='zh'] .hm-hero .hm-lead-detail { max-width: 800px; }
-  .hm-hero .hm-links .gl-link > a { min-height: 40px; padding: 0 16px; font-size: 14px; }
-  .hm-hero .hm-scroll.lg-button, .hm-hero .hm-scroll { min-height: 40px; --hero-gap-cue: clamp(20px, 2.8vh, 28px); }
-}
-.hm-hero .hm-lead-detail { color: var(--hero-ink-2); }
-html[lang^='zh'] .hm-hero .hm-lead-detail,
-html[lang^='zh'] .hm-hero .hm-lead { line-break: strict; }
-
-/* v3f round 3: ZH breaks only at punctuation/spaces (no split words); balance the credentials lines. */
-html[lang^='zh'] .hm-hero .hm-lead,
-html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
-.hm-hero .hm-lead-detail { text-wrap: balance; }
-
-
-/* v3f round 5: phones keep normal ZH breaking (keep-all would push unbreakable clauses past the screen edge). */
-@media (max-width: 860px) {
-  html[lang^='zh'] .hm-hero .hm-lead,
-  html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: normal; }
-}
-
-/* v3f round 6: ZH phones size the statement so 「专注于构建溯源优先（Provenance-First）」 fits on its first line
-   (otherwise the line would start with 「（」). */
-@media (max-width: 860px) {
-  html[lang^='zh'] .hm-hero .hm-lead { font-size: 18px; }
-}
-@media (max-width: 374px) {
-  html[lang^='zh'] .hm-hero .hm-lead { font-size: 16.5px; }
-}
-
-/* ===== PREVIEW v3h ===== */
-/* 1. Credentials line removed from the hero; the athlete fact moves into the meta line.
-      Regroup: statement + meta read as one block (small gap), then a larger gap to the link pills. */
-.hm-hero .hm-meta { margin-top: 16px; }
-.hm-hero .hm-links { margin-top: 30px; }
-@media (max-width: 860px) {
-  .hm-hero .hm-meta { margin-top: 14px; }
-  .hm-hero .hm-links { margin-top: 26px; }
-}
-
 /* 2. Nav icons: Kubai 16px, currentColor, icon + label. */
 .hd-nav-link { display: inline-flex; align-items: center; gap: 6px; }
 .hd-nav-icon { flex: none; opacity: 0.8; translate: 0 0.5px; transition: opacity 180ms ease; }
 .hd-nav-link:hover .hd-nav-icon, .hd-nav-link.on .hd-nav-icon { opacity: 1; }
 .hd-drawer button { align-items: center; }
 .hd-drawer-icon { flex: none; color: var(--accent); margin-inline-end: -4px; }
-
-/* v3h round 2: meta wraps only between its · segments; on phones the athlete fact gets its own line
-   instead of leaving a trailing · or splitting 国家. */
-.hm-hero .hm-meta-part { white-space: nowrap; }
-.hm-hero .hm-meta-sep { white-space: pre; }
-@media (max-width: 860px) {
-  .hm-hero .hm-meta-part--last { display: block; margin-top: 2px; }
-  .hm-hero .hm-meta-part:has(+ .hm-meta-part--last) .hm-meta-sep { display: none; }
-}
-
-
 /* ===== PREVIEW v3j: annotated-hero round (oil-ui-pro iterate) =====
    4. Palette switch removed (desktop header + mobile drawer); site locked to cool.
    1. The seven hero links move into ONE header capsule with the EN/中 switch (desktop, icon-only) and into the
@@ -707,21 +248,17 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
 .hd-actions { pointer-events: auto; }
 .hd-links { display: inline-flex; align-items: center; gap: 0; }
 @media (min-width: 861px) {
-  .hd-actions {
+.hd-actions {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--lg-glass, rgb(255 255 255 / 0.42));
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 3px rgb(20 40 40 / 0.06);
+    padding: 0;
+    border-radius: 0;
+    background: none;
   }
-  .hd--scrolled .hd-actions { background: rgb(255 255 255 / 0.62); }
-  .hd-actions-sep { width: 1px; height: 18px; margin: 0 2px; background: rgb(18 32 30 / 0.14); flex: none; }
-  .hd-actions .hd-lang { height: 34px; min-height: 34px; --lg-tab-width: 44px; }
-  .hd-actions .hd-lang .lg-tab, .hd-actions .hd-lang .lg-tab-copy { font-size: 12.5px; }
+.hd-actions-sep { width: 1px; height: 18px; margin: 0 2px; background: rgb(18 32 30 / 0.14); flex: none; }
+.hd-actions .hd-lang { height: 34px; min-height: 34px; --lg-tab-width: 44px; }
+.hd-actions .hd-lang .lg-tab, .hd-actions .hd-lang .lg-tab-copy { font-size: 12.5px; }
 }
 .hd-link {
   position: relative;
@@ -729,13 +266,13 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--unseen-ink);
   text-decoration: none;
   transition: background 180ms ease, color 180ms ease, scale 120ms ease;
 }
 .hd-link .kb-icon { opacity: 0.82; transition: opacity 180ms ease; }
-.hd-link:hover, .hd-link:focus-visible { background: rgb(255 255 255 / 0.7); color: var(--accent); }
+.hd-link:hover, .hd-link:focus-visible { background: none; color: var(--accent); }
 .hd-link:hover .kb-icon, .hd-link:focus-visible .kb-icon { opacity: 1; }
 .hd-link:active { scale: 0.94; }
 .hd-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -761,10 +298,9 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
 }
 .hd-link:hover::after, .hd-link:focus-visible::after { opacity: 1; translate: -50% 0; }
 @media (max-width: 860px) {
-  .hd-actions { display: contents; }
-  .hd-links, .hd-actions-sep { display: none; }
+.hd-actions { display: contents; }
+.hd-links, .hd-actions-sep { display: none; }
 }
-
 /* ---- 1. Drawer profile links (phones) ---- */
 .hd-drawer-links { padding: 14px 4px 10px; border-top: 1px solid var(--line); }
 .hd-drawer-links-label {
@@ -781,12 +317,12 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 2px;
   border-top: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.5);
-  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.85);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   font-family: var(--ui);
   font-size: 14.5px;
   color: var(--unseen-ink);
@@ -794,128 +330,9 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
   white-space: nowrap;
 }
 .hd-drawer a.hd-drawer-link .kb-icon { color: var(--accent); flex: none; }
-.hd-drawer a.hd-drawer-link:hover { color: var(--accent); }
-
-/* ---- 1. Hero bottom spacing after removing the pills and the cue ---- */
-@media (min-width: 861px) { .hm-hero { padding-bottom: clamp(40px, 6vh, 60px); } }
-@media (max-width: 860px) { .hm-hero { padding-bottom: 32px; } }
-@media (max-width: 860px) and (max-height: 760px) { .hm-hero { padding-bottom: 28px; } }
-
-/* ---- 2. Alignment: desktop ZH bio broke only at punctuation (keep-all): 609px first line over 840px second.
-      Normal CJK breaks let text-wrap: balance even the two lines (729 / 720); no compound is split. ---- */
-@media (min-width: 861px) { html[lang^='zh'] .hm-hero .hm-lead { word-break: normal; } }
-
-
-/* ---- 3. Selected Work: grouped panels (beUI: border-only, concentric radii, rows inside a panel; Bencho: one panel
-      per list with a quiet label above; Obsidian: flat rows, hairline dividers, hover tint). Content unchanged. ---- */
-#work .hm-sec-head { margin-bottom: 8px; }
-
-/* Group header: icon sits in the "01" column, label text starts where the section title starts, hairline runs out to the edge. */
-#work .hm-group {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 30px 0 12px 6px;
-  font-family: var(--ui);
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--unseen-ink);
-}
-#work .hm-sec > div + div > .hm-group { margin-top: 44px; }
-#work .hm-group::after { content: ''; flex: 1; height: 1px; margin-left: 8px; background: rgb(18 32 30 / 0.1); }
-#work .hm-group-icon { color: var(--accent); }
-
-/* One panel per group: border-only, no per-row shadow. Radius 24 = row radius 18 + panel padding 6. */
-#work .hm-work {
-  display: block;
-  gap: 0;
-  padding: 6px;
-  border-radius: 24px;
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(18 32 30 / 0.09);
-  box-shadow: none;
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
-}
-#work .hm-work > li { position: relative; }
-#work .hm-work > li + li::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 20px; right: 20px;
-  height: 1px;
-  background: rgb(18 32 30 / 0.08);
-  transition: opacity 160ms ease;
-}
-#work .hm-work > li:hover::before,
-#work .hm-work > li:hover + li::before,
-#work .hm-work > li:focus-within::before,
-#work .hm-work > li:focus-within + li::before { opacity: 0; }
-
-#work .hm-row {
-  background: transparent;
-  border: 1px solid transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-radius: 18px;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-#work .hm-row:hover, #work .hm-row:focus-visible {
-  transform: none;
-  background: rgb(31 95 107 / 0.065);
-  border-color: rgb(31 95 107 / 0.14);
-  box-shadow: none;
-}
-#work .hm-row:active { scale: 0.998; }
-#work .hm-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-#work .hm-row-arrow {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(18 32 30 / 0.12);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  opacity: 0.8;
-  transition: background 160ms ease, box-shadow 160ms ease, translate 220ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease;
-}
-#work .hm-row:hover .hm-row-arrow, #work .hm-row:focus-visible .hm-row-arrow {
-  opacity: 1;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px rgb(31 95 107 / 0.35);
-}
-
-/* Category eyebrow above each title, one text column, metric column on the right. */
-#work .hm-row-main .hm-row-tag {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.45;
-  color: var(--accent);
-  opacity: 0.9;
-  margin: 0 0 7px;
-}
-@media (min-width: 861px) {
-  #work .hm-row {
-    grid-template-columns: 92px minmax(0, 1fr) minmax(150px, 0.3fr) 34px;
-    column-gap: 24px;
-    padding: 20px 22px 20px 20px;
-    align-items: center;
-  }
-  #work .hm-row-main strong { font-size: clamp(20px, 1.85vw, 24px); line-height: 1.24; letter-spacing: -0.018em; }
-  #work .hm-row-main em { margin-top: 7px; max-width: 68ch; }
-  #work .hm-row-metric { padding-left: 24px; border-left: 1px solid rgb(18 32 30 / 0.08); align-self: center; }
-}
-@media (max-width: 860px) {
-  #work .hm-work { padding: 4px; border-radius: 20px; }
-  #work .hm-row { border-radius: 16px; padding: 16px 16px; }
-  #work .hm-work > li + li::before { left: 16px; right: 16px; }
-  #work .hm-row-main .hm-row-tag { margin: 0 0 6px; font-size: 11px; }
-  #work .hm-group { margin-top: 26px; font-size: 15.5px; }
-}
-
+.hd-drawer a.hd-drawer-link:hover, .hd-drawer a.hd-drawer-link:focus-visible { color: var(--accent); }
+.hd-drawer-links-grid { gap: 0 16px; }
+.hd-drawer a.hd-drawer-link { border-bottom: 1px solid var(--line); }
 /* ---- 1. Header fit: the seven link icons + EN/中 need room, so between 861 and 1179px the five section links go
       icon-only (label stays for screen readers + tooltip). Above 1180px nothing changes. ---- */
 @media (min-width: 861px) and (max-width: 1179px) {
@@ -924,8 +341,6 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
   .hd-nav { gap: 2px; }
   .hd-nav-icon { width: 18px; height: 18px; }
 }
-
-
 /* ============================================================================
    PREVIEW v4: case codes hidden, Contact redone, footer = header capsule, one type scale.
    Scale (px): 11 eyebrow · 12 caption · 13 secondary · 14 UI/cards · 15 body · 17 item title · 22 row title · 24 hero lead · 30-44 section title · display name.
@@ -940,149 +355,15 @@ html[lang^='zh'] .hm-hero .hm-lead-detail { word-break: keep-all; }
   --fs-row: clamp(19px, 1.55vw, 22px);
   --fs-h2: clamp(30px, 3.4vw, 44px);
 }
-
-/* 1. Case codes (CS-xx / DJ-xx) are no longer shown; the icon carries the row. Data/ids stay for URLs and sorting. */
-#work .hm-row-id { gap: 0; }
-@media (min-width: 861px) {
-  #work .hm-row { grid-template-columns: 48px minmax(0, 1fr) minmax(150px, 0.3fr) 34px; }
-}
-
-/* 4. One type scale. Eyebrows and numbers */
-.app .hm-hero .hm-kicker, .app .hm-sec-head > span, .app .hm-skills h3 { font-size: var(--fs-xs); }
-.app .hm-td-badge, #work .hm-row-main .hm-row-tag, .cp-body h2, .cp-next span, .pub-tag { font-size: var(--fs-2xs); }
-.app .hm-hero .hm-meta, .hd-nav-link { font-size: var(--fs-ui); }
-.app .hm .hm-sec-head h2 { font-size: var(--fs-h2); line-height: 1.12; }
-.app #work .hm-group { font-size: var(--fs-title); }
-/* Work rows */
-.app #work .hm-row-main strong { font-size: var(--fs-row); }
-.app #work .hm-row-main em { font-size: var(--fs-ui); }
-.app #work .hm-row-metric b { font-size: var(--fs-title); }
-/* Experience, publications */
-.app #experience .hm-td-main strong, .app #publications .hm-td-main strong { font-size: var(--fs-title); }
-.app #experience .hm-td-main em, .app #publications .hm-td-main em { font-size: var(--fs-sm); }
-.app #experience .hm-tr p { font-size: var(--fs-ui); }
-/* Skills */
-.app .hm-skills p { font-size: var(--fs-body); }
+.cp-body h2, .cp-next span, .pub-tag { font-size: var(--fs-2xs); }
+.hd-nav-link { font-size: var(--fs-ui); }
 /* Case + publications sub-pages */
 .cp-body p, .cp-body li { font-size: 16px; }
 .pub-summary { font-size: var(--fs-body); }
-html[lang^='zh'] .app #work .hm-row-main em,
-html[lang^='zh'] .app #experience .hm-tr p,
-html[lang^='zh'] .app .hm-skills p { line-height: 1.72; }
-
 /* 3. Footer hover matches the header nav; link buttons are the same .hd-link as the header. */
 .ft .hd-nav-link { font-size: var(--fs-ui); }
-.ft .hd-nav-link:hover { background: rgb(31 95 107 / 0.08); }
+.ft .hd-nav-link:hover { background: rgb(var(--accent-rgb) / 0.08); }
 .ft .hd-nav-link .hd-nav-icon { opacity: 0.8; }
-
-/* 2. Contact: availability + a modest email with copy on the left, labelled link rows on the right (hairline panel like Selected Work). */
-.hm-contact .ct {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 4.4vw, 72px);
-  align-items: start;
-  margin-top: 22px;
-}
-.ct-main { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 8px 0 0 4px; min-width: 0; }
-.hm-contact .ct-status { margin: 0; display: flex; align-items: flex-start; gap: 10px; max-width: 40ch; font-size: var(--fs-body); line-height: 1.55; color: var(--unseen-ink); }
-.ct-status a { color: var(--accent); text-underline-offset: 3px; }
-.ct-dot { flex: none; width: 8px; height: 8px; margin-top: 0.5em; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px rgb(31 95 107 / 0.16); }
-.ct-email {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(22px, 2.1vw, 30px);
-  line-height: 1.15;
-  letter-spacing: -0.005em;
-  color: var(--unseen-ink);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color 160ms ease;
-}
-.ct-email:hover, .ct-email:focus-visible { color: var(--accent); }
-.ct-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.ct-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 0;
-  cursor: pointer;
-  font-family: var(--ui);
-  font-size: var(--fs-ui);
-  font-weight: 400;
-  color: var(--unseen-ink);
-  text-decoration: none;
-  background: rgb(255 255 255 / 0.62);
-  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(18 32 30 / 0.1), 0 1px 3px rgb(20 40 40 / 0.06);
-  transition: background 180ms ease, color 180ms ease, scale 120ms ease;
-}
-.ct-btn:hover { background: #fff; color: var(--accent); }
-.ct-btn:active { scale: 0.97; }
-.ct-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ct-btn--primary { background: var(--unseen-ink); color: #f3f8f7; box-shadow: none; }
-.ct-btn--primary:hover { background: var(--accent); color: #fff; }
-.ct-btn .kb-icon { flex: none; }
-
-.ct-list {
-  list-style: none;
-  margin: 0;
-  padding: 6px;
-  border-radius: 24px;
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(18 32 30 / 0.09);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
-}
-.ct-list > li { position: relative; }
-.ct-list > li + li::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 20px; right: 20px;
-  height: 1px;
-  background: rgb(18 32 30 / 0.08);
-  transition: opacity 160ms ease;
-}
-.ct-list > li:hover::before, .ct-list > li:hover + li::before,
-.ct-list > li:focus-within::before, .ct-list > li:focus-within + li::before { opacity: 0; }
-.ct-row {
-  display: grid;
-  grid-template-columns: 20px 132px minmax(0, 1fr) 16px;
-  align-items: center;
-  column-gap: 14px;
-  min-height: 52px;
-  padding: 10px 16px;
-  border: 1px solid transparent;
-  border-radius: 18px;
-  color: var(--unseen-ink);
-  text-decoration: none;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-.ct-row:hover, .ct-row:focus-visible { background: rgb(31 95 107 / 0.065); border-color: rgb(31 95 107 / 0.14); }
-.ct-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.ct-row:active { scale: 0.998; }
-.ct-row-icon { color: var(--accent); display: inline-grid; place-items: center; }
-.ct-row-label { font-family: var(--mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.ct-row-value { font-size: var(--fs-body); color: var(--unseen-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ct-row-arrow { color: var(--unseen-ink); opacity: 0.4; transition: opacity 160ms ease, translate 220ms cubic-bezier(.2,.8,.2,1); }
-.ct-row:hover .ct-row-arrow, .ct-row:focus-visible .ct-row-arrow { opacity: 1; translate: 2px -2px; color: var(--accent); }
-html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; font-size: var(--fs-xs); font-family: var(--sans); }
-
-@media (max-width: 860px) {
-  .hm-contact .ct { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .ct-main { padding-left: 0; }
-  .ct-list { border-radius: 20px; padding: 4px; }
-  .ct-list > li + li::before { left: 14px; right: 14px; }
-  .ct-row { grid-template-columns: 20px minmax(0, 1fr) 16px; grid-template-areas: 'icon label arrow' 'icon value arrow'; row-gap: 2px; padding: 12px 14px; border-radius: 16px; }
-  .ct-row-icon { grid-area: icon; }
-  .ct-row-label { grid-area: label; }
-  .ct-row-value { grid-area: value; }
-  .ct-row-arrow { grid-area: arrow; }
-}
-@media (hover: none) { .ct-btn:hover { background: rgb(255 255 255 / 0.62); color: var(--unseen-ink); } .ct-btn--primary:hover { background: var(--unseen-ink); color: #f3f8f7; } }
-@media (prefers-reduced-motion: reduce) { .ct-row-arrow, .ct-btn { transition: none; } }
-
 /* ============================================================================
    PREVIEW v6: Experience = profile-entry pattern. Internships first and heavier; research/lab second.
    Role is the title, company sits under it, dates / location / work mode are icon property lines.
@@ -1090,12 +371,11 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
    ============================================================================ */
 .xp { --xp-props: 232px; margin-top: 4px; }
 .xp-block + .xp-block { margin-top: 40px; }
-
 .xp-group {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 22px 6px 10px;
+  margin: 22px 0 10px;
   font-family: var(--ui);
   font-size: var(--fs-title);
   font-weight: 400;
@@ -1109,30 +389,20 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
   place-items: center;
   min-width: 22px;
   height: 20px;
-  padding: 0 7px;
-  border-radius: 999px;
-  background: rgb(31 95 107 / 0.1);
+  padding: 0 2px;
+  border-radius: 0;
+  background: none;
   font-family: var(--mono);
   font-size: var(--fs-2xs);
   font-weight: 500;
   color: var(--accent);
 }
-
 .xp-list {
   list-style: none;
   margin: 0;
-  padding: 6px;
-  border-radius: 24px;
-  background: rgb(255 255 255 / 0.4);
-  border: 1px solid rgb(18 32 30 / 0.09);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
+  padding: 0;
+  border-bottom: 1px solid var(--line);
 }
-.xp-block--intern .xp-list {
-  background: linear-gradient(rgb(31 95 107 / 0.05), rgb(31 95 107 / 0.05)), rgb(255 255 255 / 0.66);
-  border-color: rgb(31 95 107 / 0.22);
-}
-
 .xp-row {
   --xp-py: 20px;
   position: relative;
@@ -1140,20 +410,16 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) var(--xp-props);
   grid-template-areas: 'main line props';
   column-gap: 32px;
-  padding: 0 22px;
-  border: 1px solid transparent;
-  border-radius: 18px;
+  padding: 0;
 }
 .xp-block--intern .xp-row { --xp-py: 26px; }
 .xp-row + .xp-row::before {
   content: '';
   position: absolute;
-  top: 0; left: 20px; right: 20px;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: rgb(18 32 30 / 0.08);
+  background: var(--line);
 }
-.xp-block--intern .xp-row + .xp-row::before { background: rgb(31 95 107 / 0.14); }
-
 /* Title = role; company underneath (LinkedIn / Uxcel order). */
 .xp-main { grid-area: main; padding-block: var(--xp-py); min-width: 0; overflow-wrap: anywhere; }
 .xp-main strong { display: block; font-family: var(--sans); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--unseen-ink); }
@@ -1161,9 +427,8 @@ html[lang^='zh'] .ct-row-label { letter-spacing: 0.02em; text-transform: none; f
 .xp-aff { font-weight: 400; color: var(--mute); }
 .xp-block--intern .xp-main strong { font-size: var(--fs-row); line-height: 1.24; letter-spacing: -0.018em; }
 .xp-block--intern .xp-company { margin-top: 7px; font-size: var(--fs-body); color: var(--accent); }
-.xp-line { grid-area: line; margin: 0; padding-block: var(--xp-py); font-size: var(--fs-ui); line-height: 1.6; color: var(--ink-soft); }
+.xp-line { grid-area: line; margin: 0; padding-block: var(--xp-py); font-size: var(--fs-body); line-height: 1.62; color: var(--ink-soft); }
 html[lang^='zh'] .xp-line { line-height: 1.72; }
-
 /* Property lines: icon + value, one per line. The label is kept for screen readers. */
 .xp-props { grid-area: props; margin: 0; padding-block: var(--xp-py); padding-top: calc(var(--xp-py) + 3px); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .xp-props > div { display: block; }
@@ -1171,25 +436,23 @@ html[lang^='zh'] .xp-line { line-height: 1.72; }
 .xp-props dd { display: flex; align-items: flex-start; gap: 9px; margin: 0; font-size: var(--fs-ui); line-height: 1.45; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .xp-props dd .kb-icon { flex: none; margin-top: 0.12em; color: var(--accent); opacity: 0.85; }
 .xp-block--intern .xp-props dd { color: var(--unseen-ink); }
-
 @media (max-width: 1023px) {
-  .xp { --xp-props: 220px; }
-  .xp-row { grid-template-columns: minmax(0, 1fr) var(--xp-props); grid-template-areas: 'main props' 'line line'; column-gap: 28px; }
-  .xp-main, .xp-props { padding-bottom: 10px; }
-  .xp-line { padding-top: 0; }
+.xp { --xp-props: 220px; }
+.xp-row { grid-template-columns: minmax(0, 1fr) var(--xp-props); grid-template-areas: 'main props' 'line line'; column-gap: 28px; }
+.xp-main, .xp-props { padding-bottom: 10px; }
+.xp-line { padding-top: 0; }
 }
 @media (max-width: 640px) {
-  .xp-block + .xp-block { margin-top: 30px; }
-  .xp-group { margin: 20px 4px 8px; }
-  .xp-list { padding: 4px; border-radius: 20px; }
-  .xp-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'props' 'line'; padding: 0 16px; border-radius: 16px; --xp-py: 18px; }
-  .xp-block--intern .xp-row { --xp-py: 20px; }
-  .xp-row + .xp-row::before { left: 14px; right: 14px; }
-  .xp-main { padding-bottom: 12px; }
-  .xp-props { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; padding-block: 0 14px; }
-  .xp-line { padding-top: 0; }
+.xp-block + .xp-block { margin-top: 30px; }
+.xp-group { margin: 20px 4px 8px; }
+  .xp-list { padding: 0; }
+  .xp-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'props' 'line'; padding: 0; --xp-py: 18px; }
+.xp-block--intern .xp-row { --xp-py: 20px; }
+.xp-row + .xp-row::before { left: 14px; right: 14px; }
+.xp-main { padding-bottom: 12px; }
+.xp-props { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; padding-block: 0 14px; }
+.xp-line { padding-top: 0; }
 }
-
 /* ============================================================================
    PREVIEW v7: organisation logos. Each logo is drawn as a CSS mask filled with one
    cool tone (--accent), so every mark shares the Kubai icon colour. All logos sit in
@@ -1201,7 +464,7 @@ html[lang^='zh'] .xp-line { line-height: 1.72; }
   grid-area: logo;
   align-self: start;
   display: grid;
-  place-items: center;
+  place-items: center start;
   width: var(--xp-logo-w);
   height: var(--xp-logo-h);
   margin-top: calc(var(--xp-py) - 12px);
@@ -1217,12 +480,12 @@ html[lang^='zh'] .xp-line { line-height: 1.72; }
   mask: var(--logo) center / contain no-repeat;
 }
 @media (max-width: 1023px) {
-  .xp { --xp-logo-w: 104px; --xp-logo-h: 46px; }
-  .xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr) var(--xp-props); grid-template-areas: 'logo main props' '. line line'; column-gap: 22px; }
+.xp { --xp-logo-w: 104px; --xp-logo-h: 46px; }
+.xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr) var(--xp-props); grid-template-areas: 'logo main props' '. line line'; column-gap: 22px; }
 }
 @media (max-width: 640px) {
-  .xp { --xp-logo-w: 76px; --xp-logo-h: 36px; }
-  .xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr); grid-template-areas: 'logo main' 'props props' 'line line'; column-gap: 14px; }
-  .xp-logo { margin-top: calc(var(--xp-py) - 7px); }
-  .xp-logo-img { height: clamp(14px, calc(21px * pow(2 / var(--logo-ratio, 3), 0.5)), 27px); max-width: var(--xp-logo-w); }
+.xp { --xp-logo-w: 76px; --xp-logo-h: 36px; }
+.xp-row { grid-template-columns: var(--xp-logo-w) minmax(0, 1fr); grid-template-areas: 'logo main' 'props props' 'line line'; column-gap: 14px; }
+.xp-logo { margin-top: calc(var(--xp-py) - 7px); }
+.xp-logo-img { height: clamp(14px, calc(21px * pow(2 / var(--logo-ratio, 3), 0.5)), 27px); max-width: var(--xp-logo-w); }
 }

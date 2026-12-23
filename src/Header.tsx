@@ -19,8 +19,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'exp', no: '02', label: { en: 'Experience', zh: '经历' }, anchor: 'experience' , icon: 'briefcase' },
   { id: 'pubs', no: '03', label: { en: 'Publications', zh: '发表' }, anchor: 'publications' , icon: 'newspaper' },
   { id: 'skills', no: '04', label: { en: 'Skills', zh: '技能' }, anchor: 'skills' , icon: 'brain' },
-  { id: 'refs', no: '05', label: { en: 'References', zh: '参考' }, anchor: 'references' , icon: 'scroll' },
-  { id: 'contact', no: '06', label: { en: 'Contact', zh: '联系' }, anchor: 'contact' , icon: 'mail' },
+  { id: 'contact', no: '05', label: { en: 'Contact', zh: '联系' }, anchor: 'contact' , icon: 'mail' },
 ];
 
 export default function Header({
@@ -128,7 +127,7 @@ export default function Header({
     'spacer',
     <div key="actions" className="hd-actions">
       <ProfileIconLinks />
-<span className="hd-actions-sep" aria-hidden="true" />
+      <span className="hd-actions-sep" aria-hidden="true" />
       <SegmentedControl
         key="lang"
         className="hd-lang"
@@ -171,7 +170,6 @@ export default function Header({
             id="hd-drawer"
             variant="regular"
             aria-hidden={open ? undefined : true}
-            style={{ borderRadius: 24 }}
           >
             <nav aria-label={lang === 'en' ? 'Mobile navigation' : '移动端导航'}>
               {NAV_ITEMS.map((item) => (

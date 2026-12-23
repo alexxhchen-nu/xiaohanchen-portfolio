@@ -52,6 +52,11 @@ const ICONS = {
   'blocks': { viewBox: '0 0 24 24', body: "<path d=\"M4 8.9C4 8.528 4 8.293 4.146 8.146C4.293 8 4.529 8 4.9 8L8.1 8C8.472 8 8.707 8 8.854 8.146C9 8.293 9 8.528 9 8.9L9 15L15.1 15C15.472 15 15.707 15 15.854 15.146C16 15.293 16 15.528 16 15.9L16 19.1C16 19.471 16 19.707 15.854 19.854C15.707 20 15.472 20 15.1 20L4.9 20C4.529 20 4.293 20 4.146 19.854C4 19.707 4 19.471 4 19.1Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 15L9 15M9 15L9 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 4.9C15 4.529 15 4.293 15.146 4.146C15.293 4 15.528 4 15.9 4L19.1 4C19.471 4 19.707 4 19.854 4.146C20 4.293 20 4.529 20 4.9L20 8.1C20 8.472 20 8.707 19.854 8.854C19.707 9 19.471 9 19.1 9L15.9 9C15.528 9 15.293 9 15.146 8.854C15 8.707 15 8.472 15 8.1Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>" }, // svg-line/blocks.svg
 } as const;
 
+// The paths carry a fixed 2px stroke on a 24-unit grid, so a 13px icon reads much heavier than a
+// 30px one. Scale the stroke with the drawn size so every icon lands near a 1.5px apparent weight.
+const strokeFor = (size: number | string) =>
+  typeof size === 'number' ? Math.min(2.6, Math.max(1.15, (size / 12) * 1.08)) : 2;
+
 export function KubaiIcon({ name, size = 16, className, style }: { name: KubaiName; size?: number | string; className?: string; style?: CSSProperties }) {
   const icon = ICONS[name];
   return (
@@ -63,7 +68,7 @@ export function KubaiIcon({ name, size = 16, className, style }: { name: KubaiNa
       fill="none"
       aria-hidden="true"
       focusable="false"
-      style={style}
+      style={{ ...style, strokeWidth: strokeFor(size) } as CSSProperties}
       dangerouslySetInnerHTML={{ __html: icon.body }}
     />
   );
@@ -72,5 +77,5 @@ export function KubaiIcon({ name, size = 16, className, style }: { name: KubaiNa
 /** Raw markup for static .astro pages (CV). */
 export function kubaiSvgString(name: KubaiName, size = 14): string {
   const icon = ICONS[name];
-  return `<svg class="kb-icon" width="${size}" height="${size}" viewBox="${icon.viewBox}" fill="none" aria-hidden="true" focusable="false">${icon.body}</svg>`;
+  return `<svg class="kb-icon" width="${size}" height="${size}" viewBox="${icon.viewBox}" fill="none" aria-hidden="true" focusable="false" style="stroke-width:${strokeFor(size)}">${icon.body}</svg>`;
 }

@@ -3,21 +3,17 @@ import './Home.css';
 import type { View } from './data';
 import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
-import { GroupIcon, LinkIcon, SkillIcon, WorkIcon } from './ThemeIcons';
+import { GroupIcon, LinkIcon, SkillIcon } from './ThemeIcons';
 import { KubaiIcon } from './KubaiIcons';
-import { GlassLink } from './GlassLink';
-import { Button, Glass } from 'glisse';
 import { useReveal } from './motion';
-import DotsField from './DotsField';
 import Experience from './Experience';
-import References from './References';
 import { PROFILE_LINKS, profileLabel, isExternal } from './profile';
 
 /** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
 function keepTogether(text: string) {
   return text.split(/([（(]Provenance-First[）)]|Provenance-First|student-athlete|以及)/).map((part, i) =>
     i % 2 === 1 ? (
-      <span key={i} className="hm-nowrap">
+      <span key={i} className="lx-nowrap">
         {part}
       </span>
     ) : (
@@ -39,15 +35,28 @@ const CONTACT_VALUE: Record<string, string> = {
 
 /** Turns the literal "/cv" in the availability note into a link; the note text itself is unchanged. */
 function renderNote(note: string) {
-  const parts = note.split('/cv');
-  if (parts.length !== 2) return note;
+  const [before, ...rest] = note.split('/cv');
+  if (rest.length === 0) return note;
   return (
     <>
-      {parts[0]}
+      {before}
       <a href="/cv">/cv</a>
-      {parts[1]}
+      {rest.join('/cv')}
     </>
   );
+}
+
+/**
+ * Split the compound case title "Name — Tagline" into a short name and a tagline, so a work
+ * entry reads as a clean title + subtitle instead of one long descriptive sentence. The full
+ * tag and problem text stay on the case page. Titles with no dash keep the whole string as
+ * the name and fall back to the first sentence of the subtitle.
+ */
+function splitTitle(raw: string, fallbackSub: string) {
+  const m = raw.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+  if (m) return { name: m[1].trim(), tagline: m[2].trim() };
+  const firstSentence = fallbackSub.split(/(?<=[.。])\s+/)[0] ?? fallbackSub;
+  return { name: raw, tagline: firstSentence };
 }
 
 export default function Home({
@@ -81,140 +90,150 @@ export default function Home({
     window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const leadWork = work.slice(0, 6);
+  const compactWork = work.slice(6);
+
   return (
-    <main id="main-content" className="hm" tabIndex={-1} ref={rootRef}>
-      <section className="hm-hero">
-        {(['warm', 'cool'] as const).map((p) => (
-          <img
-            key={p}
-            className={`hm-hero-art hm-hero-art--${p}`}
-            data-glisse-backdrop=""
-            src={`/assets/hero-${p}.svg`}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-          />
-        ))}
-        <DotsField className="hm-hero-dots" pattern="plasma" />
-        <div className="hm-hero-copy">
-          <p className="hm-kicker">{t(hero.role, lang)}</p>
-          <h1 className="hm-name">
-            {hero.namePrefix} <span>{hero.nameNick}</span> {hero.nameSuffix}
-          </h1>
-          <p className="hm-lead">{keepTogether(t(hero.lead, lang))}</p>
-          <p className="hm-meta">
+    <main id="main-content" className="lx" tabIndex={-1} ref={rootRef}>
+      {/* ---------- Hero: type only. Mono index line, one display line, lead + credentials. ---------- */}
+      <header className="lx-hero">
+        <p className="lx-kicker">
+          <span className="lx-kicker-no" aria-hidden="true">00</span>
+          <span className="lx-kicker-rule" aria-hidden="true" />
+          {t(hero.role, lang)}
+        </p>
+        <h1 className="lx-name">
+          {hero.namePrefix} <span className="lx-name-nick">{hero.nameNick}</span> {hero.nameSuffix}
+        </h1>
+        <div className="lx-hero-foot">
+          <p className="lx-lead">{keepTogether(t(hero.lead, lang))}</p>
+          <p className="lx-meta">
             {t(hero.meta, lang)
               .split(' · ')
               .map((part, i, arr) => (
-                <span key={i} className={i === arr.length - 1 && arr.length > 3 ? 'hm-meta-part hm-meta-part--last' : 'hm-meta-part'}>
+                <span key={i} className="lx-meta-part">
                   {part}
-                  {i < arr.length - 1 && <span className="hm-meta-sep"> · </span>}
+                  {i < arr.length - 1 && <span className="lx-meta-sep"> · </span>}
                 </span>
               ))}
           </p>
         </div>
-      </section>
+      </header>
 
-      <section className="hm-sec hm-work-sec" id="work" data-reveal>
-        <header className="hm-sec-head">
-          <span aria-hidden="true">01</span>
+      {/* ---------- 01 Selected Work: full-width ledger, then a compact two-column index. ---------- */}
+      <section className="lx-sec" id="work" data-reveal>
+        <header className="lx-head">
+          <span className="lx-head-no" aria-hidden="true">01</span>
           <h2>{en ? 'Selected Work' : '精选作品'}</h2>
+          <em className="lx-head-note">
+            {en
+              ? `Six featured · ${compactWork.length} more`
+              : `六项主案 · 另 ${compactWork.length} 项`}
+          </em>
         </header>
-        <p className="hm-work-note">
-          {en
-            ? 'Six featured projects first, then the rest in a compact grid. Open any tile for the full case study.'
-            : '先展示六个精选项目，其余以紧凑网格排列。点击任意卡片查看完整案例。'}
-        </p>
-        <div className="hm-bento">
-          {work.map((cs, i) => {
-            const feature = i < 6;
+
+        <ol className="lx-lead-list">
+          {leadWork.map((cs) => {
+            const { name, tagline } = splitTitle(t(cs.title, lang), t(cs.subtitle, lang));
             return (
-              <button
-                key={cs.id}
-                type="button"
-                className={`hm-tile ${feature ? 'hm-tile--feature' : 'hm-tile--mini'}`}
-                onClick={() => openWork(cs.id)}
-                data-reveal
-              >
-                <span className="hm-tile-top">
-                  <span className="hm-tile-icon" aria-hidden="true">
-                    <WorkIcon id={cs.id} size={feature ? 30 : 22} />
+              <li key={cs.id}>
+                <button type="button" className="lx-row lx-row--lead" onClick={() => openWork(cs.id)}>
+                  <span className="lx-row-main">
+                    <span className="lx-row-eyebrow">
+                      <span className="lx-row-no">{cs.no}</span>
+                      <GroupIcon group={cs.group} size={13} className="lx-row-gicon" />
+                      <span className="lx-row-tag">{t(cs.tag, lang)}</span>
+                    </span>
+                    <strong className="lx-row-title">{name}</strong>
+                    <span className="lx-row-sub">{tagline}</span>
                   </span>
-                  <span className="hm-tile-no">{cs.no}</span>
-                </span>
-                <span className="hm-tile-body">
-                  <span className="hm-tile-group">
-                    <GroupIcon group={cs.group} size={feature ? 15 : 13} className="hm-tile-group-icon" />
-                    {cs.group === 'systems' ? (en ? 'Systems' : '系统') : en ? 'Journalism' : '新闻'}
-                  </span>
-                  <strong className="hm-tile-title">{t(cs.title, lang)}</strong>
-                  {feature ? (
-                    <em className="hm-tile-sub">{t(cs.subtitle, lang)}</em>
-                  ) : (
-                    <span className="hm-tile-tag">{t(cs.tag, lang)}</span>
-                  )}
-                </span>
-                <span className="hm-tile-foot">
-                  <span className="hm-tile-metric">
+                  <span className="lx-row-metric">
                     <b>{cs.metrics[0]?.value}</b>
                     <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
                   </span>
-                  <span className="hm-tile-arrow" aria-hidden="true">
-                    <KubaiIcon name="arrow-up-right" size={feature ? 20 : 16} />
+                  <span className="lx-row-arrow" aria-hidden="true">
+                    <KubaiIcon name="arrow-up-right" size={18} />
                   </span>
-                </span>
-              </button>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ol>
+
+        <ol className="lx-compact-list">
+          {compactWork.map((cs) => {
+            const { name, tagline } = splitTitle(t(cs.title, lang), t(cs.subtitle, lang));
+            return (
+              <li key={cs.id}>
+                <button type="button" className="lx-row lx-row--compact" onClick={() => openWork(cs.id)}>
+                  <span className="lx-row-main">
+                    <span className="lx-row-eyebrow">
+                      <span className="lx-row-no">{cs.no}</span>
+                      <span className="lx-row-tag">{t(cs.tag, lang)}</span>
+                    </span>
+                    <strong className="lx-row-title">{name}</strong>
+                    <span className="lx-row-sub">{tagline}</span>
+                  </span>
+                  <span className="lx-row-metric">
+                    <b>{cs.metrics[0]?.value}</b>
+                    <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      <section className="hm-sec" id="experience" data-reveal>
-        <header className="hm-sec-head">
-          <span aria-hidden="true">02</span>
+      {/* ---------- 02 Experience ---------- */}
+      <section className="lx-sec" id="experience" data-reveal>
+        <header className="lx-head">
+          <span className="lx-head-no" aria-hidden="true">02</span>
           <h2>{en ? 'Experience' : '经历'}</h2>
         </header>
         <Experience items={experience} />
       </section>
 
-      <section className="hm-sec" id="publications" data-reveal>
-        <header className="hm-sec-head">
-          <span aria-hidden="true">03</span>
+      {/* ---------- 03 Publications ---------- */}
+      <section className="lx-sec" id="publications" data-reveal>
+        <header className="lx-head">
+          <span className="lx-head-no" aria-hidden="true">03</span>
           <h2>{en ? 'Publications' : '学术发表'}</h2>
-          <Button type="button" size="md" className="hm-all" onClick={() => go('publications')}>
-            {en ? 'All' : '全部'} <KubaiIcon name="arrow-right" size={15} />
-          </Button>
+          <button type="button" className="lx-head-link" onClick={() => go('publications')}>
+            {en ? 'All' : '全部'} <KubaiIcon name="arrow-right" size={14} />
+          </button>
         </header>
-        <div className="hm-table">
+        <ol className="lx-pubs">
           {publications.slice(0, 3).map((p) => (
-            <div key={p.id} className="hm-tr hm-tr--pub">
-              <span className="hm-td-period">{p.year}</span>
-              <span className="hm-td-main">
+            <li key={p.id} className="lx-pub">
+              <span className="lx-pub-year">{p.year}</span>
+              <span className="lx-pub-main">
                 <strong>{p.title}</strong>
                 <em>{p.venue}</em>
               </span>
               {p.link ? (
-                <GlassLink className="hm-td-link" href={p.link} target="_blank" rel="noopener noreferrer">
-                  DOI <KubaiIcon name="arrow-up-right" size={14} />
-                </GlassLink>
+                <a className="lx-pub-doi" href={p.link} target="_blank" rel="noopener noreferrer">
+                  DOI <KubaiIcon name="arrow-up-right" size={13} />
+                </a>
               ) : (
-                <span />
+                <span className="lx-pub-doi lx-pub-doi--none" aria-hidden="true">—</span>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="hm-sec" id="skills" data-reveal>
-        <header className="hm-sec-head">
-          <span aria-hidden="true">04</span>
+      {/* ---------- 04 Skills ---------- */}
+      <section className="lx-sec" id="skills" data-reveal>
+        <header className="lx-head">
+          <span className="lx-head-no" aria-hidden="true">04</span>
           <h2>{en ? 'Skills' : '技能'}</h2>
         </header>
-        <div className="hm-skills">
+        <div className="lx-skills">
           {skills.map((c) => (
-            <div key={c.id}>
+            <div key={c.id} className="lx-skill">
               <h3>
-                <SkillIcon id={c.id} size={20} className="hm-skill-icon" />
+                <SkillIcon id={c.id} size={16} className="lx-skill-icon" />
                 {t(c.title, lang)}
               </h3>
               <p>{c.items.join(' · ')}</p>
@@ -223,11 +242,10 @@ export default function Home({
         </div>
       </section>
 
-      <References />
-
-      <section className="hm-sec hm-contact" id="contact" data-reveal>
-        <header className="hm-sec-head">
-          <span aria-hidden="true">06</span>
+      {/* ---------- 05 Contact ---------- */}
+      <section className="lx-sec lx-contact" id="contact" data-reveal>
+        <header className="lx-head">
+          <span className="lx-head-no" aria-hidden="true">05</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
         <div className="ct">
@@ -257,10 +275,10 @@ export default function Home({
                   target={isExternal(l) ? '_blank' : undefined}
                   rel={isExternal(l) ? 'noopener noreferrer' : undefined}
                 >
-                  <span className="ct-row-icon" aria-hidden="true"><LinkIcon label={l.label} size={18} /></span>
+                  <span className="ct-row-icon" aria-hidden="true"><LinkIcon label={l.label} size={17} /></span>
                   <span className="ct-row-label">{profileLabel(l, lang)}</span>
                   <span className="ct-row-value">{CONTACT_VALUE[l.label]}</span>
-                  <KubaiIcon name={isExternal(l) ? 'arrow-up-right' : 'arrow-right'} size={16} className="ct-row-arrow" />
+                  <KubaiIcon name={isExternal(l) ? 'arrow-up-right' : 'arrow-right'} size={15} className="ct-row-arrow" />
                 </a>
               </li>
             ))}

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
-import { Button } from 'glisse';
 import { KubaiIcon } from './KubaiIcons';
 import Header from './Header';
 
@@ -91,9 +90,9 @@ function Page({ k, onHome }: { k: SectionKey; onHome: () => void }) {
   const copy = SECTION_COPY[k];
   return (
     <main id="main-content" className="page" tabIndex={-1}>
-      <Button type="button" className="page-back-btn" onClick={onHome}>
+      <button type="button" className="page-back-btn" onClick={onHome}>
         <KubaiIcon name="arrow-left" size={15} /> {lang === 'en' ? 'Back to Portfolio Overview' : '返回作品集总览'}
-      </Button>
+      </button>
       <p className="page-no">
         {s.no} / {t(copy.title, lang)}
       </p>
@@ -111,9 +110,9 @@ function NotFoundWork({ id, onHome }: { id: string; onHome: () => void }) {
   const en = lang === 'en';
   return (
     <main id="main-content" className="page" tabIndex={-1}>
-      <Button type="button" className="page-back-btn" onClick={onHome}>
+      <button type="button" className="page-back-btn" onClick={onHome}>
         <KubaiIcon name="arrow-left" size={15} /> {en ? 'Back to Portfolio Overview' : '返回作品集总览'}
-      </Button>
+      </button>
       <p className="page-no">404 / {en ? 'Project not found' : '未找到项目'}</p>
       <h1 className="page-title">{en ? 'Case study not found' : '未找到该案例'}</h1>
       <p className="page-blurb">
@@ -250,7 +249,7 @@ export default function App({ initialContent }: { initialContent?: PortfolioCont
       document.title =
         lang === 'en'
           ? 'Xiaohan (Alex) Chen — AI Builder & Data Journalist'
-          : '陈晓涵 (Alex Chen) — AI Builder & Data Journalist';
+          : '陈孝涵 (Alex Chen) — AI Builder & Data Journalist';
     }
   }, [lang, route, content.work]);
 

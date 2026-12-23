@@ -5,19 +5,19 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--glass-chip);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 12px;
   color: var(--blue);
-  transition: transform .16s ease, box-shadow .16s ease;
+  background: none;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease;
 }
-.cp-back:hover { transform: translateY(-1px); box-shadow: var(--glass-shadow-hover); }
+.cp-back:hover { border-bottom-color: var(--accent); }
 
 .cp-kicker {
   display: flex;
@@ -29,7 +29,7 @@
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--accent);
   margin-top: 28px;
 }
 .cp-kicker-icon {
@@ -61,33 +61,32 @@
   color: var(--ink-soft);
 }
 
-/* 液态玻璃指标面板 */
+/* Facts ledger: one hairline frame, no panel. */
 .cp-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  margin: 34px 0 0;
-  padding: 6px 28px;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  margin: clamp(32px, 4vw, 44px) 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: none;
 }
 .cp-facts > div { padding: 18px 24px 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.cp-facts > div:nth-last-child(-n + 4) { border-bottom: 0; }
 .cp-facts > .cp-facts-wide { grid-column: 1 / -1; padding-right: 0; border-bottom: 0; }
 .cp-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); line-height: 1.5; }
 .cp-facts dd { margin: 5px 0 0; font-family: var(--mono); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.4; color: var(--ink); overflow-wrap: break-word; }
 
 /* 极简抽象几何视觉封面 */
 .cp-cover {
-  margin: 28px 0 0;
-  border-radius: 24px;
+  margin: clamp(28px, 3.4vw, 40px) 0 0;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  background: var(--glass-bg);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--ph);
 }
 .cp-cover svg,
 .cp-cover img {
@@ -97,16 +96,12 @@
   object-fit: cover;
 }
 
-/* 液态玻璃双栏编辑部正文面板 */
+/* Two-column editorial body: rows of the same ledger, hairlines only. */
 .cp-body {
-  margin-top: 20px;
-  padding: 8px 28px;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  margin-top: clamp(20px, 2.6vw, 32px);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .cp-body section {
   display: grid;
@@ -125,38 +120,39 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--glass-chip);
-  border: 1px solid var(--glass-border);
+  min-height: 32px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   color: var(--blue);
   font-family: var(--mono);
   font-size: 13px;
   text-decoration: none;
-  transition: background .16s, border-color .16s, transform .16s;
+  transition: border-color .16s, color .16s;
 }
-.cp-links a:hover { background: rgba(255, 255, 255, 0.94); border-color: rgba(31, 79, 224, 0.35); transform: translateY(-1px); }
+.cp-links a:hover { border-bottom-color: var(--accent); color: var(--accent); }
 
-/* 底部 Next Project 悬浮玻璃卡 */
+/* Next project: the last row of the ledger, not a floating card. */
 .cp-next {
   display: block;
   width: 100%;
   text-align: left;
-  margin-top: 28px;
-  padding: 26px 28px;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: 24px 0 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .2s ease;
 }
 .cp-next span { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
 .cp-next strong { display: inline-flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-weight: 400; letter-spacing: -0.015em; margin-top: 8px; line-height: 1.2; color: var(--ink); transition: color .16s; }
 .cp-next strong span { display: inline; font-family: var(--sans); font-size: inherit; color: var(--blue); transition: transform .18s ease; }
-.cp-next:hover { transform: translateY(-2px); border-color: rgba(31, 79, 224, 0.32); box-shadow: var(--glass-shadow-hover); }
 .cp-next:hover strong { color: var(--blue); }
 .cp-next:hover strong span { transform: translateX(4px); }
 
@@ -168,8 +164,9 @@
 
 @media (max-width: 720px) {
   .cp-back { min-height: 44px; }
-  .cp-cover { border-radius: 18px; }
-  .cp-facts, .cp-body, .cp-next { padding-left: 20px; padding-right: 20px; border-radius: 18px; }
+  .cp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-facts > div { padding: 14px 16px 14px 0; }
-  .cp-facts > .cp-facts-wide { padding-right: 0; }
+  .cp-facts > div:nth-last-child(-n + 4) { border-bottom: 1px solid var(--line); }
+  .cp-facts > div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .cp-facts > .cp-facts-wide { padding-right: 0; border-bottom: 0; }
 }

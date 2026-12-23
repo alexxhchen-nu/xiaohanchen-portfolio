@@ -5,18 +5,24 @@ Canonical URL: `https://dev.xiaohanchen.cc`
 ## 1. Visual Direction
 **Liquid Editorial** — Editorial serif hierarchy + restrained gallery/Bauhaus accents + translucent Liquid Glass surfaces on a single solid cool-gray canvas.
 
-## 2. Color Tokens (`src/App.css`)
-- **Canvas (Solid, no radial/linear gradients)**: `--bg: #eceef2`
-- **Primary Ink**: `--ink: #141413`
-- **Body / Secondary Ink**: `--ink-soft: #363942`
-- **Muted Metadata (WCAG AA ~6.5:1)**: `--mute: #555964`
-- **Primary Accent (Interactive / Links / Italic Highlight)**: `--blue: #1f4fe0`
-- **Restrained Accent (Section Numbers / Status Dot Only)**: `--red: #e11d48`
-- **Hairline Divider**: `--line: rgba(20, 20, 19, 0.09)`
+## 2. Color Tokens (`src/App.css`, overridden by `src/preview.css`)
 
-## 3. Liquid Glass Surface Tokens
-- `--glass-bg: rgba(255, 255, 255, 0.72)`
-- `--glass-bg-strong: rgba(255, 255, 255, 0.82)`
+**One palette only.** The cool paper tone is the single source of truth; there is no warm
+variant and no runtime switcher (`data-palette` was removed from the markup).
+
+- **Canvas (Solid, no radial/linear gradients)**: `--bg: #faf6ef`
+- **Primary Ink**: `--ink: #1c1a17`
+- **Body / Secondary Ink**: `--ink-soft: #3a342c`
+- **Muted Metadata**: `--mute: #6b6257`
+- **Primary Accent (Interactive / Links / Section Numbers)**: `--accent: #23406e` (ink blue)
+- **Second Ink-Blue (cover illustrations only)**: `#7d97c4`
+- **Hairline Divider**: `--line: rgba(28, 26, 23, 0.11)`
+
+Measured contrast on `#faf6ef`: body/secondary ≥ 5.9:1, display ≥ 16:1.
+
+## 3. Liquid Glass Surface Tokens (tinted for the paper canvas)
+- `--glass-bg: rgba(255, 252, 246, 0.70)`
+- `--glass-bg-strong: rgba(255, 252, 246, 0.84)`
 - `--glass-border: rgba(255, 255, 255, 0.94)`
 - `--glass-blur: blur(20px) saturate(160%)`
 - Use `--glass-shadow` at rest and `--glass-shadow-hover` with `translateY(-2px)` on interactive cards.
@@ -26,6 +32,7 @@ Canonical URL: `https://dev.xiaohanchen.cc`
 - **UI / Card Titles / Body Copy**: `Instrument Sans` (`400`–`600`) with CJK fallbacks (`PingFang SC`, `Hiragino Sans GB`, `Noto Sans SC`).
 - **Indices / Metrics / Stack / Metadata**: `JetBrains Mono` with `font-variant-numeric: tabular-nums`.
 - **Licensing**: Curto Serif (`public/fonts/LICENSE-CurtoSerif.txt`), Instrument Sans & JetBrains Mono via Google Fonts (SIL OFL 1.1). Full attribution in `CREDITS.md` and the on-site `#references` section.
+- **Icon stroke**: Kubai icons draw on a 24-unit grid. `KubaiIcon` sets `strokeWidth = clamp(1.15, 2.6, size/12 * 1.08)` inline on the `<svg>` so every size reads at the same apparent weight (≈2.16 grid units); paths inherit it. Mask/`defs` paths keep their fat `5.5` stroke (they cut a hole).
 
 ## 5. Layout & Grid Discipline
 - Unified outer container: `--container: 1440px`, horizontal gutter `--pad: clamp(16px, 3.4vw, 56px)`.
