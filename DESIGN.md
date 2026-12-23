@@ -22,9 +22,10 @@ Canonical URL: `https://dev.xiaohanchen.cc`
 - Use `--glass-shadow` at rest and `--glass-shadow-hover` with `translateY(-2px)` on interactive cards.
 
 ## 4. Typography Pairing
-- **Display / Section Titles / Contact Email**: `Fraunces` (optical size, `font-weight: 500`, italic `400` in Klein blue for accents).
+- **Display / Section Titles / Contact Email**: `Curto Serif` (self-hosted, SIL OFL 1.1; weights `400`–`700` normal + italic, italic `400` in Klein blue for accents). CJK falls through to `Songti SC` / `STSong` / `Noto Serif SC`.
 - **UI / Card Titles / Body Copy**: `Instrument Sans` (`400`–`600`) with CJK fallbacks (`PingFang SC`, `Hiragino Sans GB`, `Noto Sans SC`).
 - **Indices / Metrics / Stack / Metadata**: `JetBrains Mono` with `font-variant-numeric: tabular-nums`.
+- **Licensing**: Curto Serif (`public/fonts/LICENSE-CurtoSerif.txt`), Instrument Sans & JetBrains Mono via Google Fonts (SIL OFL 1.1). Full attribution in `CREDITS.md` and the on-site `#references` section.
 
 ## 5. Layout & Grid Discipline
 - Unified outer container: `--container: 1440px`, horizontal gutter `--pad: clamp(16px, 3.4vw, 56px)`.

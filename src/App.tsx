@@ -10,7 +10,7 @@ import Publications from './Publications';
 import Footer from './Footer';
 import './preview.css';
 import { SECTIONS, type SectionKey, type View } from './data';
-import { type BiText, type Lang, LangContext, type RoleLens, t, useLang } from './i18n';
+import { type BiText, type Lang, LangContext, t, useLang } from './i18n';
 import { ContentContext, DEFAULT_CONTENT, type PortfolioContent } from './contentStore';
 
 type Route =
@@ -128,7 +128,6 @@ function NotFoundWork({ id, onHome }: { id: string; onHome: () => void }) {
 export default function App({ initialContent }: { initialContent?: PortfolioContent }) {
   const [route, setRoute] = useState<Route>(parseRouteFromHash);
   const [lang, setLangState] = useState<Lang>(readInitialLang);
-  const [lens, setLens] = useState<RoleLens>('default');
   const [content, setContent] = useState<PortfolioContent>(initialContent ?? DEFAULT_CONTENT);
   const isFirstRender = useRef(true);
   const pendingAnchorRef = useRef<string | null>(readInitialAnchor());
@@ -260,7 +259,7 @@ export default function App({ initialContent }: { initialContent?: PortfolioCont
 
   return (
     <ContentContext.Provider value={{ content, setContent, resetContent }}>
-      <LangContext.Provider value={{ lang, setLang, lens, setLens }}>
+      <LangContext.Provider value={{ lang, setLang }}>
         <div className="app">
           <a
             className="skip-link"

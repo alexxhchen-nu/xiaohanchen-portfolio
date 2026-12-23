@@ -10,6 +10,7 @@ import { Button, Glass } from 'glisse';
 import { useReveal } from './motion';
 import DotsField from './DotsField';
 import Experience from './Experience';
+import References from './References';
 import { PROFILE_LINKS, profileLabel, isExternal } from './profile';
 
 /** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
@@ -114,44 +115,58 @@ export default function Home({
         </div>
       </section>
 
-      <section className="hm-sec" id="work" data-reveal>
+      <section className="hm-sec hm-work-sec" id="work" data-reveal>
         <header className="hm-sec-head">
           <span aria-hidden="true">01</span>
           <h2>{en ? 'Selected Work' : '精选作品'}</h2>
         </header>
-        {(['systems', 'journalism'] as const).map((g) => (
-          <div key={g}>
-            <h3 className="hm-group">
-              <GroupIcon group={g} size={18} className="hm-group-icon" />
-              {g === 'systems'
-                ? en ? 'AI systems & data engineering' : 'AI 系统与数据工程'
-                : en ? 'Data journalism & research' : '数据新闻与研究'}
-            </h3>
-            <ol className="hm-work">
-              {work.filter((w) => w.group === g).map((cs) => (
-                <li key={cs.id} data-reveal>
-                  <button type="button" className="hm-row" onClick={() => openWork(cs.id)}>
-                    <span className="hm-row-id">
-                      <span className="hm-row-icon" aria-hidden="true">
-                        <WorkIcon id={cs.id} size={26} />
-                      </span>
-                    </span>
-                    <span className="hm-row-main">
-                      <span className="hm-row-tag">{t(cs.tag, lang)}</span>
-                      <strong>{t(cs.title, lang)}</strong>
-                      <em>{t(cs.subtitle, lang)}</em>
-                    </span>
-                    <span className="hm-row-metric">
-                      <b>{cs.metrics[0]?.value}</b>
-                      <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
-                    </span>
-                    <span className="hm-row-arrow" aria-hidden="true"><KubaiIcon name="arrow-right" size={18} /></span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
+        <p className="hm-work-note">
+          {en
+            ? 'Six featured projects first, then the rest in a compact grid. Open any tile for the full case study.'
+            : '先展示六个精选项目，其余以紧凑网格排列。点击任意卡片查看完整案例。'}
+        </p>
+        <div className="hm-bento">
+          {work.map((cs, i) => {
+            const feature = i < 6;
+            return (
+              <button
+                key={cs.id}
+                type="button"
+                className={`hm-tile ${feature ? 'hm-tile--feature' : 'hm-tile--mini'}`}
+                onClick={() => openWork(cs.id)}
+                data-reveal
+              >
+                <span className="hm-tile-top">
+                  <span className="hm-tile-icon" aria-hidden="true">
+                    <WorkIcon id={cs.id} size={feature ? 30 : 22} />
+                  </span>
+                  <span className="hm-tile-no">{cs.no}</span>
+                </span>
+                <span className="hm-tile-body">
+                  <span className="hm-tile-group">
+                    <GroupIcon group={cs.group} size={feature ? 15 : 13} className="hm-tile-group-icon" />
+                    {cs.group === 'systems' ? (en ? 'Systems' : '系统') : en ? 'Journalism' : '新闻'}
+                  </span>
+                  <strong className="hm-tile-title">{t(cs.title, lang)}</strong>
+                  {feature ? (
+                    <em className="hm-tile-sub">{t(cs.subtitle, lang)}</em>
+                  ) : (
+                    <span className="hm-tile-tag">{t(cs.tag, lang)}</span>
+                  )}
+                </span>
+                <span className="hm-tile-foot">
+                  <span className="hm-tile-metric">
+                    <b>{cs.metrics[0]?.value}</b>
+                    <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
+                  </span>
+                  <span className="hm-tile-arrow" aria-hidden="true">
+                    <KubaiIcon name="arrow-up-right" size={feature ? 20 : 16} />
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       <section className="hm-sec" id="experience" data-reveal>
@@ -208,9 +223,11 @@ export default function Home({
         </div>
       </section>
 
+      <References />
+
       <section className="hm-sec hm-contact" id="contact" data-reveal>
         <header className="hm-sec-head">
-          <span aria-hidden="true">05</span>
+          <span aria-hidden="true">06</span>
           <h2>{en ? 'Contact' : '联系'}</h2>
         </header>
         <div className="ct">

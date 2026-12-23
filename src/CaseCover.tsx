@@ -116,8 +116,8 @@ export default function CaseCover({
           </svg>
         );
 
-      /* CS-05 psychtool: 三栏溯源卡片与锁定锚点 */
-      case 'psychtool':
+      /* CS-05 casemoor: 三栏溯源卡片与锁定锚点 */
+      case 'casemoor':
         return (
           <svg viewBox="0 0 960 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="960" height="220" fill="#eef1f6" />

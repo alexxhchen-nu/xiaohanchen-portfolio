@@ -322,7 +322,9 @@ async function auditLiveEndpoints() {
   try {
     const res = await fetchWithTimeout(`${LIVE_ORIGIN}/`, { redirect: 'follow' }, 10000);
     const html = await res.text();
-    const hasFonts = html.includes('Fraunces') && html.includes('Instrument+Sans');
+    // Actual stack: Instrument Sans via Google Fonts, Instrument Serif + Cal Sans self-hosted (/fonts/*.woff2).
+    // (Fraunces was the old display face; the live build ships Instrument Serif — see DESIGN.md drift.)
+    const hasFonts = html.includes('Instrument+Sans') && html.includes('instrument-serif');
     const hasOg = html.includes('og:image');
     checks.push({
       name: 'Homepage / 前台首页 (`/`)',

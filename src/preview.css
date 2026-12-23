@@ -362,61 +362,93 @@ html[data-palette='warm'] .hm-hero-art--cool { display: none; }
 }
 
 
-/* ===== PREVIEW v3: self-hosted fonts (Instrument Serif + Cal Sans, both SIL OFL 1.1) + palette switch ===== */
+/* ===== PREVIEW v4: self-hosted fonts (Curto Serif, SIL OFL 1.1) + editorial display system ===== */
+/*
+ * Display serif = Curto Serif (Dev Chauhan, dqev/curto, SIL OFL 1.1), self-hosted and subset to
+ * Latin so the editorial hero + section titles have a distinctive, non-generic voice.
+ * UI/body stays Instrument Sans (Google Fonts) and metadata JetBrains Mono.
+ */
 
-/* Metric-matched fallbacks: when the web font swaps in, line boxes and widths stay put (no layout shift). */
+/* Metric-matched fallback: when the web font swaps in, line boxes and widths stay put (no layout shift). */
 @font-face {
-  font-family: 'Instrument Serif Fallback';
+  font-family: 'Curto Serif Fallback';
   src: local('Times New Roman'), local('Liberation Serif'), local('Times');
-  size-adjust: 82.1%;
-  ascent-override: 120.6%;
-  descent-override: 37.8%;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 25%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Instrument Serif Fallback';
+  font-family: 'Curto Serif Fallback';
   src: local('Times New Roman Italic'), local('Liberation Serif Italic'), local('Times Italic');
   font-style: italic;
-  size-adjust: 88.1%;
-  ascent-override: 112.4%;
-  descent-override: 35.2%;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 25%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Cal Sans Fallback';
-  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
-  size-adjust: 100.6%;
-  ascent-override: 99.4%;
-  descent-override: 29.8%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Curto Serif';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  src: url('/fonts/curto-serif-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Curto Serif';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  src: url('/fonts/curto-serif-latin-400-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Cal Sans';
+  font-family: 'Curto Serif';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500;
   font-display: swap;
-  src: url('/fonts/cal-sans-latin-400-normal.woff2') format('woff2');
+  src: url('/fonts/curto-serif-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Curto Serif';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/curto-serif-latin-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Curto Serif';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/curto-serif-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Curto Serif';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/curto-serif-latin-600-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Curto Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/curto-serif-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Curto Serif';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/curto-serif-latin-700-italic.woff2') format('woff2');
 }
 
 :root {
   /* Display serif: hero name, big page/case titles. CJK falls through to Song/serif faces. */
-  --serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
+  --serif: 'Curto Serif', 'Curto Serif Fallback', 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', serif;
   /* UI face: section headings, nav, buttons, controls. CJK falls through to PingFang/Noto Sans SC. */
-  --ui: 'Cal Sans', 'Cal Sans Fallback', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 /* Display: Instrument Serif (italic where it already reads well: the hero name). */

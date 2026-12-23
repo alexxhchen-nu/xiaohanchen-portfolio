@@ -3,8 +3,6 @@ import { createContext, useContext } from 'react';
 export type Lang = 'en' | 'zh';
 export type BiText = { en: string; zh: string };
 
-export type RoleLens = 'default' | 'ai-eng' | 'data-journ' | 'css-research';
-
 export type CaseDomain = 'ai-agents' | 'pipelines-networks' | 'clinical-evals';
 
 export type CaseStudyId =
@@ -12,7 +10,7 @@ export type CaseStudyId =
   | 'legal-archive'
   | 'untangle'
   | 'comap-pipeline'
-  | 'psychtool'
+  | 'casemoor'
   | 'trauma-audit';
 
 export type CaseMetric = {
@@ -75,15 +73,11 @@ export type SkillCategory = {
 export interface LangContextValue {
   lang: Lang;
   setLang: (l: Lang) => void;
-  lens: RoleLens;
-  setLens: (r: RoleLens) => void;
 }
 
 export const LangContext = createContext<LangContextValue>({
   lang: 'en',
   setLang: () => {},
-  lens: 'default',
-  setLens: () => {},
 });
 
 export function useLang() {
@@ -116,61 +110,6 @@ export const PERSONAL_LINKS: { label: string; url: string }[] = [
   { label: 'ORCID', url: 'https://orcid.org/0009-0003-7124-5208' },
   { label: 'Zenodo Preprint', url: 'https://doi.org/10.5281/zenodo.23962378' },
   { label: 'Dev Blog', url: 'https://dev.xiaohanchen.cc' },
-];
-
-export const ROLE_LENSES: {
-  id: RoleLens;
-  label: BiText;
-  hint: BiText;
-  order: CaseStudyId[];
-}[] = [
-  {
-    id: 'default',
-    label: { en: 'Default Overview', zh: '默认综合视图' },
-    hint: {
-      en: 'Balanced sequence across voice/agent systems, network pipelines, and audited NLP.',
-      zh: '均衡展示语音智能体、档案网络管线与临床/泄漏审计代表作。',
-    },
-    order: ['speakeasy', 'legal-archive', 'untangle', 'comap-pipeline', 'psychtool', 'trauma-audit'],
-  },
-  {
-    id: 'ai-eng',
-    label: { en: 'AI & Agent Engineering', zh: 'AI 与智能体工程' },
-    hint: {
-      en: 'Prioritizes real-time LiveKit state machines, provenance guardrails, and MCP/CLI/3D toolchains.',
-      zh: '优先展示 LiveKit 实时状态机、Casemoor 溯源护栏与 MCP/CLI/3D 全栈工具链。',
-    },
-    order: ['psychtool', 'speakeasy', 'untangle', 'comap-pipeline', 'trauma-audit', 'legal-archive'],
-  },
-  {
-    id: 'data-journ',
-    label: { en: 'Data & Investigative Journalism', zh: '数据与调查新闻' },
-    hint: {
-      en: 'Leads with DOJ public-record network audits, cross-platform video pipelines, and empirical verification.',
-      zh: '优先展示司法部公开档案网络审计、跨平台短视频采集管线与实证核查。',
-    },
-    order: ['legal-archive', 'comap-pipeline', 'trauma-audit', 'untangle', 'speakeasy', 'psychtool'],
-  },
-  {
-    id: 'css-research',
-    label: { en: 'CSS / NLP / HCI Research', zh: '计算社科 / NLP / HCI 科研' },
-    hint: {
-      en: 'Highlights leakage-audited RoBERTa evaluations, SNAM network error propagation, and multi-informant HCI.',
-      zh: '优先展示 5 折组隔离泄漏审计、SNAM 网络误差传播预印本与多信息源临床写作工作台。',
-    },
-    order: ['trauma-audit', 'legal-archive', 'psychtool', 'untangle', 'comap-pipeline', 'speakeasy'],
-  },
-];
-
-export const DOMAIN_FILTERS: {
-  id: 'all' | CaseDomain;
-  label: BiText;
-  count: number;
-}[] = [
-  { id: 'all', label: { en: 'All Featured', zh: '全部核心案例' }, count: 6 },
-  { id: 'ai-agents', label: { en: 'AI & Agent Tooling', zh: 'AI 与智能体工具' }, count: 2 },
-  { id: 'pipelines-networks', label: { en: 'Pipelines & Networks', zh: '数据管线与网络' }, count: 2 },
-  { id: 'clinical-evals', label: { en: 'Clinical & Leakage Evals', zh: '临床溯源与泄漏审计' }, count: 2 },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -389,7 +328,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    id: 'psychtool',
+    id: 'casemoor',
     no: 'CS-05',
     domain: 'clinical-evals',
     tag: {
@@ -439,7 +378,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     stack: ['Python', 'FastAPI', 'SQLite (Schema v7)', 'React / TypeScript', 'Playwright E2E'],
     links: [
       { label: { en: 'GitHub Repo (casemoor)', zh: 'GitHub 仓库 (casemoor)' }, url: 'https://github.com/alexxhchen-nu/casemoor' },
-      { label: { en: 'Jump to Live Workbench ↓', zh: '跳转下方实时工作台 ↓' }, url: '#psychtool-workbench' },
     ],
   },
   {

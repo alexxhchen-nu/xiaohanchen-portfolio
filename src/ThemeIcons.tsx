@@ -11,7 +11,7 @@ const WORK_ICONS: Record<string, KubaiName> = {
   'legal-archive': 'chart-network', // archive network graph
   untangle: 'landmark', // archaeology
   'comap-pipeline': 'clapperboard', // short-video pipeline
-  psychtool: 'clipboard-list', // clinical workspace
+  casemoor: 'clipboard-list', // clinical workspace
   'trauma-audit': 'search', // leakage audit
   agoraiq: 'landmark', // civic / social science
   'archive-seance': 'ghost', // Archive Séance

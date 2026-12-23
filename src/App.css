@@ -28,8 +28,8 @@
     inset 0 -1px 0 rgba(31, 79, 224, 0.1);
   --glass-blur: blur(20px) saturate(160%);
 
-  /* 现代编辑部黄金配对：Fraunces × Instrument Sans × JetBrains Mono */
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, 'Songti SC', serif;
+  /* 编辑部三角配对：Curto Serif（Display）× Instrument Sans（UI/正文）× JetBrains Mono（元数据） */
+  --serif: 'Curto Serif', 'Curto Serif Fallback', 'Iowan Old Style', Georgia, 'Songti SC', 'STSong', serif;
   --sans: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }

@@ -169,128 +169,159 @@
 }
 .hm-sec > div + div > .hm-group { margin-top: 40px; }
 
-/* Selected Work：D 的大圆角 Liquid Glass 悬浮长条卡 × A 的衬线标题 */
-.hm-work {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Selected Work：Bento 磁贴网格（前 6 精选大卡 + 其余小卡），轻量玻璃 + hover 3D 倾斜 */
+.hm-work-note {
+  margin: 6px 0 0;
+  max-width: 620px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+.hm-bento {
+  margin-top: clamp(22px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  perspective: 1200px;
+}
+.hm-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-.hm-row {
-  display: grid;
-  grid-template-columns: 98px minmax(0, 2.25fr) minmax(0, 1.05fr) minmax(145px, 0.85fr) 26px;
-  gap: 18px;
-  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   width: 100%;
   text-align: left;
-  padding: 20px 24px;
+  padding: 22px 22px 20px;
   border-radius: 22px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  transform-style: preserve-3d;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease, border-color .2s ease, background .2s ease;
 }
-.hm-row:hover,
-.hm-row:focus-visible {
-  transform: translateY(-2px);
-  border-color: rgba(31, 79, 224, 0.32);
+.hm-tile--feature {
+  grid-column: span 3;
+  min-height: clamp(238px, 26vw, 320px);
+}
+.hm-tile--mini {
+  grid-column: span 2;
+  min-height: clamp(168px, 18vw, 208px);
+  padding: 18px 18px 16px;
+}
+.hm-tile:hover,
+.hm-tile:focus-visible {
+  transform: translateY(-4px) rotateX(1.4deg);
+  border-color: rgba(31, 79, 224, 0.3);
   box-shadow: var(--glass-shadow-hover);
   background: var(--glass-bg-strong);
 }
-.hm-row:hover .hm-row-main strong,
-.hm-row:focus-visible .hm-row-main strong {
-  color: var(--blue);
-}
-.hm-row:hover .hm-row-icon,
-.hm-row:focus-visible .hm-row-icon {
-  transform: scale(1.08);
-}
-.hm-row-id {
-  display: inline-flex;
+.hm-tile:hover .hm-tile-title,
+.hm-tile:focus-visible .hm-tile-title { color: var(--blue); }
+.hm-tile:hover .hm-tile-icon,
+.hm-tile:focus-visible .hm-tile-icon { transform: scale(1.08); }
+.hm-tile:hover .hm-tile-arrow,
+.hm-tile:focus-visible .hm-tile-arrow { opacity: 1; transform: translate(2px, -2px); }
+
+.hm-tile-top {
+  display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
 }
-.hm-row-icon {
+.hm-tile-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  flex-shrink: 0;
-  transition: transform .18s ease;
+  color: var(--ink);
+  transition: transform .2s ease;
 }
-.hm-row-no {
-  white-space: nowrap;
+.hm-tile--feature .hm-tile-icon { color: var(--blue); }
+.hm-tile-no {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+.hm-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hm-tile-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--blue);
 }
-.hm-row-main strong {
+.hm-tile--mini .hm-tile-group { font-size: 10px; }
+.hm-tile-group-icon { flex-shrink: 0; }
+.hm-tile-title {
   display: block;
   font-family: var(--sans);
-  font-size: clamp(18px, 1.75vw, 22px);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.28;
+  line-height: 1.24;
   color: var(--ink);
-  transition: color .15s;
+  transition: color .16s;
 }
-.hm-row-main em {
+.hm-tile--feature .hm-tile-title { font-size: clamp(20px, 1.9vw, 25px); }
+.hm-tile--mini .hm-tile-title { font-size: 15px; }
+.hm-tile-sub {
   display: block;
   font-style: normal;
-  font-size: 13.5px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--mute);
-  margin-top: 6px;
-  line-height: 1.52;
 }
-.hm-row-tag {
-  font-family: var(--sans);
-  font-size: 13px;
+.hm-tile-tag {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--mute);
-  line-height: 1.5;
 }
-.hm-row-metric {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.hm-tile-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
 }
-.hm-row-metric b {
+.hm-tile-metric { font-variant-numeric: tabular-nums; }
+.hm-tile-metric b {
   display: block;
   font-family: var(--mono);
-  font-size: 16.5px;
   font-weight: 500;
+  line-height: 1.2;
   color: var(--ink);
   overflow-wrap: anywhere;
-  line-height: 1.25;
 }
-.hm-row-metric i {
+.hm-tile--feature .hm-tile-metric b { font-size: 18px; }
+.hm-tile--mini .hm-tile-metric b { font-size: 14px; }
+.hm-tile-metric i {
   display: block;
   font-style: normal;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 11.5px;
+  line-height: 1.35;
   color: var(--mute);
-  margin-top: 4px;
-  line-height: 1.4;
+  margin-top: 3px;
 }
-.hm-row-arrow {
-  font-size: 18px;
+.hm-tile-arrow {
+  flex-shrink: 0;
   color: var(--blue);
-  opacity: 0.45;
-  text-align: right;
+  opacity: 0.5;
   transition: opacity .16s, transform .18s ease;
-}
-.hm-row:hover .hm-row-arrow,
-.hm-row:focus-visible .hm-row-arrow {
-  opacity: 1;
-  transform: translateX(4px);
 }
 
 /* Experience & Publications：整体液态玻璃面板 */
@@ -430,20 +461,9 @@
   .hm-hero-row, .hm-skills { grid-template-columns: 1fr; }
   .hm-hero-side { padding-left: 0; border-left: 0; padding-top: 18px; border-top: 1px solid var(--line); }
   .hm-links a { min-height: 36px; }
-  .hm-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    align-items: start;
-  }
-  .hm-row-id { grid-column: 1; grid-row: 1; }
-  .hm-row-icon { width: 26px; height: 26px; }
-  .hm-row-arrow { grid-column: 2; grid-row: 1; opacity: 0.75; font-size: 16px; }
-  .hm-row-main { grid-column: 1 / -1; }
-  .hm-row-tag { grid-column: 1 / -1; }
-  .hm-row-metric { grid-column: 1 / -1; text-align: left; padding-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-  .hm-row-metric i { margin-top: 0; }
+  .hm-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hm-tile--feature { grid-column: span 2; min-height: 200px; padding: 20px 20px 18px; }
+  .hm-tile--mini { grid-column: span 1; min-height: 156px; }
   .hm-table { padding: 0; border-radius: 18px; }
   .hm-tr, .hm-tr--pub { grid-template-columns: 1fr; gap: 6px; padding: 18px 20px; }
   .hm-td-link { justify-self: start; margin-top: 4px; }
@@ -562,11 +582,10 @@
 
 /* Selected Work and below: keep text-first layout, lighten surfaces to suit */
 .hm-sec:first-of-type + .hm-sec, #work { padding-top: clamp(40px, 5vw, 72px); }
-.hm-row, .hm-table, .hm-skills > div {
+.hm-tile, .hm-table, .hm-skills > div {
   background: rgba(255, 255, 255, 0.62);
   border-color: rgba(255, 255, 255, 0.9);
 }
-.hm-row { border-radius: 18px; }
 
 @media (max-width: 860px) {
   .hm-hero { padding: 96px 20px 96px; }
