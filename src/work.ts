@@ -16,6 +16,8 @@ export type WorkItem = {
   stack: string[];
   links: CaseLink[];
   coverImage?: string;
+  /** Highlighted on the home page (the "Selected Work" lead list). Set from the Keystatic checkbox. */
+  featured?: boolean;
 };
 
 export const WORK: WorkItem[] = [

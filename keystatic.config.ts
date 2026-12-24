@@ -82,10 +82,16 @@ export default config({
       slugField: 'id',
       path: 'src/content/work/*',
       format: { data: 'json' },
-      columns: ['no', 'group', 'order'],
+      columns: ['featured', 'no', 'group', 'order'],
       schema: {
         id: fields.slug({ name: { label: 'Slug ID (URL key)' } }),
         order: fields.integer({ label: 'Display Order (lower first)', defaultValue: 10 }),
+        featured: fields.checkbox({
+          label: 'Featured / Highlight on the home page',
+          description:
+            'Checked entries form the "Selected Work" list on the home page; the rest drop into the compact index below it. Tick this whenever a project is worth leading with — no code change needed.',
+          defaultValue: false,
+        }),
         no: fields.text({ label: 'Index Label (e.g. CS-01, DJ-01)' }),
         group: fields.select({
           label: 'Category Group',

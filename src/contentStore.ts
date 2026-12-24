@@ -49,8 +49,8 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     },
     email: 'alexchen2027@u.northwestern.edu',
     contactNote: {
-      en: 'Open to internships and research collaborations. CV on request.',
-      zh: '欢迎实习与科研合作，简历可邮件索取。',
+      en: 'Open to internships and research collaborations in AI systems and data journalism.',
+      zh: '目前在寻求 AI 系统与数据新闻方向的实习与科研合作。',
     },
   },
   work: WORK,

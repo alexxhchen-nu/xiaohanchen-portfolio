@@ -80,7 +80,7 @@
   .hd.hd--sub { margin-bottom: 0; }
   .hd-nav { display: none; }
   .hd-lang { min-height: 36px; }
-  .hd .hd-lang .lg-tab { min-width: 36px; min-height: 30px; }
+  .hd .hd-lang .lg-tab { min-width: 44px; min-height: 40px; }
   .hd-drawer { display: flex; }
 }
 

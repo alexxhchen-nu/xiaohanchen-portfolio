@@ -1,5 +1,6 @@
 {
   "order": 60,
+  "featured": true,
   "no": "CS-06",
   "group": "systems",
   "coverImage": "",

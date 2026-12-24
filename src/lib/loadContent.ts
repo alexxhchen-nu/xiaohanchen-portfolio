@@ -54,6 +54,7 @@ export function loadPortfolioContent(): PortfolioContent {
           stack: data.stack ?? [],
           links: data.links ?? [],
           coverImage: data.coverImage?.trim() ? data.coverImage.trim() : undefined,
+          featured: !!data.featured,
         } satisfies WorkItem,
       };
     })

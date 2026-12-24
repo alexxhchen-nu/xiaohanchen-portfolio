@@ -1,5 +1,6 @@
 {
   "order": 90,
+  "featured": true,
   "no": "CS-09",
   "group": "systems",
   "tag": {

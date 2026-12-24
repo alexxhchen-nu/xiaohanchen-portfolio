@@ -29,6 +29,18 @@ export default function CaseCover({
     );
   }
 
+  return (
+    <div className="cp-cover">
+      <WorkArt id={id} />
+    </div>
+  );
+}
+
+/**
+ * The minimal geometric cover art for one work id (960×220, cropped by the container).
+ * Shared by the case page cover and the home work grid so both stay in one place.
+ */
+export function WorkArt({ id, className }: { id: string; className?: string }) {
   const renderArt = () => {
     switch (id) {
       /* CS-01 SpeakEasy: 同心声波与三态节奏条 */
@@ -357,5 +369,6 @@ export default function CaseCover({
     }
   };
 
-  return <div className="cp-cover">{renderArt()}</div>;
+  // A span, not a div: the home index nests it inside a <button>, which only takes phrasing content.
+  return <span className={className ? `work-art ${className}` : 'work-art'}>{renderArt()}</span>;
 }

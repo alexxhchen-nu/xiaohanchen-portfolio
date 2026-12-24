@@ -3,11 +3,12 @@ import './Home.css';
 import type { View } from './data';
 import { useContent } from './contentStore';
 import { t, useLang } from './i18n';
-import { GroupIcon, LinkIcon, SkillIcon } from './ThemeIcons';
+import { LinkIcon, SkillIcon, WorkIcon } from './ThemeIcons';
 import { KubaiIcon } from './KubaiIcons';
 import { useReveal } from './motion';
 import Experience from './Experience';
 import { PROFILE_LINKS, profileLabel, isExternal } from './profile';
+import { WorkArt } from './CaseCover';
 
 /** Keep Provenance-First (with its ZH parentheses) and 以及 on one line when the hero text wraps. Text itself is unchanged. */
 function keepTogether(text: string) {
@@ -29,21 +30,11 @@ const CONTACT_VALUE: Record<string, string> = {
   X: '@_axchen_',
   ORCID: '0009-0003-7124-5208',
   'Zenodo Preprint': 'doi 10.5281/zenodo.23962378',
-  'Dev Blog': 'dev.xiaohanchen.cc',
-  CV: '/cv',
 };
 
-/** Turns the literal "/cv" in the availability note into a link; the note text itself is unchanged. */
-function renderNote(note: string) {
-  const [before, ...rest] = note.split('/cv');
-  if (rest.length === 0) return note;
-  return (
-    <>
-      {before}
-      <a href="/cv">/cv</a>
-      {rest.join('/cv')}
-    </>
-  );
+/** "Network Science · SNAM Preprint · Zenodo DOI" -> "Network Science": the index rows keep one short kicker. */
+function kicker(tag: string) {
+  return tag.split(' · ')[0] ?? tag;
 }
 
 /**
@@ -53,7 +44,8 @@ function renderNote(note: string) {
  * the name and fall back to the first sentence of the subtitle.
  */
 function splitTitle(raw: string, fallbackSub: string) {
-  const m = raw.match(/^(.+?)\s+[—–-]\s+(.+)$/);
+  // No whitespace before the dash: Chinese titles write it as "…psychtool）— 可逐句溯源…".
+  const m = raw.match(/^(.+?)\s*[—–]\s+(.+)$/) ?? raw.match(/^(.+?)\s+-\s+(.+)$/);
   if (m) return { name: m[1].trim(), tagline: m[2].trim() };
   const firstSentence = fallbackSub.split(/(?<=[.。])\s+/)[0] ?? fallbackSub;
   return { name: raw, tagline: firstSentence };
@@ -90,8 +82,12 @@ export default function Home({
     window.setTimeout(() => setCopied(false), 1800);
   };
 
-  const leadWork = work.slice(0, 6);
-  const compactWork = work.slice(6);
+  // Highlighted projects come first, the rest stay a compact index. The flag lives on each work entry
+  // (Keystatic checkbox), so promoting a project later is a CMS edit, not a code change.
+  const featuredWork = work.filter((w) => w.featured);
+  const leadWork = featuredWork.length > 0 ? featuredWork : work.slice(0, 6);
+  const compactWork = work.filter((w) => !leadWork.includes(w));
+  const credParts = t(hero.meta, lang).split(' · ');
 
   return (
     <main id="main-content" className="lx" tabIndex={-1} ref={rootRef}>
@@ -107,16 +103,27 @@ export default function Home({
         </h1>
         <div className="lx-hero-foot">
           <p className="lx-lead">{keepTogether(t(hero.lead, lang))}</p>
-          <p className="lx-meta">
-            {t(hero.meta, lang)
-              .split(' · ')
-              .map((part, i, arr) => (
+          {/* Credentials: the official Northwestern seal, then the agreed typographic line. */}
+          <div className="lx-cred">
+            <img
+              className="lx-crest"
+              src="/assets/logos/northwestern-seal.svg"
+              alt=""
+              aria-hidden="true"
+              width="30"
+              height="30"
+              loading="lazy"
+              decoding="async"
+            />
+            <p className="lx-meta">
+              {credParts.map((part, i) => (
                 <span key={i} className="lx-meta-part">
                   {part}
-                  {i < arr.length - 1 && <span className="lx-meta-sep"> · </span>}
+                  {i < credParts.length - 1 && <span className="lx-meta-sep"> · </span>}
                 </span>
               ))}
-          </p>
+            </p>
+          </div>
         </div>
       </header>
 
@@ -125,11 +132,6 @@ export default function Home({
         <header className="lx-head">
           <span className="lx-head-no" aria-hidden="true">01</span>
           <h2>{en ? 'Selected Work' : '精选作品'}</h2>
-          <em className="lx-head-note">
-            {en
-              ? `Six featured · ${compactWork.length} more`
-              : `六项主案 · 另 ${compactWork.length} 项`}
-          </em>
         </header>
 
         <ol className="lx-lead-list">
@@ -140,9 +142,8 @@ export default function Home({
                 <button type="button" className="lx-row lx-row--lead" onClick={() => openWork(cs.id)}>
                   <span className="lx-row-main">
                     <span className="lx-row-eyebrow">
-                      <span className="lx-row-no">{cs.no}</span>
-                      <GroupIcon group={cs.group} size={13} className="lx-row-gicon" />
-                      <span className="lx-row-tag">{t(cs.tag, lang)}</span>
+                      <WorkIcon id={cs.id} size={15} className="lx-row-gicon" />
+                      <span className="lx-row-tag">{kicker(t(cs.tag, lang))}</span>
                     </span>
                     <strong className="lx-row-title">{name}</strong>
                     <span className="lx-row-sub">{tagline}</span>
@@ -160,29 +161,31 @@ export default function Home({
           })}
         </ol>
 
-        <ol className="lx-compact-list">
-          {compactWork.map((cs) => {
-            const { name, tagline } = splitTitle(t(cs.title, lang), t(cs.subtitle, lang));
-            return (
-              <li key={cs.id}>
-                <button type="button" className="lx-row lx-row--compact" onClick={() => openWork(cs.id)}>
-                  <span className="lx-row-main">
-                    <span className="lx-row-eyebrow">
-                      <span className="lx-row-no">{cs.no}</span>
-                      <span className="lx-row-tag">{t(cs.tag, lang)}</span>
+        {compactWork.length > 0 && (
+          <ol className="wk-grid">
+            {compactWork.map((cs) => {
+              const { name } = splitTitle(t(cs.title, lang), t(cs.subtitle, lang));
+              return (
+                <li key={cs.id} className="wk-cell">
+                  <button type="button" className="wk-card" onClick={() => openWork(cs.id)}>
+                    <span className="wk-art">
+                      <WorkArt id={cs.id} />
                     </span>
-                    <strong className="lx-row-title">{name}</strong>
-                    <span className="lx-row-sub">{tagline}</span>
-                  </span>
-                  <span className="lx-row-metric">
-                    <b>{cs.metrics[0]?.value}</b>
-                    <i>{cs.metrics[0] ? t(cs.metrics[0].label, lang) : ''}</i>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                    <span className="wk-kicker">
+                      <WorkIcon id={cs.id} size={15} className="wk-kicker-icon" />
+                      <span>{kicker(t(cs.tag, lang))}</span>
+                    </span>
+                    <strong className="wk-title">{name}</strong>
+                    <span className="wk-foot">
+                      <span className="wk-status">{t(cs.status, lang)}</span>
+                      <KubaiIcon name="arrow-up-right" size={16} className="wk-arrow" />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </section>
 
       {/* ---------- 02 Experience ---------- */}
@@ -252,7 +255,7 @@ export default function Home({
           <div className="ct-main">
             <p className="ct-status">
               <span className="ct-dot" aria-hidden="true" />
-              <span>{renderNote(t(hero.contactNote, lang))}</span>
+              <span>{t(hero.contactNote, lang)}</span>
             </p>
             <a className="ct-email" href={`mailto:${hero.email}`}>{hero.email}</a>
             <div className="ct-actions">
@@ -264,10 +267,16 @@ export default function Home({
                 <KubaiIcon name="mail" size={16} />
                 {en ? 'Write an email' : '写邮件'}
               </a>
+              <a className="ct-btn" href="/cv">
+                <KubaiIcon name="file-text" size={16} />
+                {en ? 'View CV' : '查看简历'}
+              </a>
             </div>
           </div>
           <ul className="ct-list">
-            {PROFILE_LINKS.filter((l) => l.label !== 'Email').map((l) => (
+            {PROFILE_LINKS.filter(
+              (l) => l.label !== 'Email' && l.label !== 'CV' && l.label !== 'Dev Blog',
+            ).map((l) => (
               <li key={l.label}>
                 <a
                   className="ct-row"
